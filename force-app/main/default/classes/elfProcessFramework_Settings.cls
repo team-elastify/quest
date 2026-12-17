@@ -45,7 +45,8 @@ public class elfProcessFramework_Settings {
 		// elfProcessFramework.register( 'elfBCProject__c' 					, new elfBCProcess_elfBCProject() );
 
 
-
+		elfProcessFramework.register( 'Task'	, new qmProcess_Task() );
+		elfProcessFramework.register( 'Event'	, new qmProcess_Event() );
 		elfProcessFramework.register( 'Projekt_Rechnung__c'			, new qmProcess_Projekt_Rechnung() );
 		// elfProcessFramework.register( 'elfBCBuildingSite__c' 				, new elfBCProcess_elfBCBuildingSite() );
 		// elfProcessFramework.register( 'elfBCLead__c' 						, new elfBCProcess_elfBCLead() );
