@@ -1,13 +1,12 @@
 public virtual without sharing class qmProcess_Lead extends elfProcess.entity implements elfProcess.IEntity {
 //_______________________________________________________________________________________________________________
 /*
-* (c)2012-2026 elastify GmbH & Co. KG
+* (c)2012-2025 elastify GmbH & Co. KG
 * All rights reserved. .
 
 <class>
 	<description> Customer Process Dispatcher (Org-specific settings go here) </description>
 	<changelog>
-		<v n="2.0.2> modified SetSalesRegionAndOwner														(2026-09-30, wegener) </v>
 		<v n="2.0.1"> modified SetSalesRegionAndOwner														(2025-01-16, wegener) </v>
 		<v n="2.0.0"> modified SetSalesRegionAndOwner														(2024-10-29, wegener) </v>
 		<v n="1.0.7"> modified SetSalesRegionAndOwner														(2022-10-13, wegener) </v>
@@ -144,49 +143,26 @@ public virtual without sharing class qmProcess_Lead extends elfProcess.entity im
 			String 	SalesRegionNotification2	= null;
 
 			for(Lead lea : newLeads) {
-				
-				// calculate Sales region
-				if( true 
-				  	&& SalesRegionByCountryCodes.size() > 0
-					&& lea.CountryCode != null 
-					&& SalesRegionByCountryCodes.get(lea.CountryCode) != null 
-				  ) {
-						SalesRegion 			= (SalesRegionByIds.get(SalesRegionByCountryCodes.get(lea.CountryCode))).qmSalesRegion__c;
-					}
-					else {
-						SalesRegion 			= (SalesRegionByIds.get(SalesRegionByCountryCodes.get('##'))).qmSalesRegion__c;
-				}
-				if( SalesRegion != null) {
-					lea.qmSalesRegion__c 		= SalesRegion;
-				}
-
-
-				// calculate Owner
 				if( true 
 				   && SalesRegionByCountryCodes.size() > 0
 				   && lea.qmEntitySystem__c == 'Qvest Core'
 				  ) {
-					if( true 
-						&& lea.CountryCode != null 
-						&& SalesRegionByCountryCodes.get(lea.CountryCode) != null 
-						) {
+					if( lea.CountryCode != null && SalesRegionByCountryCodes.get(lea.CountryCode) != null ) {
+						SalesRegion 			= (SalesRegionByIds.get(SalesRegionByCountryCodes.get(lea.CountryCode))).qmSalesRegion__c;
 						SalesRegionOwner 		= (SalesRegionByIds.get(SalesRegionByCountryCodes.get(lea.CountryCode))).OwnerId;
 						SalesRegionNotification	= (SalesRegionByIds.get(SalesRegionByCountryCodes.get(lea.CountryCode))).qmSalesRegionNotification__c;
 						SalesRegionNotification2= (SalesRegionByIds.get(SalesRegionByCountryCodes.get(lea.CountryCode))).qmSalesRegionNotification2__c;
 					}
 					else {
+						SalesRegion 			= (SalesRegionByIds.get(SalesRegionByCountryCodes.get('##'))).qmSalesRegion__c;
 						SalesRegionOwner		= (SalesRegionByIds.get(SalesRegionByCountryCodes.get('##'))).OwnerId;
 						SalesRegionNotification	= (SalesRegionByIds.get(SalesRegionByCountryCodes.get('##'))).qmSalesRegionNotification__c;
 						SalesRegionNotification2= (SalesRegionByIds.get(SalesRegionByCountryCodes.get('##'))).qmSalesRegionNotification2__c;
 					}
 				}
 
-
-
-				if( true
-					&& SalesRegion != null
-					&& lea.qmEntitySystem__c == 'Qvest Core'
-					) {
+				if( SalesRegion != null) {
+					lea.qmSalesRegion__c 				= SalesRegion;
 					lea.qmSalesRegionNotification__c 	= SalesRegionNotification;
 					lea.qmSalesRegionNotification2__c 	= SalesRegionNotification2;
 					if(  true
@@ -202,6 +178,7 @@ public virtual without sharing class qmProcess_Lead extends elfProcess.entity im
 					}
 				}
 				else {
+					lea.qmSalesRegion__c 				= null;
 					lea.qmSalesRegionNotification__c 	= null;
 					lea.qmSalesRegionNotification2__c 	= null;
 				}
