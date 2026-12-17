@@ -1,0 +1,105 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="" longname="">
+	<description>
+		
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+		
+
+<component name="" longname="">
+    <description>
+
+        .... 
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.4"> added elfControlClass to .elfField.form-group-wrapper (fixes read-only-fields CSS)	(2018-12-21, heim) </v>
+        <v n="0.1.3"> added additional columns for account													(2018-09-25, heim) </v>
+        <v n="0.1.2"> added Account.Name as column and searchColumn for Contact-lookups						(2017-10-23, heim) </v>
+        <v n="0.1.1"> added header 																			(2017-06-13, heim) </v>
+        <v n="0.1.0"> created 																				(2016-12-15, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<!--
+	IMPORTANT : even if we define the attribute "field" as "elfDCBase" it is still polymorphic
+	and we can use it e.g. like objectType: {!field['style']
+-->
+
+<apex:component controller="elfDCController" allowDML="true">
+	<apex:attribute name="field" 	assignTo="{!aField}"	type="elfDCBase" 	required="true" 	description="elfDC.field to display" />
+	<apex:attribute name="object" 	assignTo="{!aObject}"	type="SObject" 		required="true" 	description="Object Passthrough" />
+
+ 	<!--<br /> FIELD: {!field.name} | {!fieldType} {!IF(fieldReferenceType!=null,' | '+fieldReferenceType,'' )} }  <br />-->
+ 	
+    <div class="elfDC field">
+		<!-- all fields except lookups -->
+		<apex:outputPanel rendered="{! fieldReferenceType==null }" layout="none">
+	        <div class='elfField form-group form-group-xs col-md-12 col-sm-12 col-xs-12' elfControlClass="input-xs">    
+	 			<!--{!$ObjectType[SObjectTypeName].fields[field['name']].Label}:-->
+	 			<label for="">{!$ObjectType[ objectType ]['fields'][field['name']].Label}</label>
+				<apex:inputField styleClass="form-control input-xs" value="{!aObject[field['name']]}" required="{!field['required']}" />
+	        </div>    
+		</apex:outputPanel>
+		<!-- only lookups -->
+		<apex:outputPanel rendered="{! fieldReferenceType!=null }"  >
+			<c:elfVCXFieldLookup object="{!object}" span="md-12 sm-12 xs-12" dropdownInline="true"
+				columns="{! ''
+					+'Name'
+					+CASE(fieldReferenceType
+						,'Contact'    , ',Account.Name'
+						,''
+					)
+					+CASE(fieldReferenceType
+						,'Account'    , ',BillingPostalCode,BillingCity,BillingStreet'
+						,''
+					)
+/*
+					+IF( ! ISBLANK(aField['lookupColumns']) 
+						,',' + aField['lookupColumns']  
+					,'')
+*/
+				}"
+				searchColumns="{! ''
+					+'Name'
+					+CASE(fieldReferenceType
+						,'Contact'    , ',Account.Name'
+						,''
+					)
+				}"
+				field="{!field.name}" 
+				requiredHtml="{!aField['required']}"
+			/>
+		</apex:outputPanel>
+
+
+    </div>
+
+	
+</apex:component>

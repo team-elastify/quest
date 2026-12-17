@@ -1,0 +1,632 @@
+<aura:component controller="elfLCXTaskManager" implements="flexipage:availableForAllPageTypes" access="global">
+
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>	
+    	<v n="0.3.5"> added ShowCompleted																	(2020-06-25, douici) </v>
+    	<v n="0.3.4"> globalized ItemsShowLimit and ItemsShowLimitMoreCount									(2019-12-11, heim) </v>
+    	<v n="0.3.3"> introduce ItemsShowLimitMoreCount														(2019-10-30, douici) </v>
+    	<v n="0.3.2"> added priority flag and selection menu actions										(2019-07-18, douici) </v>
+    	<v n="0.3.1"> display number of tasks (selected ones) as a title in the popup						(2019-07-12, douici) </v>
+    	<v n="0.3.0"> globalized the entire component, completed the header									(2019-04-26, heim) </v>
+    	<v n="0.2.9"> hide compo until first callback completed by CSS. moved spinner insede root			(2019-02-23, heim) </v>
+    	<v n="0.2.8"> removed the usage of visibleComponent because of navigation errors 					(2019-02-23, heim) </v>
+    	<v n="0.2.7"> reused attr visibleComponent because of timing problems								(2019-02-05, douici) </v>
+    	<v n="0.2.6"> implemented attr visibleComponent to detect if its load and display it (inactive)		(2019-01-10, douici) </v>
+    	<v n="0.2.5"> isolated spinner on component level													(2019-01-10, douici) </v>
+    	<v n="0.2.4"> introduced new attrs to remove LoadResult												(2019-01-10, douici) </v>
+    	<v n="0.2.3"> improved open+close count, added "show more"											(2019-01-08, heim) </v>
+    	<v n="0.2.2"> use elfLCXLink for redirection to task through Subject								(2018-12-21, douici) </v>
+    	<v n="0.2.1"> implemented absolute/relative mode for postpone										(2018-12-20, douici) </v>
+    	<v n="0.2.0"> CSS-Outbleed error fixed by jailing all CSS using cssPrefix-technique					(2018-12-05, heim) </v>
+    	<v n="0.1.9"> added attrs. followup offset days and original task closing							(2018-11-06, douici) </v>
+    	<v n="0.1.8"> changed search, scope and date														(2018-11-06, douici) </v>
+    	<v n="0.1.7"> changed thead table to be sticky														(2018-11-06, douici) </v>
+    	<v n="0.1.6"> changed some labels																	(2018-10-02, douici) </v>
+    	<v n="0.1.5"> improved header, fixed delegate-label													(2018-07-06, douici) </v>
+    	<v n="0.1.4"> added Custom Labels on all labeled parts												(2018-06-11, douici) </v>
+    	<v n="0.1.3"> added Search input																	(2018-04-09, douici) </v>
+    	<v n="0.1.3"> removed hardcoded list on whatCategories												(2018-04-06, douici) </v>
+    	<v n="0.1.2"> fixed status indicator, added new task												(2018-04-05, heim) </v>
+    	<v n="0.1.1"> renamed from elfTaskOverview to elfLCXTaskManager, migrated from xe325				(2018-03-30, douici) </v>
+        <v n="0.1.0"> created																				(2017-11-13, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+	<!--BASICS-->
+	<aura:attribute name="componentName"							type="String"					default="elfLCXTaskManager"/>
+	<aura:attribute name="guid"										type="String"						/>
+	<aura:attribute name="cssPrefix"								type="String"						/>
+	<!--DESIGNER-->
+	<aura:attribute name="maxHeight"								type="Integer" 					default="0"         access="global"/><!-- Should be linked to the designer but yet on debugging elfLCXLayoutHeader -->
+	<aura:attribute name="ItemsShowLimit"							type="Integer" 										access="global"/>
+	<aura:attribute name="ItemsShowLimitMoreCount"					type="Integer" 										access="global"/>
+	<aura:attribute name="ItemsShowAll"								type="Boolean" 					default="false"    	/>
+	<aura:attribute name="ItemsShowCompleted"						type="Boolean" 					default="false"    	/>
+	<!--INTERNAL-->
+	<aura:attribute name="ItemsClosedCount"							type="Integer" 					default="0" 		/>
+	<aura:attribute name="ItemsOpenCount"							type="Integer" 					default="0" 		/>
+	<aura:attribute name="ItemsTotalCount"							type="Integer" 					default="0" 		/>
+	<aura:attribute name="ItemsSelectedCount"						type="Integer" 					default="0" 		/>
+	<aura:attribute name="ItemsCount"								type="Integer" 					default="0" 		/>
+	<aura:attribute name="Items"									type="Task[]" 					default="{}" 		/>
+	<aura:attribute name="ItemsOpen"								type="Task[]" 					default="{}" 		/>
+	<aura:attribute name="ItemsClosed"								type="Task[]" 					default="{}" 		/>
+	<aura:attribute name="ItemsFilterOwner"							type="String" 					default="My" 		/>
+	<aura:attribute name="ItemsFilterDate"							type="String" 					default="#FUTURE"   />
+	<aura:attribute name="ItemsFilterKeywords"						type="String" 					default="" 			/>
+	<aura:attribute name="stateAction"								type="String" 					default="" 			/>
+	<aura:attribute name="allowCloseModal"							type="Boolean" 					default="false" 	/>
+	<aura:attribute name="completedActivityDate"					type="String" 					default="" 			/>
+	<aura:attribute name="followupDate"								type="String" 					default="" 			/>
+	<aura:attribute name="followupOneSelectedTask"					type="Boolean" 					default="false" 	/>
+	<aura:attribute name="followupOneSelectedTaskSubject"			type="String" 					default="" 			/>
+	<aura:attribute name="postponeMode"								type="String" 					default="absolute"	/>
+	<aura:attribute name="postponeDate"								type="String" 					default="" 			/>
+	<aura:attribute name="postponeNumberDays"						type="Integer" 					default="3" 		/>
+	<aura:attribute name="defautFollowupOffsetDays"					type="Integer" 					default="5" 		/>
+	<aura:attribute name="defaultFollowupOriginalTaskClosing"		type="Boolean" 					default="true" 		/>
+	<aura:attribute name="categoryWhoChange"						type="String" 					default="" 			/>
+	<aura:attribute name="categoryWhoChangeId"						type="String" 					default="" 			/>
+	<aura:attribute name="categoryWhatChange"						type="String" 					default="" 			/>
+	<aura:attribute name="categoryWhatChangeId"						type="String" 					default="" 			/>
+	<aura:attribute name="setTimeoutId"								type="Integer" 					default="" 			/>
+	<aura:attribute name="activeEditForm"							type="Boolean" 					default="false" 	/>
+	<!--<aura:attribute name="visibleComponent"							type="Boolean" 					default="false" 	/>-->
+
+
+	<aura:handler   event="force:showToast"                    		action="{!c.onUpdateClick}"     />
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome4+'/css/font-awesome.min.css'
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+		
+	/>
+
+	<style>
+		{!v.cssPrefix} { 
+			background-color: white; border-radius: 0.25rem; border: 1px solid rgb(221, 219, 218); 
+        	b____ox-shadow: rgba(0, 0, 0, 0.10) 0 2px 2px; 
+			padding: 0.75rem 1rem; 
+			line-height: 100%;
+		}
+		{!v.cssPrefix} .elfModal {
+		    background: rgba(0, 0, 0, 0.6);
+		    position: fixed;
+		    top: 0;
+		    left: 0;
+		    width: 100%;
+		    height: 100%;
+		    z-index: 10;
+		    display: none;
+		}
+	</style>
+	
+	<!--<aura:if isTrue="{!v.visibleComponent}">--> <!--NO! This is not working!-->
+	
+	
+	<!--<div class="elfWrapperComponent" style="position: relative;">--><!--NO! DOM elements above v.guid are disallowed!-->
+	
+		<!--<div class="{! 'elfSpinner ' + v.componentName + ' ' + v.guid }" >--> <!--NO! DOM elements above v.guid are disallowd! double usage of v.guid is disallowed -->
+		<!--	<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		-->
+		<!--</div>-->
+		
+		<!--<div class="elfRoot elfLCX elfLCXTaskManager elfTaskOverview">--> 
+		<div class="{!'elfRoot elfLCX elfTaskOverview ' + v.componentName + ' ' + v.guid }"  style="position:relative; display:none;" >
+
+			<div>
+			<div class="{! 'elfSpinner ' }" >
+				<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		
+			</div>
+			</div>
+
+
+
+		<!--<div class="elfRoot elfLCX elfTaskOverview" style="{! v.maxHeight > 0 ? 'height: '+v.maxHeight+'px; overflow-y: scroll;' : '' }">-->
+			<!-- slds-modal__header_empty -->
+			<c:elfLCXModal hidden="true" aura:id="elfModal" dialogContainerClasses="elfLCXModal">
+				<aura:set attribute="header">
+					<style>
+						{!v.cssPrefix} .elfErrorPanel {
+							width: 100%;
+						    padding: 10px;
+						    background: #de00005c;
+						    border: 1px solid #ce00004d;
+						    border-radius: 5px;
+						    display: none;
+						}
+					</style>
+					<div class="elfErrorPanel" ></div>
+					<div class="slds-text-heading_small slds-text-align_left">Tasks ({! v.ItemsSelectedCount })</div>
+				</aura:set>
+				
+				<aura:set attribute="content">
+					
+					<aura:if isTrue="{! v.stateAction == 'completeActivityDate' }">
+						<style>
+							.uiInput--datetime .datePicker-openIcon {
+								bottom: 12px;
+							}
+						</style>
+						<ui:inputDate aura:id="dateField" label="Activity Date" value="{! v.completedActivityDate }" displayDatePicker="true" class="elfDateInput"/>
+					</aura:if>
+					
+					<aura:if isTrue="{! v.stateAction == 'followUp' }">
+						<style>
+							{!v.cssPrefix} .uiInput--datetime .datePicker-openIcon {
+								bottom: 12px;
+							}
+						</style>
+						<aura:if isTrue="{! v.followupOneSelectedTask }">
+							<ui:inputText label="Subject:" value="{! v.followupOneSelectedTaskSubject }" required="" class="elfFollowupSubjectInput" />	
+						</aura:if>
+						<ui:inputDate aura:id="dateField" label="{! $Label.c.elfLCXTaskManagerLabel_FollowUpDate }" value="{! v.followupDate }" displayDatePicker="true" class="elfDateInput"/>
+					</aura:if>
+					
+					<aura:if isTrue="{! v.stateAction == 'statusChange' }">
+						<div class="slds-form-element">
+							<label class="slds-form-element__label" for="select-01">{! $Label.c.elfLCXTaskManagerLabel_SelectStatus }</label>
+							<div class="slds-form-element__control">
+								<div class="slds-select_container elfTaskStatusSelect">
+									<select class="slds-select" id="select-01">
+									</select>
+								</div>
+							</div>
+						</div>
+					</aura:if>
+					
+					<aura:if isTrue="{! v.stateAction == 'delegateUser' }">
+						<div class="slds-form-element">
+							<label class="slds-form-element__label" for="select-01">{! $Label.c.elfLCXTaskManagerLabel_SelectUser }</label>
+							<div class="slds-form-element__control">
+								<div class="slds-select_container elfDelegateUserSelect">
+									<select class="slds-select" id="select-01">
+									</select>
+								</div>
+							</div>
+						</div>
+					</aura:if>
+					
+					<aura:if isTrue="{! v.stateAction == 'postponeTask' }">
+						<lightning:tabset selectedTabId='{! v.postponeMode }'>
+							<lightning:tab label="Absolute Date" id="absolute" onactive="{! c.onPostponeModeChange }">
+								<ui:inputDate aura:id="dateField" label="{! $Label.c.elfLCXTaskManagerLabel_PostponeByDate }" value="{! v.postponeDate }" displayDatePicker="true" class="elfDateInput"/>
+							</lightning:tab>
+							<lightning:tab label="Relative Date" id="relative" onactive="{! c.onPostponeModeChange }">
+								<ui:inputText label="{! $Label.c.elfLCXTaskManagerLabel_NumberDays }" value="{! v.postponeNumberDays }" required="" class="elfPostponeInput" />	
+							</lightning:tab>
+						</lightning:tabset>
+					</aura:if>
+					
+					<aura:if isTrue="{! v.stateAction == 'whoChange' }">
+						<style>
+							{!v.cssPrefix} .elfWhoCategories {
+							    width: 200px;
+							    float: left;
+							}
+							{!v.cssPrefix} .elfLBBLookupWhoCategory {
+							    width: 65%;
+							    float: right;
+							}
+							{!v.cssPrefix} .elfLBBLookupWhoCategory .slds-lookup__search-input {
+								min-height: 0;
+							}
+							{!v.cssPrefix} .elfLBBLookupWhoCategory .slds-lookup__menu {
+								position: fixed; 
+								width: 62.7%
+							}
+							{!v.cssPrefix} .elfLBBLookupWhoCategory .slds-pill {
+							    padding-left: 5px;
+							    padding-right: 5px;
+							}
+						</style>
+						
+						<lightning:select value="{! v.categoryWhoChange }" name="elfWhoCategories" label="" class="elfWhoCategories">
+							<option text=" - " name="" value="" selected="true"/>
+							<option text="Contacts" name="" value="Contact"/>
+							<option text="Leads" name="" value="Lead"/>
+						</lightning:select>
+							
+						<c:elfLCXLookupLBB selectedId="{! v.categoryWhoChangeId }" selectedLabel="" objName="{! v.categoryWhoChange }" lookupId="" classes="elfLBBLookupWhoCategory" />
+					</aura:if>
+					
+					<aura:if isTrue="{! v.stateAction == 'whatChange' }">
+						<style>
+							{!v.cssPrefix} .elfWhatCategories {
+							    width: 200px;
+							    float: left;
+							}
+							{!v.cssPrefix} .elfLBBLookupWhatCategory {
+								width: 65%;
+							    float: right;
+							}
+							{!v.cssPrefix} .elfLBBLookupWhatCategory .slds-lookup__search-input {
+								min-height: 0;
+							}
+							{!v.cssPrefix} .elfLBBLookupWhatCategory .slds-lookup__menu {
+								position: fixed; 
+								width: 62.7%
+							}
+							{!v.cssPrefix} .elfLBBLookupWhatCategory .slds-pill {
+							    padding-left: 5px;
+							    padding-right: 5px;
+							}
+						</style>
+						
+						<lightning:select value="{! v.categoryWhatChange }" name="elfWhatCategories" label="" class="elfWhatCategories">
+						</lightning:select> 
+						
+						<c:elfLCXLookupLBB selectedId="{! v.categoryWhatChangeId }" selectedLabel="" objName="{! v.categoryWhatChange }" lookupId="" classes="elfLBBLookupWhatCategory" />
+					</aura:if>
+				</aura:set>
+				
+				<aura:set attribute="footer">
+					<button class="slds-button slds-button_neutral" onclick="{! c.closeModal }">{! $Label.c.elfLCXTaskManagerLabel_Cancel_Button }</button>
+					<button class="slds-button slds-button_brand" onclick="{! c.saveState }">{! $Label.c.elfLCXTaskManagerLabel_Save_Button }</button>
+				</aura:set>
+				
+			</c:elfLCXModal>
+			
+			<style>
+				{!v.cssPrefix} .elfLCXLayoutHeader {
+					padding-left: 12px;
+					margin: 0px -16px;
+					margin-top: -12px;
+					border-radius: 8px;	
+					t_op: 89px;
+					d_isplay: none;
+				}
+				{!v.cssPrefix} .elfDateFilterWrapper hr {
+					color: silver;
+				}
+				{!v.cssPrefix} .elfLCXLayoutHeader .slds-text-heading_small {
+				    font-weight: bold;
+				}		
+				{!v.cssPrefix} .elfTaskSearch {
+					padding-left: .75rem;
+				}
+				{!v.cssPrefix} .elfReducedLeftPadding {
+					padding-left: 2px;
+				}
+				{!v.cssPrefix} .elfLCXLayoutHeaderTable .slds-text-heading_small {
+				    white-space: nowrap;
+				}
+				{!v.cssPrefix} .elfFilterOwner select { min-width: 52px }
+				{!v.cssPrefix} .elfFilterDate  select { min-width: 60px }
+				{!v.cssPrefix} .slds-button_stateful 										{ padding-left: 0.5rem; padding-right: 0.55rem; }
+				{!v.cssPrefix} .slds-button_stateful .slds-button__icon_left 				{ margin: 0; }
+				{!v.cssPrefix} .slds-button_stateful.slds-is-selected 						{ border-color: #0070d2; background-color: #0070d2; color: white; }
+				{!v.cssPrefix} .slds-button_stateful.slds-is-selected-clicked				{ border-color: #0070d2; background-color: #0070d2; color: white; }
+			</style>
+	
+			<!--<c:elfLCXLayoutHeader -->
+			<!--	title="{! -->
+			<!--		$Label.c.elfLCXTaskManagerLabel_HeaderLabel+' ('-->
+			<!--			+ v.LoadResult.ItemsOpenCount -->
+			<!--			+'/'-->
+			<!--			+ (v.LoadResult.ItemsClosedCount+v.LoadResult.ItemsOpenCount)-->
+			<!--			+')'-->
+			<!--	}"-->
+			<!-->-->
+				<!--title="{! '' -->
+				<!--	+ $Label.c.elfLCXTaskManagerLabel_HeaderLabel-->
+				<!--	+' ('-->
+				<!--	+ v.ItemsOpenCount -->
+				<!--	+ ( v.ItemsClosedCount ? ''-->
+				<!--		+ '+' + v.ItemsClosedCount-->
+				<!--	:'')-->
+				<!--	+ ( v.ItemsTotalCount > v.ItemsShowLimit ? ''-->
+				<!--		+ '/' + v.ItemsTotalCount-->
+				<!--	:'')-->
+				<!--	+')'-->
+				<!--}"-->
+			<c:elfLCXLayoutHeader 
+				title="{! '' 
+					+ $Label.c.elfLCXTaskManagerLabel_HeaderLabel
+					+' ('
+					+ ( v.ItemsClosedCount ? '' 
+						+ v.ItemsClosedCount 
+					:'' + v.ItemsOpenCount)
+					+ ( v.ItemsTotalCount > v.ItemsShowLimit ? ''
+						+ '/' + v.ItemsTotalCount
+					:'')
+					+')'
+				}"
+			>
+	
+	
+				<aura:set attribute="layoutRight">
+		    <!--        <lightning:layoutItem padding="horizontal-none">-->
+						<!--<span style="line-height:32px; padding-left:10px;">{! $Label.c.elfLCXTaskManagerLabel_Search }</span>-->
+		    <!--        </lightning:layoutItem>-->
+					<lightning:layoutItem padding="horizontal-none">
+						<lightning:input class="elfHeader elfTaskSearch elfReducedLeftPadding" style="margin-right: 5px;"
+										name="elfTaskSearch" onchange="{! c.onSearchChange }" placeholder="{! $Label.c.elfLCXTaskManagerLabel_Search }" 
+										title="{! $Label.c.elfLCXTaskManagerLabel_Search }" />
+					</lightning:layoutItem>
+		    <!--        <lightning:layoutItem class="" padding="horizontal-none">-->
+						<!--<span style="line-height:32px; padding-left:10px;">{! $Label.c.elfLCXTaskManagerLabel_Scope }</span>-->
+		    <!--        </lightning:layoutItem>-->
+		            <lightning:layoutItem class="elfReducedLeftPadding" padding="horizontal-small">
+						<lightning:select value="{!v.ItemsFilterOwner}" name="elfFilterOwner" label="" class="elfFilterOwner elfInline" onchange="{! c.onFilterChange }" title="{! $Label.c.elfLCXTaskManagerLabel_Scope }">
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_My }"				name="My" 			value="My"		selected="true" />
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_All }"				name="All" 			value="All"						/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_Delegated }"		name="Delegated" 	value="Delegated"				/>
+						</lightning:select>
+					</lightning:layoutItem>
+		     <!--       <span class="elfDateFilterWrapper">-->
+			    <!--        <lightning:layoutItem class="e_lfDateFilterWrapper" padding="horizontal-none">-->
+							<!--<span style="line-height:32px; padding-left:2px;">{! $Label.c.elfLCXTaskManagerLabel_Date }</span>-->
+			    <!--        </lightning:layoutItem>-->
+		     <!--       </span>-->
+		            <span class="elfDateFilterWrapper">
+			            <lightning:layoutItem class="elfReducedLeftPadding e_lfDateFilterWrapper" padding="horizontal-small">
+							<!--<span class="elfLabel">Date</span>-->
+								
+						<lightning:select value="{!v.ItemsFilterDate}" name="elfFilterDate" label="" class="elfFilterDate elfInline" onchange="{! c.onFilterChange }" title="{! $Label.c.elfLCXTaskManagerLabel_Date }">
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_AllTime }" 		name="" 			value="" 				selected="true" />
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_CurrentFuture }"	name="#FUTURE" 		value="#FUTURE" 				 />
+							<hr/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_LastWeek }"		name="LAST_WEER" 	value="LAST_WEEK"		/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_ThisWeek }"		name="THIS_WEER" 	value="THIS_WEEK"		/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_NextWeek }"		name="NEXT_WEER" 	value="NEXT_WEEK"		/>
+							<hr/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_LastMonth }" 		name="LAST_MONTH" 	value="LAST_MONTH" 		/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_ThisMonth }"		name="THIS_MONTH" 	value="THIS_MONTH" 		/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_NextMonth }" 		name="NEXT_MONTH" 	value="NEXT_MONTH"  	/>
+							<hr/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_LastQuarter }"		name="LAST_QUARTER" value="LAST_QUARTER"	/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_ThisQuarter }"		name="THIS_QUARTER" value="THIS_QUARTER"	/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_NextQuarter }"		name="NEXT_QUARTER" value="NEXT_QUARTER"	/>
+							<hr/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_LastYear }"		name="LAST_YEAR" 	value="LAST_YEAR"		/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_ThisYear }"		name="THIS_YEAR" 	value="THIS_YEAR"		/>
+							<option text="{! $Label.c.elfLCXTaskManagerLabel_NextYear }"		name="NEXT_YEAR" 	value="NEXT_YEAR"		/>
+						</lightning:select>
+									
+						</lightning:layoutItem>
+					</span>
+					<!--<lightning:layoutItem padding="horizontal-none">-->
+					<!--	<button class="slds-button slds-button__neutral  elfHeader" onclick="{! c.onResetClick }"  style="font-family: FontAwesome;" title="Reset Filter" ></button>-->
+					<!--</lightning:layoutItem>-->
+					<!--<lightning:layoutItem padding="horizontal-small">-->
+					<!--	<button class="slds-button slds-button__neutral  elfHeader" onclick="{! c.onUpdateClick }" style="font-family: FontAwesome;" title="Update List" ></button>-->
+					<!--</lightning:layoutItem>-->
+					<!--<lightning:layoutItem padding="horizontal-none">-->
+					<!--	<button class="slds-button slds-button__neutral  slds-button_brand elfHeader" onclick="{! c.onNewTaskClick }" title="New Task" >{! $Label.c.elfLCXTaskManagerLabel_New }</button>-->
+					<!--</lightning:layoutItem>-->
+					<lightning:layoutItem padding="horizontal-none">
+						<lightning:buttonGroup>
+	
+					<!--	<button class="slds-button slds-button__neutral  elfHeader" onclick="{! c.onResetClick }"  style="font-family: FontAwesome;" title="Reset Filter" ></button>-->
+					<!--	<button class="slds-button slds-button__neutral  elfHeader" onclick="{! c.onUpdateClick }" style="font-family: FontAwesome;" title="Update List" ></button>-->
+	
+								<!--iconName="utility:check" 	 -->
+								<!--variant="Neutral" -->
+								<!--onclick="{! c.onShowCompletedClick }"  -->
+								<!--alternativeText="Show Completed" -->
+							<lightning:buttonStateful 
+								labelWhenOff=""
+						        labelWhenOn=""
+						        labelWhenHover=""
+						        iconNameWhenOff="utility:check"
+						        iconNameWhenOn="utility:check"
+						        state="{! v.ItemsShowCompleted }"
+								title="{! $Label.c.elfLCXTaskManagerLabel_Show_Completed }"
+						        onclick="{! c.onShowCompletedClick }"
+								class="elfHeader" 
+							/>
+							<lightning:buttonIcon iconName="utility:undo" 	 variant="Neutral" onclick="{! c.onResetClick }"  alternativeText="{! $Label.c.elfLCXTaskManagerLabel_Reset_Tooltip }" class="elfHeader" />
+							<lightning:buttonIcon iconName="utility:refresh" variant="Neutral" onclick="{! c.onUpdateClick }" alternativeText="{! $Label.c.elfLCXTaskManagerLabel_Update_Tooltip }"  class="elfHeader" />
+							<lightning:button label="{! $Label.c.elfLCXTaskManagerLabel_New_Button }" variant="Brand" class="elfHeader" onclick="{! c.onNewTaskClick }" />
+						</lightning:buttonGroup>
+										
+						
+					</lightning:layoutItem>
+					
+				</aura:set>
+			</c:elfLCXLayoutHeader>
+			
+	
+			<div class="elfTableWrapper" style="margin: 0px -10px;">
+				<style>			
+					{!v.cssPrefix} .slds-table thead th { 
+						position: sticky !important; 
+						top: 0; 
+						z-index: 10; 
+						padding: .25rem .75rem; 
+						border-bottom: 1px solid lightgray;
+						border-top: 1px solid lightgray;
+					}
+				</style>
+				<table class="elfTable elfItemTable slds-table slds-table_bordered slds-table_cell-buffer">
+					<thead>
+						<tr class="slds-text-title_caps">
+							<style>
+								{!v.cssPrefix} .elfActionMenu { padding: 0; text-transform: none; }
+								{!v.cssPrefix} input[type="checkbox"] { margin: 3px 3px 3px 4px; }
+								{!v.cssPrefix} in__put[type="checkbox"] { display: inline-block; }
+								{!v.cssPrefix} .elfActionMenu button { width: 1.5rem; height: 1.5rem; }
+								{!v.cssPrefix} .elfSubjectItem:hover { text-decoration: underline; }
+							</style>
+							<th scope="col" class="elfActionMenu" style="width: 1px;">
+								
+							    <lightning:buttonMenu alternativeText="Toggle menu" class="elfDropdown elfActionMenu" onselect="{! c.onMenuActionClick }">
+							        <!--<lightning:menuItem label="New Task" 				value="new" 			iconName="action:new_task" />-->
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_MarkCompleted }" 		value="close_complete" 		iconName="action:check" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_ChangeStatus }"  		value="status_change" 		iconName="action:update_status" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_FollowUp }"	   		value="followup"	 		iconName="action:follow" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_PostponeDays }"  		value="postpone"			iconName="action:new_event" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_DelegateUser }"		value="delegatetoUser" 		iconName="action:change_owner" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_Delete }"		 		value="delete" 				iconName="action:delete" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_ChangeName }" 	   	value="who_change" 			iconName="action:edit" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_ChangeRelatedTo }"	value="what_change" 		iconName="action:edit" />
+							        <lightning:menuDivider variant="compact"/>
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_SelectAll }"			value="select_all" 			iconName="" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_SelectInvert }"		value="select_invert" 		iconName="" />
+							        <lightning:menuItem label="{! $Label.c.elfLCXTaskManagerLabel_SelectNone }"			value="select_none" 		iconName="" />
+							    </lightning:buttonMenu>							
+							</th>
+							<!--<th scope="col" class="" style="width: 40px;">-->
+							<!--</th>-->
+							<!--<th scope="col" class="" style="padding-left:0px;">-->
+								
+							<!--</th>-->
+							<th scope="col" class="" style="width: 75%;">
+								<div class="slds-truncate">{! $Label.c.elfLCXTaskManagerLabel_Task }</div>
+							</th>	
+							<!--<th scope="col" class="elfAlignRight" style="width: 100px;">-->
+							<!--	<div class="slds-truncate">{! $Label.c.elfLCXTaskManagerLabel_Priority }</div>-->
+							<!--</th>-->
+							<th scope="col" class="elfAlignRight" style="width: 100px;">
+								<div class="slds-truncate">{! $Label.c.elfLCXTaskManagerLabel_Date }</div>
+							</th>
+							<th scope="col" class="elfAlignLeft" style="">
+								<div class="slds-truncate">{! $Label.c.elfLCXTaskManagerLabel_Health }</div>
+							</th>
+							<th scope="col" class="" style="width: 25%; w_idth: 100px;">
+								<div class="slds-truncate">{! $Label.c.elfLCXTaskManagerLabel_Owner }</div>
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<aura:iteration items="{! v.Items }" var="item">
+					    	<tr class="elfItemRow" 
+					    		data-item-id="{! item.Id }" 
+					    	>
+								<!--<th scope="row" data-label="" class="elfItemId" style="padding: .25rem .25rem !important; text-align: right;">-->
+								<th scope="row" data-label="" class="elfItemId" style="padding: .25rem .75rem !important;">
+								    <ui:inputCheckbox text="{! item.Id }" />
+								</th>
+									
+								<!--<th scope="row" data-label="" class="elfItemId" style="padding: .25rem .75rem !important;">-->
+								    
+								<!--</th>-->
+									
+								<td data-label="" class="" style="{! 'padding-left:0px; white-space: normal; '+(! !(item.IsClosed)?' text-decoration: line-through; ':'') }" >
+								
+									<span style="font-size:10px;">
+										<aura:if isTrue="{! item.What!=null }">
+											<!--<a href="{!'/one/one.app#/sObject/' + item.What.Id + '/view' }">-->
+											<c:elfLCXLink href="{!'/lightning/r/sObject/' + item.What.Id + '/view' }" >
+												{! item.What ? '' +item.What.Name+'' : '' }
+											</c:elfLCXLink>
+											<!--</a>-->
+											<aura:if isTrue="{! item.Who!=null }">
+												<span> | </span>
+											</aura:if>
+										</aura:if>
+										<aura:if isTrue="{! item.Who!=null }">
+											<!--<a href="{!'/one/one.app#/sObject/' + item.Who.Id + '/view' }">-->
+											<c:elfLCXLink href="{!'/lightning/r/sObject/' + item.Who.Id + '/view' }" >
+												{! item.Who ? '' + item.Who.Name+'' : '' }
+											</c:elfLCXLink>
+											<!--</a>-->
+										</aura:if>
+										<aura:if isTrue="{! item.Who!=null || item.What!=null }">
+											<br/>
+										</aura:if>
+									</span>
+									<!--<c:elfLCXLink href="{! '/lightning/r/TEMP/'+ column.nameId  +'/view' }" >-->
+									<!--<button class="slds-button slds-button__neutral  elfHeader" onclick="{! c.onEditClick }"  style="font-family: FontAwesome; margin-right:0.5rem;" title="Edit Item" >-->
+								 <!--   	<i class="fas fa-edit"></i>-->
+								 <!--	</button>-->
+							 		<aura:if isTrue="{! item.Priority=='High' || item.Priority=='Normal' }">
+										<i class="{! (item.Priority=='High' ? 'fas' : 'far')+ ' fa-flag' }" style="{! 'margin: 0 .25rem; color:'+(item.Priority=='High' ? 'rgb(212, 26, 26);' : item.Priority=='Normal' ? 'rgb(119, 119, 119);' : 'rgb(119, 119, 119);') }"></i>
+										<!--<aura:set attribute="else">-->
+										<!--	{! item.Priority }-->
+										<!--</aura:set>-->
+									</aura:if>
+								 	<b class="elfSubjectItem" onclick="{! c.onEditClick }" style="color: rgb(0, 109, 204); cursor: pointer;">{! item.Subject }</b>
+									<c:elfLCXLink href="{!'/lightning/r/sObject/' + item.Id + '/view' }" >
+										<i class="fas fa-external-link-alt" style="font-size: 10px; margin: 0 .25rem;"></i>
+									</c:elfLCXLink>
+							
+									<!--<a href="{!'/lightning/r/sObject/' + item.Id + '/view' }" >-->
+									<!--</a>-->
+	
+								</td>
+								
+								<!--<td data-label="" class="" style="text-align:center;">-->
+									
+									<!--<aura:if isTrue="{! item.Priority=='Normal' }">-->
+									<!--	<i class="fas fa-flag" style="color: #e6932c;"></i>-->
+									<!--</aura:if>-->
+									<!--<aura:if isTrue="{! item.Priority=='Low' }">-->
+									<!--	<i class="fas fa-flag" style="color: #54a3e6;"></i>-->
+									<!--</aura:if>-->
+								<!--</td>-->
+									
+								
+								<td data-label="" class="elfAlignRight">
+									<!--<lightning:formattedDateTime value="{!item.CloseDate}"/>&nbsp;-->
+									<span style="{! (item.IsOverdue__c ? ' color: red; ' : '') }">
+									{!item.ActivityDate}
+									</span>
+									<!--<c:elfLCXLightningOutputFieldStandalone id="{!item.Id}" object="Task" field="ActivityDate" />								-->
+									<!--&nbsp;-->
+									<!--<span class="elfCloseStatusIndicator" title="{! item.___elfCloseStatus }">&nbsp;</span>-->
+								</td>
+								<td data-label="" class="" style="padding-right: 50px; font-size:10px;">
+									<!--<aura:unescapedHtml value="{!item.elfStatusIndicatorIcon__c}" />&nbsp;{!item.elfStatusIndicatorText__c}-->
+									<!--<aura:unescapedHtml value="{!item.elfStatusHealth__c}" /> ## {!item.elfStatusHealth__c}-->
+									<aura:unescapedHtml value="{!item.elfStatusHealthIcon__c}" />&nbsp;{!item.elfStatusHealthText__c}
+									
+								</td>
+								<td data-label="" class="" style="white-space: normal; ">
+									{!item.Owner.Name}
+								</td>
+							</tr>
+						</aura:iteration>
+					</tbody>
+				</table>	
+				<aura:if isTrue="{! v.ItemsTotalCount > v.ItemsShowLimit }">
+					<div style="height: 0.75rem;"></div>
+					<div class="elfAlignCenter">
+						<button class="slds-button slds-button-_-neutral  elf_Header " onclick="{! c.onShowMoreClick }" >Show more of total {!v.ItemsTotalCount}</button>
+					</div>
+				</aura:if>
+			</div>
+			
+			
+		</div>
+	
+	<!--</div>-->
+	
+	<!--</aura:if>-->
+		
+</aura:component>

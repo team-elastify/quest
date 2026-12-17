@@ -1,0 +1,136 @@
+<!--
+/*_____________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify GmbH & Co. KG
+All rights reserved.
+
+
+<page name="elfDCCache" longname="elastify DC-Framework Cache Setup Controller">
+	<description>
+
+		Setup-Page to manage the field-id-cache used by the DC-Framework 		
+
+	</description>
+	<require>
+	</require>
+	<changelog>
+        <v n="0.1.1"> added Create Remote Site button plus error message if remote site missing				(2017-02-20, heim) </v>
+        <v n="0.1.0"> created																				(2017-01-23, pozar) </v>
+	</changelog>
+</page>
+
+_____________________________________________________________________________________________________________________________________*/
+-->
+<apex:page id="elfDCCache" controller="elfDCCache" action="{!init}"
+	docType="html-5.0" showHeader="false"  standardStylesheets="true" applyBodyTag="true" applyHtmlTag="false"
+>
+    
+	<div class="slds">
+	    <c:elfVCX >
+	        <apex:form id="elfForm" styleClass="elfForm bootstrap">
+		        <apex:actionFunction name="refreshCacheItems" 			action="{!refreshCacheItems}" 			reRender="dataPanel" status="actionStatus"/>
+		        <apex:actionFunction name="clearCacheItems" 			action="{!clearCacheItems}" 			reRender="dataPanel" status="actionStatus"/>
+		        <apex:actionFunction name="messageRemoteSiteCreated" 	action="{!messageRemoteSiteCreated}" 	reRender="dataPanel" status="actionStatus"/>
+		    </apex:form>
+	    
+		    <apex:actionStatus id="actionStatus" startText="Please wait..."></apex:actionStatus>
+			
+			<apex:outputPanel id="dataPanel">
+			    <apex:pageMessages id="messages" escape="false"/>
+			    <table border="0" cellpadding="3" cellspacing="0">
+			        <tr>
+			            <th colspan="2">
+			                <apex:outputPanel id="remoteSiteMissing" rendered="{!remoteSiteMissing}">
+			                	<button type="button" onclick="view.addRemoteSite()">Add Remote Site Loopback</button>	
+			                </apex:outputPanel>
+			                <button type="button" onclick="refreshCacheItems()">Refresh Cache</button>
+			                <button type="button" onclick="clearCacheItems()">Clear Cache</button>
+			            </th>
+			        </tr>
+			        <tr>
+			            <th>
+			                Field Id
+			            </th>
+			            <th>
+			                Field Name
+			            </th>
+			        </tr>
+			        <apex:repeat value="{!cacheResult}" var="fieldId">
+			            <tr>
+			                <td>{!fieldId}</td>
+			                <td>{!cacheResult[fieldId]}</td>
+			            </tr>
+			        </apex:repeat>
+			    </table>
+			
+			</apex:outputPanel>
+	
+		</c:elfVCX>
+	</div>
+
+
+	<script>
+        $(document).ready(function(){
+            view.init();
+        });
+
+		
+
+		view = {
+			urlHost 					: location.host,
+			sfSessionId					: '{!JSENCODE($Api.Session_ID)}',
+			init : function() {
+			},
+			afterRerender : function() {
+			},
+			addRemoteSite: function() {
+	
+			    var binding = new XMLHttpRequest();
+			    var request = ''
+			        +'<?xml version="1.0" encoding="utf-8"?>'
+			        +'<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+			            +'<env:Header>' 
+			                +'<urn:SessionHeader xmlns:urn="http://soap.sforce.com/2006/04/metadata">' 
+			                    +'<urn:sessionId>'+view.sfSessionId+'</urn:sessionId>' 
+			                +'</urn:SessionHeader>' 
+			            +'</env:Header>' 
+			            +'<env:Body>' 
+			                +'<createMetadata xmlns="http://soap.sforce.com/2006/04/metadata">' 
+			                    +'<metadata xsi:type="RemoteSiteSetting">' 
+			                        +'<fullName>elfBauCRM_loopback_'+elf.xt.getTimestamp()+'</fullName>' 
+			                        +'<description>elastify CodeFusion R1 - Loopback Access for Metadata API</description>' 
+			                        +'<disableProtocolSecurity>false</disableProtocolSecurity>' 
+			                        +'<isActive>true</isActive>' 
+			                        +'<url>https://'+view.urlHost+'</url>' 
+			                    +'</metadata>' 
+			                +'</createMetadata>' 
+			            +'</env:Body>' 
+			        +'</env:Envelope>'
+			    ;
+			    binding.open('POST', 'https://'+view.urlHost+'/services/Soap/m/31.0');
+			    binding.setRequestHeader('SOAPAction','""');
+			    binding.setRequestHeader('Content-Type', 'text/xml');
+			    binding.onreadystatechange =
+			        function() {
+			            if(this.readyState==4) {
+			                var parser = new DOMParser();
+			                var doc  = parser.parseFromString(this.response, 'application/xml');
+			                var errors = doc.getElementsByTagName('errors');
+			                var messageText = '';
+			                for(var errorIdx = 0; errorIdx < errors.length; errorIdx++){
+			                    messageText+= errors.item(errorIdx).getElementsByTagName('message').item(0).innerHTML + '\n';
+			                    console.log(messageText);
+			                }
+			                console.log('[loopback] successfully created.');
+			                messageRemoteSiteCreated();
+			                // window.location.reload(); 
+			            }
+			        }
+			    binding.send(request);
+			},
+		};	
+	
+	</script>
+
+
+</apex:page>

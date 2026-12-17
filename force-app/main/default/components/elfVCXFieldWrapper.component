@@ -1,0 +1,101 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="elfVCXFieldWrapper" longname="VCX Wrapper Component">
+    <description>
+
+        Wrapped for apex:input... and apex:select... bound to properties instead of object-fields
+        For object-fields use elfVCXField instead. 
+        Usage is to get a consistent Layouts for the VCX Framework.
+        
+        Example:
+       
+        	<c:elfVCXFieldWrapper 											span="xs-12 sm-6 lg-6"
+        		label="example label"
+        		tooltip="example tooltip text"
+        	>
+        		<apex:inputText value="{!anyControllerProperty}" />	
+        	</c:elfVCXFieldWrapper>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> added labelHide and removed label-escaping 											(2018-03-28, heim) </v>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.0"> created																				(2017-02-23, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+<apex:component controller="elfVCXController">
+
+    <apex:attribute name="label"        description="." type="String"       required="false" />
+	<apex:attribute name="labelHide" 	description="." type="Boolean"	 	required="false" />
+    
+    <apex:attribute name="tooltip"      description="." type="String"       required="false" />
+    <!--<apex:attribute name="required"     description="." type="Boolean"      required="false" />-->
+    <apex:attribute name="requiredHtml" description="." type="Boolean"      required="false" />
+    <!--<apex:attribute name="onchange"     description="." type="String"       required="false" />-->
+    <!--<apex:attribute name="onkeyup"      description="." type="String"       required="false" />-->
+    <apex:attribute name="style"        description="." type="String"       required="false" />
+    <apex:attribute name="styleClass"   description="." type="String"       required="false" />
+    <!--<apex:attribute name="controlStyle" description="." type="String"       required="false" />-->
+    <!--<apex:attribute name="controlClass" description="." type="String"       required="false" />-->
+    <apex:attribute name="size"         description="." type="String"       required="false"   default="xs" />
+    <apex:attribute name="span"         description="." type="String"       required="false"   assignTo="{!aSpan}" default="lg-6 md-6 sm-6 xs-12" />
+    
+    <div class='elfField elfFieldWrapper form-group form-group-{!size} {! if(requiredHtml,"requiredInput","")  } {!spanRendered} {!styleClass} ' 
+        style="{!style}" 
+        elfControlClass="input-{!size}"
+    >    
+
+        <apex:outputPanel rendered="{! label!=null }" layout="none">
+            <label for="">
+				<apex:outputPanel rendered="{! labelHide!=true }" layout="none">
+                	<apex:outputText value="{!label}" escape="false" /> 
+                </apex:outputPanel>
+                <apex:outputPanel rendered="{! IF(tooltip!=null,true,false) }" layout="none">
+                    <c:elfVCXIcon name="utility/info" color="rgb(159, 170, 181)" size="13px"  
+                        style=""  
+                        styleClass="tooltipster"
+                        backgroundColor="transparent"
+                        tooltip="{!tooltip}"
+                    />
+                </apex:outputPanel>
+            </label>
+        </apex:outputPanel>
+		
+		<div class="elfFieldWrapperBody">
+        	<apex:componentBody />
+		</div>
+
+    </div>
+
+    
+    
+    
+</apex:component>

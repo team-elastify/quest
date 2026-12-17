@@ -1,0 +1,185 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.0"> created																				(2017-06-24, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component controller="elfVCXController">
+
+	<!-- ace -->
+   	<apex:includeScript value="{!URLFOR($Resource.elfACE, '/src/ace.js')}"/>
+   	<apex:includeScript value="{!URLFOR($Resource.elfACE, '/src/ext-language_tools.js')}"/>
+ 	<link  href="{!URLFOR($Resource.elfACE, '/styles/ace_editor.css')}" type="text/css" rel="stylesheet"></link>
+
+
+	<apex:attribute name="object" 		type="SObject"	 	required="true"    assignTo="{!aObject}" 								description="."/>
+	<apex:attribute name="field" 		type="String"	 	required="true" 														description="."/>
+
+	<apex:attribute name="mode" 		type="String"	 	required="false"   							default="html" 				description="."/>
+
+
+	<!--<apex:attribute name="name" 		type="String"	 	required="false"   							 							description="."/>-->
+	
+	<!--<apex:attribute name="editorType" 	type="String"	 	required="false"   							default="classic" 			description="."/>-->
+	<!--<apex:attribute name="label" 		type="String"	 	required="false" 														description="."/>-->
+	<!--<apex:attribute name="labelHide" 	type="Boolean"	 	required="false" 														description="."/>-->
+	<!--<apex:attribute name="required"		type="Boolean"	 	required="false" 														description="."/>-->
+	<!--<apex:attribute name="readonly"		type="Boolean"	 	required="false" 							default="false"				description="."/>-->
+	<apex:attribute name="requiredHtml"	type="Boolean"	 	required="false" 														description="."/>
+	<!--<apex:attribute name="onchange"		type="String"	 	required="false" 														description="."/>-->
+	<!--<apex:attribute name="onkeyup"		type="String"	 	required="false" 														description="."/>-->
+	<apex:attribute name="style" 		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="styleClass" 	type="String"	 	required="false" 														description="."/>
+	<!--<apex:attribute name="controlStyle"	type="String"	 	required="false" 														description="."/>-->
+	<apex:attribute name="controlClass"	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="size" 		type="String"	 	required="false"   							default="xs" 				description="."/>
+	<apex:attribute name="span" 		type="String"	 	required="false"   assignTo="{!aSpan}" 		default="md-6 sm-6 xs-6" 	description="."/>
+	
+    <div class='elfField form-group form-group-{!size} {! if(requiredHtml,"requiredInput","")  } {!spanRendered} {!styleClass} ' 
+    	style="{!style}" 
+    	elfControlClass="{!controlClass} input-{!size}"
+    >    
+
+
+		<apex:inputTextarea value="{!object[ field ]}" 
+			id="elfVCXFieldCodeEditorACE"
+			html-instance="{! objectType+'.'+field  }"
+			style="display:none"
+			styleClass="elfVCXFieldCodeEditorACE textarea {! objectType+'-'+field  }"
+		/>
+		
+		<div class="elfVCXFieldCodeEditorACE editor {! objectType+'-'+field  }"
+			id="{! objectType+'.'+field  }"
+			instance="{! objectType+'.'+field  }"
+			style="border: silver solid 1px; height: 400px; width: 100%; m_argin-left:20px; position:relative; ">
+		</div>
+
+
+
+    </div>
+
+	<script>
+	 	if(typeof(elfVCX.extensions.elfVCXFieldCodeEditorACE)=='undefined') {
+			var self = elfVCX.extensions.elfVCXFieldCodeEditorACE = {
+				instances			: {},
+				// init:function(){},
+				afterRerender:function(){
+					// console.log('elfVCXFieldCodeEditorACE.afterRerender() ::' ); 
+					$('.elfVCXFieldCodeEditorACE.editor').not('.processed').each(function(){
+						var wrapper 				= this;
+						var instanceId				= $(wrapper).attr('id');
+						var textarea				=  $('.elfVCXFieldCodeEditorACE.textarea[instance="'+instanceId+'"]');
+				        var editor 					= ace.edit( instanceId );
+				       	self.instances[instanceId] 	= editor;
+	
+						console.log('elfVCXFieldCodeEditorACE.afterRerender(',instanceId,') ::' ); 
+	
+				        // editor.focus(); 			// this is a good time and a good place to set the focus
+				        editor.getSession().setMode("ace/mode/{!mode}"); 
+				        editor.setShowPrintMargin(false);
+				        editor.setTheme( );
+				        $('.ace_editor').css('line-height','100%'); 
+				        editor.setValue( textarea.val() );
+	
+	 					editor.on("change", function() {
+	 						console.log('change' ); 
+	 						textarea.val( editor.getValue() );
+	 					});
+						self.initEditor(editor);
+						editor.selection.moveCursorTo(0,0,true);
+						$(wrapper).addClass('processed');
+					});
+				},
+				initEditor:function( editor ){
+					editor.commands.addCommand({                                                                    // ctrl-d: duplicate selection
+					    name: 'duplicateSelection',
+					    bindKey: {win: 'Ctrl-D',  mac: 'Command-D'},
+					    exec: function(editor) {
+	                    	var lineMode 	= false;
+							var cursor 		= editor.getCursorPosition();
+							if(editor.selection.isEmpty()) { 
+								lineMode	= true;
+								editor.selection.selectLine(); 
+							}
+							editor.duplicateSelection();
+							if(lineMode) {
+								editor.selection.moveCursorTo(cursor.row,cursor.column,false);
+								editor.selection.clearSelection(); 
+							}
+					    },
+					    readOnly: false // false if this command should not apply in readOnly mode
+					});
+					editor.commands.addCommand({
+					    name: 'toggleComment',
+					    bindKey: {win: 'Ctrl-7',  mac: 'Command-7'},
+					    exec: function(editor) {
+					        editor.toggleCommentLines();
+					    },
+					    readOnly: false // false if this command should not apply in readOnly mode
+					});
+					editor.commands.addCommand({
+					    name: 'findNext',
+					    bindKey: {win: 'F3',  mac: 'F3'},
+					    exec: function(editor) {
+					        editor.findNext();
+					    },
+					    readOnly: false // false if this command should not apply in readOnly mode
+					});
+					editor.commands.addCommand({ // strg+r solution found http://stackoverflow.com/questions/17633324/ace-editor-change-ctrlh-keybinding
+					    name: "replace",
+					    bindKey: {win: "Ctrl-R", mac: "Command-Option-F"},
+					    exec: function(editor) {
+					        ace.config.loadModule("ace/ext/searchbox", function(e) {
+					             e.Search(editor, true);  
+					             var kb = editor.searchBox.$searchBarKb // take care of keybinding inside searchbox // this is too hacky :( 
+					             command = kb.commands["Ctrl-f|Command-f|Ctrl-H|Command-Option-F"]
+					             if (command.bindKey.indexOf("Ctrl-R") == -1) {
+					                 command.bindKey += "|Ctrl-R"
+					                 kb.addCommand(command) 
+					             }
+					         });
+					    }
+					});                
+					
+				},
+			} 
+	 	}
+
+	</script>
+	
+	
+	
+</apex:component>

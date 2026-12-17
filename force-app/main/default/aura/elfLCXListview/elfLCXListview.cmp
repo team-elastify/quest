@@ -1,0 +1,862 @@
+<aura:component controller="elfLCXListview" implements="forceCommunity:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:appHostable,force:lightningQuickAction" access="global">
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    
+    	Lightning Aura Component as replacement for Salesforce Standard Related List, to overcome the limitations 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+		<metadata="/classes/elfLCXListview" 							min="0.1.4" />
+		<metadata="/aura/elfLCXRecordNew" 								min="0.1.4" />
+		<metadata="/aura/elfLCXLayoutSection"							min="0.1.4" />
+		<metadata="/aura/elfLCXMultipicklistRapsacnz"					min="0.1.4" />
+		<metadata="/aura/elfLCXListview_Modal"							min="0.1.4" />
+		<metadata="/aura/elfLCXListview_FileUploadWrapper"				min="0.1.4" />
+		<metadata="/staticresources/elfJquery_js"						min="2.2.4" max="2.2.4" />
+		<metadata="/staticresources/elfLodash_js"						min="4.17.11" />
+		<metadata="/staticresources/elfTools_js"						min="0.2.5" />
+		<metadata="/staticresources/elfStrings_js"						min="0.1.2" />
+		<metadata="/staticresources/elfLCX_js"							min="0.0.1" />
+		<metadata="/staticresources/elfLCXMicroFramework_js"			min="0.2.5" />
+		<metadata="/staticresources/elfHjson_js"						min="3.1.2" />
+    </require>
+    <changelog>
+        <v n="0.5.6"> made recordId accessable to the component												(2021-02-08, heim) </v>
+        <v n="0.5.5"> ccs fixes																				(2020-06-03, heim) </v>
+        <v n="0.5.4"> Files: check if no preview + fix links and thumbs, autoprefixing custom fields to CV	(2019-12-16, heim) </v>
+        <v n="0.5.3"> deactivated some console.log() and cleanup											(2019-12-13, heim) </v>
+        <v n="0.5.2"> added attrs uploadLinkVisibility, uploadLinkShareType									(2019-10-23, heim) </v>
+	   	<v n="0.5.0"> Fix indicator-icons for filter und sort bug											(2019-08-09, awad) </v>
+	   	<v n="0.4.9"> Fix refresh bug after editing a record + searchKeyword by clicking on x refresh		(2019-07-26, awad) </v>
+    	<v n="0.4.8"> fixed sort indicator																	(2019-07-17, heim) </v>
+    	<v n="0.4.7"> added implements forceCommunity:availableForAllPageTypes								(2019-07-05, heim) </v>
+    	<v n="0.4.6"> improved table header and CSS															(2019-07-03, heim) </v>
+    	<v n="0.4.5"> added refresh after upload															(2019-05-25, heim) </v>
+    	<v n="0.4.4"> big update, added new attribute , updated filelistview design							(2019-05-24, awad) </v>
+    	<v n="0.4.3"> fixed: invalid columns do no longer creat an exception. added waringMessages			(2019-05-19, heim) </v>
+    	<v n="0.3.9"> add contentDocumentImageMaxWidth + contentDocumentImageMaxHeight						(2019-05-16, heim) </v>
+    	<v n="0.3.8"> fixed sort arrow padding																(2019-05-11, heim) </v>
+    	<v n="0.3.7"> modifications to make the component compatible with files								(2019-04-30, awad) </v>
+    	<v n="0.3.6"> fix picklists bug + added the possibility to filter using normal picklist				(2019-03-01, awad) </v>
+		<v n="0.3.5"> using plural label, fixed filter-button border, impproved zero items display			(2019-02-26, heim) </v>
+		<v n="0.3.4"> moved CSS for .elfStickyHeader to elfLCX_css, added elfLodash_js						(2019-02-11, heim) </v>
+		<v n="0.3.3"> backport from xe318: needed to globalize designer attrs for manage package 			(2019-02-11, heim) </v>
+		<v n="0.3.2"> fixed several new bugs, used relaxed JSON notation for elfLCXRecordNew defaultValues	(2019-01-30, heim) </v>
+		<v n="0.3.1"> added elfLCXRecordNew																	(2019-01-29, douici) </v>
+		<v n="0.3.0"> code cleanup																			(2019-01-15, heim) </v>
+		<v n="0.2.9"> added elfLCXLabel_New + fixed padding between Action Buttons							(2018-12-14, awad) </v>
+		<v n="0.2.8"> mobile css modified , new icon attribute , layoutsection updated						(2018-12-13, awad) </v>
+		<v n="0.2.7"> new attributes added + filter UI changes												(2018-12-10, awad) </v>
+		<v n="0.2.6"> improved rendering for dates and numbers. MASSIVE refactoring							(2018-12-06, heim) </v>
+		<v n="0.2.3"> added keylistner to elfSearchKeywords + fixed percent column							(2018-12-06, awad) </v>
+		<v n="0.2.2"> added debugMode, more bugfixes, CSS fixes												(2018-12-04, heim) </v>
+		<v n="0.2.1"> attibute fieldLabels deleted , made the iteration on columnInfos						(2018-12-04, awad) </v>
+		<v n="0.2.0"> added sortBaseSoql and filterBaseSoql, fixed CSS										(2018-12-03, heim) </v>
+		<v n="0.1.9"> fixed links by name and references													(2018-11-30, awad) </v>
+		<v n="0.1.8"> code refactoring - deeply switched to fieldReferences (ongoing)						(2018-11-28, heim) </v>
+		<v n="0.1.7"> refactoring																			(2018-11-27, heim) </v>
+		<v n="0.1.6"> renaming attibutes																	(2018-11-27, awad) </v>
+		<v n="0.1.5"> added error display																	(2018-11-26, heim) </v>
+        <v n="0.1.4"> refactoring css-classes, css adjustments												(2018-11-26, heim) </v>
+        <v n="0.1.3"> all number fields will be displayed with formattednumber + save old filters 			(2018-11-26, awad) </v>
+        <v n="0.1.2"> cleaned + replaced the modal duplication with c:elfLCXListview_Modal 					(2018-11-23, awad) </v>
+        <v n="0.1.1"> updated 																				(2018-10-29, awad) </v>
+        <v n="0.1.0"> created																				(2018-10-26, awad) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+	<!--BASICS-->
+	<aura:attribute name="recordId"							type="String"			default="" 						access="global" />
+	<aura:attribute name="recordObjectName"					type="String"			default="" 	/>
+	<aura:attribute name="componentName"					type="String"			default="elfLCXListview"/>
+	<aura:attribute name="guid"								type="String"						/>
+	<aura:attribute name="cssPrefix"						type="String"						/>
+	<aura:attribute name="isModal"							type="Boolean"			default="false"/>
+	<aura:attribute name="isSticky"							type="Boolean"			default="false"/>
+	<aura:attribute name="isMobile"							type="Boolean"			default="false"/>
+	<aura:attribute name="mode"								type="String"			default="view"/>
+	<!--DESIGNER-->
+	<aura:attribute name="title"							type="String"			default=""						access="global"	/>
+	<aura:attribute name="icon"								type="String"			default=""						access="global"	/>
+	<aura:attribute name="columns"							type="String"			default=""						access="global"	/>
+	<aura:attribute name="childRelationshipName"			type="String"			default=""  					access="global"	/>
+	<aura:attribute name="limit"							type="Integer"			default="20"					access="global"	/>
+	<aura:attribute name="limitIncrement"					type="Integer"			default="10"					access="global"	/>
+	<aura:attribute name="filterColumns"					type="String"			default=""						access="global"	/>
+	<aura:attribute name="filterBaseSoql"					type="String"			default=""  					access="global"	/>
+	<aura:attribute name="sortBaseSoql"						type="String"			default=""  					access="global"	/>
+	<aura:attribute name="showActionButtons"				type="Boolean"			default="false"					access="global"	/>
+	<aura:attribute name="showTotals"						type="Boolean"			default="true" 					access="global"	/>
+	<aura:attribute name="showNewButton"					type="Boolean"			default="false" 				access="global"	/>
+	<aura:attribute name="showNewButtonFields"				type="String"			default="" 						access="global"	/>
+	<aura:attribute name="showCheckboxes"					type="Boolean"			default="false" 				access="global"	/>
+	<aura:attribute name="debugMode"						type="Boolean"			default="false" 				access="global"	/>
+	<aura:attribute name="optionHeaderSticky"				type="String"			default="Basic"					access="global" />
+	<aura:attribute name="optionScrollbars"					type="String"			default="Off"					access="global" />
+	<aura:attribute name="columnPrefixesRemove"				type="Boolean"			default="false"					access="global" />
+	<aura:attribute name="sortDefault"						type="String"											access="global"	/>				
+	<aura:attribute name="overFlowEllipsis"					type="Boolean"			default="false"					access="global" />
+	<aura:attribute name="cellVerticalAlignment"			type="String"			default="Top"					access="global" />
+	<aura:attribute name="uploadEnabled"					type="Boolean"			default=""						access="global" />
+	<aura:attribute name="uploadDefaultFieldValues"			type="String"			default=""						access="global" />
+	<aura:attribute name="uploadLinkShareType"				type="String"			default="I"						access="global"/>
+	<aura:attribute name="uploadLinkVisibility"				type="String"			default="InternalUsers"			access="global"/>
+	
+	<aura:attribute name="uploadLabel"						type="String"			default=""						access="global"	/>
+	<!--INTERNAL-->
+	<aura:attribute name="contentDocumentImageMaxHeight"	type="Integer"			default="100"/>
+	<aura:attribute name="contentDocumentImageMaxWidth"		type="Integer"			default="100"/>
+	<aura:attribute name="contentDocumentImageRendition"	type="String"			default="THUMB720BY480"/>
+	<!--<aura:attribute name="contentDocumentImageRendition"	type="String"			default="ORIGINAL_Jpg"/>-->
+	<aura:attribute name="recordLookupField"				type="String"						/>
+	<aura:attribute name="itemsObjectName"					type="String"						/>
+	<aura:attribute name="itemsObjectLabel"					type="String"						/>
+	<aura:attribute name="itemsObjectIcon"					type="String"						/>
+	<aura:attribute name="rows"								type="Object[]"			default="" 	/> 
+	<aura:attribute name="columnInfos"						type="SObject"			default="{}"/>
+	<aura:attribute name="sortReferences"					type="String[]"			default="[]"/>
+	<!--ERROR + DEBUG -->
+	<aura:attribute name="error"							type="Boolean"						/>
+	<aura:attribute name="errorMessage"						type="String"						/>
+	<aura:attribute name="waringMessages"					type="String[]"						/>
+	<aura:attribute name="apexResult"						type="Object" />
+	<!--FILTER-->
+	<aura:attribute name="searchKeywords"					type="String"			default=""	/>
+	<aura:attribute name="filterViewIsOpen"					type="Boolean"			default="false"/>
+	<aura:attribute name="filterColumnsInfos"				type="Object[]"			default="[]"/>
+	<aura:attribute name="filterColumnsInfosByReferences"	type="Object"			default="{}"/>
+	<aura:attribute name="filters"							type="Object[]"			default="[]"/>
+	<aura:attribute name="filtersCount"						type="Integer"			default="0"/>
+	<aura:attribute name="filtersActiveCount"				type="Integer"			default="0" />
+	<aura:attribute name="booleanFiltersOptions" 			type="List" 			default="[
+																							    {'label': 'True', 'value': 'true'},
+																							    {'label': 'False', 'value': 'false'}
+																							 ]"/>
+	
+	<!--COUNTS-->
+	<aura:attribute name="itemsTotalCount"					type="String"						/>
+	<aura:attribute name="filteredItemsCount"				type="String"						/>
+	<aura:attribute name="showNewButtonModal"				type="Boolean"			default="true"/>
+	<aura:attribute name="afterReset"						type="Boolean"			default="false"/>
+	<!--EVENTS-->
+	
+	<aura:attribute name="headChechboxIsChecked"			type="Boolean"			default="false"/>
+	<aura:handler   name="selectChange" 					event="c:elfLCXMultipicklistRapsacnz_SelectChange"	action="{!c.multipicklist_onSelect}"/> <!-- this event will be fired by elfLCXMultipicklist component.-->
+	
+	<aura:handler 	event="force:showToast"					action="{!c.refreshButton_onClick}" 	/> <!-- force:showToast is fired after editing and saving record. so we add listner for this event to be able to referesh the page after record editing is done-->
+
+
+				<!--,$Resource.elfLodash_js-->
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCX_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+	/>
+	
+	<!--<span class="{! 'elfSpinner ' + v.componentName + ' ' + v.guid }" >-->
+	<!--	<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		-->
+	<!--</span>-->
+	
+	 	<!--{!v.cssPrefix} .elfFilterElement											{ z-index : 100;}-->
+	<style>
+
+	 /* FILTER SECTION */	
+		{!v.cssPrefix} .elfFilterSection											{ display: none; }
+		{!v.cssPrefix} .elfFilterReference > label									{ display: none; } <!--variant = "hidden-label" didn't work by lightning:select-->
+		{!v.cssPrefix} .elfFilterOperator > label									{ display: none; } <!--variant = "hidden-label" didn't work by lightning:select-->
+		{!v.cssPrefix} .elfInputPickListValues > label 								{ display: none; } <!--variant = "hidden-label" didn't work by lightning:select-->
+		{!v.cssPrefix} .elfDateOperatorList > label 								{ display: none; } <!--variant = "hidden-label" didn't work by lightning:select-->
+		{!v.cssPrefix} .elfFilterRow > td											{ padding: 1px 1px 1px 1px; }
+		{!v.cssPrefix} .e__lfFilterRow > td											{ p__adding: 0px 10px 3px 5px; }
+		{!v.cssPrefix} .e__lfFilterRow > td											{ padding-top: 10px; padding-bottom : 1.5px; }
+		{!v.cssPrefix} .e__lfFilterRow:first-child > td								{ padding-top: 2px; }
+		{!v.cssPrefix} .e__lfFilterRow:last-child > td								{ padding-bottom: 2px; }
+		{!v.cssPrefix} .elfFilterSection .slds-select 								{ height: calc(1.6rem + (1px * 2)); }
+		{!v.cssPrefix} .elfFilterSection .slds-input 								{ line-height: 1.6rem; min-height: 0; }
+		{!v.cssPrefix} .elfLCXLayoutSection .elfFilterTable .slds-select			{ height: 27px; }
+		{!v.cssPrefix} .elfFilterRadioGroup .slds-form-element__control .slds-radio	{ display : inline-block !important; }
+
+	 /* LAYOUTSECTION OVERRIDES */
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Title		{ width: 50%; max-width:100px; overflow:hidden; text-overflow:ellipsis; }  
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Body		{ padding: 0px 0px 0px 0px !important; border-top: none; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Title > span:hover  					
+																		{ text-decoration: underline; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection 			{ border-width: 1px; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Table 		{ }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Table td 	{ padding-bottom: 3px; padding-top: 3px; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection .slds-button_icon-border 				
+																					{ height:28px; width:28px; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Table td input 
+																					{ line-height: 26px; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection_Table > tr > td.firstCell 				
+																					{ padding-left: 15px; }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection .slds-select							
+																					{ height : calc(1.6rem + (1px * 2)); }
+		{!v.cssPrefix} .elfRoot.elfLCXLayoutSection .elfLCXLayoutSection button[data-element-id='searchClear']	
+																					{ line-height: calc( 0.8rem ); }
+	 /* HEADER */
+		{!v.cssPrefix} .elfSearchKeywords 	> label									{ display: none; } <!--variant = "hidden-label" didn't work by lightning:select-->
+		{!v.cssPrefix} .elfSelectLimit	> label										{ display : none !important; }
+		{!v.cssPrefix} .elfSelectLimit .slds-select									{ width : 100%; min-width: 60px; }
+		{!v.cssPrefix} .elfButtonIcon												{ background-color : white; }
+		{!v.cssPrefix}.showNewButton-true .elfButtonFilter	button					{ border-radius: 0px; border-left-width: 0px; border-right-width: 0px; }
+		{!v.cssPrefix}.showNewButton-false .elfButtonFilter	button					{ border-top-right-radius: 0px; border-bottom-right-radius: 0px; border-right-width: 0px; }
+		{!v.cssPrefix} .elfButtonFilter.elfActive button							{ background-color: #99ccff; }
+		{!v.cssPrefix} .elfScrollbarSection.enabled									{ overflow-x : auto; }
+		{!v.cssPrefix}.empty .elfLCXLayoutSection_Body  							{ display: none; }
+		{!v.cssPrefix}.empty .elfLCXLayoutSection_Table  							{ border-bottom: none; }
+		{!v.cssPrefix}.empty .elfLCXLayoutSection_Table > tr > td.firstCell 		{ border-bottom-left-radius: 5px; }
+	   	{!v.cssPrefix}.empty .elfLCXLayoutSection_Table > tr > td:last-child  		{ border-bottom-right-radius: 5px; } 
+	   	{!v.cssPrefix}.empty .elfSearchKeywords  									{ display: none; } 
+	   	{!v.cssPrefix}.empty .elfSelectLimit  										{ display: none; }
+	   	{!v.cssPrefix} .elfWarningSection .slds-form-element__icon					{ padding-top : 0px;}
+		{!v.cssPrefix} .overFlowEllipsis											{ white-space: nowrap; 
+																					  max-width: 40px; 
+																					  overflow-x: hidden;
+																					  text-overflow: ellipsis;}
+	 /* ITEMS TABLE */	
+		{!v.cssPrefix} table.elfItemsTable 											{ border-top: none; border-bottom: none; }
+		.o___ptionHeaderSticky-Extended .elfItemsTable .elfHeaderRow > * 			{ border: green solid 1px; position: fixed; }
+		
+		{!v.cssPrefix} .elfItemsTable > * > tr > *:first-child						{ padding-left: 15px; }
+		{!v.cssPrefix} .elfItemsTable > * > tr > *:last-child						{ padding-right: 15px; }
+		{!v.cssPrefix} .elfEditRecordColumn											{ c__ursor: pointer; padding-right : 3px;}
+		{!v.cssPrefix} .elfTotalRow > td 											{ font-weight: bold; background-color: rgb(244, 246, 249); border-bottom: none; }
+		{!v.cssPrefix} .elfItemsTable td											{ padding: 2px 4px 2px 1px; vertical-align: top; white-space: normal; }
+		{!v.cssPrefix} .elfItemsTable th											{ padding: 4px 4px 2px 1px; vertical-align: top; font-weight: normal; }
+		{!v.cssPrefix} .elfItemsTable .elfHeaderRow > *								{ border-bottom: silver solid 1px; b_order-top: silver solid 1px; b_ox-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10); 
+																					  background: rgb(250, 250, 249); }
+		{!v.cssPrefix} .elfItemsTable .elfColumnHeader.sortable						{ cursor: pointer; }
+		{!v.cssPrefix} .elfItemsTable .elfColumnHeader.unsortable					{ cursor: not-allowed; }
+		{!v.cssPrefix} .elfItemsTable .elfNoWrap									{ white-space: nowrap; }
+		{!v.cssPrefix} .elfItemsTable .elfWrap										{ white-space: normal; }
+		{!v.cssPrefix} .elfItemsTable .elfCheckBoxColumn							{ padding-top: 3px; }
+		{!v.cssPrefix} .elfItemsTable .elfActionColumn								{ padding-top: 1px; padding-bottom: 3px; width: 1px; }
+		{!v.cssPrefix} .el__NOT_GOOD_AND_NOT_WORKING__fItemsTable thead th			{ position: sticky !important; top: 0; z-index: 10; padding: .25rem .75rem; border-bottom: 1px solid lightgray; }
+		
+	 /* ERROR */
+		{!v.cssPrefix} .elfErrorSection												{ background-color:#ffaaaa; color:#aa0000; border: #aa0000 solid 1px; border-radius: 5px; padding: 10px; font-weight: bold; }
+		{!v.cssPrefix} .elfErrorMessageDetails										{ font-weight: normal; }
+
+	 /* MODAL */
+		{!v.cssPrefix} .elfFullSizeModal											{ display: none; }
+		{!v.cssPrefix} .elfModalSearchTool											{ display: none; }
+		.slds-modal__content														{ height: 100vh !important; }
+		.slds-modal__container														{ width: 99% !important; }
+		
+	 /* RECORD-NEW */
+		{!v.cssPrefix} .elfRecordNewDialog .slds-modal__container					{ width: 55% !important; }
+		{!v.cssPrefix} .elfRecordNewDialog .slds-modal__content						{ height: auto !important; }
+		{!v.cssPrefix} .elfRecordNewHeader											{ display: flex; justify-content: space-between; border-bottom: 2px solid rgb(214, 221, 231);
+																					  align-items: center; padding: 0.5em !important; flex-direction: row-reverse; background-color: rgb(244, 246, 249); }
+		{!v.cssPrefix} .elfRecordNewHeader h6										{ font-weight: 400; font-size: 1rem; }
+		{!v.cssPrefix} .elfRecordNewContent											{ position: relative; border-bottom-left-radius: 5px; 
+																					  border-bottom-right-radius: 5px; }
+		{!v.cssPrefix} .elfRecordNewFooter											{ display: none; }
+
+	 /* MOBILE OVERRIDES */	 
+		 @media only screen and (max-width: 1024px) {
+		 	{!v.cssPrefix} .elfLCXLayoutSection .slds-button_icon-border			{ height : 35px; width : 35px;}
+			{!v.cssPrefix} .elfLCXLayoutSection_Table td input						{ line-height : 32px;}
+			{!v.cssPrefix} .elfLCXLayoutSection .slds-select						{ height : 35px;}
+			{!v.cssPrefix} .elfActionColumn svg										{ height : 20px !important; width : 20px !important;}
+		 	{!v.cssPrefix} .elfLCXLayoutSection 									{ height: 100vh !important;}
+		 	{!v.cssPrefix} .elfModalSearchTool										{ display: none !important;}
+		 }
+
+	</style>
+	
+	<aura:if isTrue="{!v.cellVerticalAlignment == 'Middle'}">
+		<style>
+			{!v.cssPrefix} .elfItemsTable td											{vertical-align: middle;}
+		</style>
+	</aura:if>
+	
+	<div class="{!''
+			+'elfRoot ' + v.componentName + ' ' + v.guid  + ' ' 
+			+ ' optionScrollbars-' 				+  v.optionScrollbars 		+ ' '
+			+ ' optionHeaderSticky-' 			+  v.optionHeaderSticky 	+ ' '
+			+ ' showNewButton-'					+  v.showNewButton			+ ' '
+			+ ( v.itemsObjectName == 'ContentDocumentLink' ? ' elfRelatedList_Files ' : '')	+ ' '
+			+ ( v.showNewButton ?''   			+ ' showNewButton '         :'')
+			+ ( v.itemsTotalCount==0 ?''   	+ ' empty '         		:'')
+		}" 
+		style="position:relative; d___isplay: none;"
+	>
+
+		<span class="{! 'elfSpinner' }" >
+			<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		
+		</span>
+
+
+
+		<!-- MODALS AND AUXILIARY COMPONENTS -->
+		<aura:if isTrue="{! !v.isModal}">
+			<c:elfLCXListview_Modal aura:id="elfModal" recordId="{!v.recordId}"	columns="{!v.columns}"	childRelationshipName="{!v.childRelationshipName}" limit="{!v.limit}" filterColumns="{!v.filterColumns}" filterBaseSoql= "{!v.filterBaseSoql}" sortBaseSoql="{!v.sortBaseSoql}"  dialogContainerClasses="elfLCXModal"/>
+		</aura:if>
+		<aura:if isTrue="{! v.itemsObjectName != null }">
+			<c:elfLCXRecordNew objectName="{!v.itemsObjectName}" fields="{!v.showNewButtonFields}" hideModal="{!v.showNewButtonModal}" onSave="{! c.refreshButton_onClick }" 
+				defaultValues="{!''
+					+'{'
+						+''+v.recordLookupField+''			+' : &quot;'+v.recordId+'&quot;,'
+					+'\u007d' 
+				}" 
+			/>
+		</aura:if>
+		<aura:if isTrue="{! v.error}">
+			<div class="elfErrorSection">
+				<aura:unescapedHtml value="{!v.errorMessage}"/>
+			</div>
+		</aura:if>
+
+		<!-- MAIN COMPONENT -->
+		<aura:if isTrue="{!v.itemsObjectIcon}">
+			<c:elfLCXLayoutSection 
+				title="{! ''
+					+ ( v.title ? v.title : v.itemsObjectLabel ) 
+					+ ' (' + v.filteredItemsCount  
+						+ ( v.filteredItemsCount &lt; v.itemsTotalCount ? ''  
+							+'/' + v.itemsTotalCount +''
+						: '')		
+					+ ')'
+				}" 
+				icon="{! ''
+					+ ( v.icon ? v.icon : v.itemsObjectIcon)
+				}"
+				collapsible="{! v.itemsTotalCount!=0 ? true : false }"
+				border="true"
+			>
+				
+				<!-- HEADER -->
+				<div class="elfHeader elfHeaderToolbar" style="display: inline-block; d_isplay: flex;">
+					<table class="elfListHeaderTable" style="width:auto;">
+						<tbody>
+							<tr>
+								<aura:if isTrue="{!v.filterBaseSoql != '' 	&amp;&amp; v.filterBaseSoql != null}">
+									<td class="elfWarningSection" style="padding-right:6px; padding-bottom:3px; width:1px;">
+										<lightning:helptext
+											iconName="utility:filterList"
+									        content="{! v.filterBaseSoql }"
+									    />
+								    </td>
+								</aura:if>
+								<aura:if isTrue="{!v.sortBaseSoql != '' &amp;&amp; v.sortBaseSoql != null}">
+									<td class="elfWarningSection" style="padding-right:6px; padding-bottom:3px; width:1px;">
+										<lightning:helptext
+											iconName="utility:sort"
+									        content="{! v.sortBaseSoql }"
+									    />
+								    </td>
+								</aura:if>
+								<aura:if isTrue="{! v.itemsObjectName=='ContentDocumentLink' &amp;&amp; v.uploadEnabled }">
+									
+										<td style="padding-right : 6px; font-size:11px; ">
+											<c:elfLCXFileUpload 
+												recordId				= "{! v.recordId }" 
+												defaultFieldValues		= "{! v.uploadDefaultFieldValues }"
+												linkShareType			= "{! v.uploadLinkShareType }"
+												linkVisibility			= "{! v.uploadLinkVisibility }"
+												label 					= "{! v.uploadLabel }"
+												onUploadComplete		= "{! c.fileUpload_onUploadComplete }"
+											/>
+										</td>
+										<!--<aura:if isTrue="{!and (v.childRelationshipName == 'ContentDocumentLinks' , v.isMobile)}">-->
+										<!--	<c:elfLCXListview_FileUploadWrapper recordId = "{!v.recordId}"/>-->
+										<!--</aura:if>-->
+								
+								</aura:if>
+								<aura:if isTrue="{! v.itemsTotalCount>0 }">
+									<td class="elfSearchKeywordsCell" width="80%" style="padding-right:6px; min-width:130px; " data-eventhandler-inited="false">
+										<span onkeypress="{!c.searchKeywords_Change}">
+											<lightning:input 
+												class="elfSearchKeywords" value="{!v.searchKeywords}"
+												placeholder="{!$Label.c.elfLCXLabel_Search + '...'}"  type="Search" label="-" variant="hidden-label" onchange="{!c.searchKeywordOnChange}"
+											/>
+										</span>
+									</td>
+									<td class="elfSelectLimitCell" style="padding-right : 6px;">
+										<lightning:select class="elfSelectLimit" value="{!v.limit}" onchange="{!c.refreshButton_onClick}">
+											<option value="10">10</option>
+											<option value="20">20</option>
+											<option value="50">50</option>
+											<option value="100">100</option>
+											<option value="200">200</option>
+											<option value="500">500</option>
+											<option value="0">All</option>
+										</lightning:select>
+									</td>
+								</aura:if>
+									<td style="width: 1px;">
+										<lightning:buttongroup>
+											<aura:if isTrue="{!and (v.showNewButton , v.childRelationshipName != 'ContentDocumentLinks')}">
+												<lightning:button label="{!$Label.c.elfLCXLabel_New}" onclick="{! c.recordCreateButton_onClick }" />
+											</aura:if>
+											<aura:if isTrue="{!v.filterColumns != '' &amp;&amp; v.filterColumns != null}">
+												<lightning:buttonIconStateful 
+													class			= "{! ' elfButtonIcon elfButtonFilter ' + ( v.filtersActiveCount>0 ? ' elfActive ' : '') }" 
+													iconName		= "utility:filterList" 
+													selected		= "" 
+													onclick			= "{!c.filterViewToggle_onClick}" 		
+													alternativeText = "Toggle Filter Panel" 	
+												/>
+											</aura:if>
+											<lightning:buttonIcon class="elfButtonIcon" iconName="utility:undo"		variant="border"  onclick="{!c.resetButton_onClick}"		alternativeText="reset"		/>
+											<lightning:buttonIcon class="elfButtonIcon" iconName="utility:refresh"	variant="Neutral" onclick="{!c.refreshButton_onClick}"		alternativeText="refresh"	/>
+										</lightning:buttongroup>
+									</td>
+								<aura:if isTrue="{! v.itemsTotalCount==0 }">
+									<td style='min-width:25px; width:25px; max-width:25px;'>&nbsp;</td>
+								</aura:if>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				
+				<!-- FILTER SECTION -->
+				
+				<div class="elfFilterSection" style="background-color: #99ccff; padding-bottom: 5px; padding-top: 3px;">
+					<table class="elfFilterTable">
+						<tr>
+							<td colspan="4" class="slds-text-align_left" style="padding-left: 21px;">
+								<span class="fas"></span>
+								&nbsp;
+								<span class="elfFitlersCount" style="font-weight:bold;">Filters ({!v.filtersActiveCount}/{!v.filtersCount})</span>
+							</td>
+							<td>
+								<lightning:buttonIcon class="" iconName="utility:add" variant="bare" onclick="{!c.filterAddButton_onClick}" alternativeText="add new filter"/>
+							</td>
+						</tr>
+						<aura:iteration items="{!v.filters}" var="filter" indexVar ="index">
+							<tr class="elfFilterRow" data-filter-index="{!index}" >
+								<td width="20px" class="slds-text-align_center">{! index + 1 }</td>
+								<td style="">
+									<lightning:select class="elfFilterReference elfFilterElement" value="{!filter.reference}" variant="hidden-label" onchange="{!c.filterReferenceChange}">
+										<aura:iteration items="{!v.filterColumnsInfos}" var="filterColumnsInfo">
+											<option value="{!filterColumnsInfo.reference}">{!filterColumnsInfo.labelTrail}</option>
+										</aura:iteration>
+									</lightning:select>
+								</td>
+								<td style="">
+									<lightning:select class="elfFilterOperator elfFilterElement" value="{!filter.operator}" label="" variant="label-hidden" onchange="{!c.filterOperatorChange}">
+										<aura:if isTrue="{! filter.renderType == 'plain' }">
+												<option value="contains" 			>{!$Label.c.elfLCXLabel_Contains}</option>
+												<option value="starts_with" 		>{!$Label.c.elfLCXLabel_StartsWith}</option>	
+												<option value="ends_with" 			>{!$Label.c.elfLCXLabel_EndsWith}</option>
+										</aura:if>
+										<aura:if isTrue="{! filter.renderType != 'plain' }">
+											<aura:if isTrue="{! filter.type == 'currency' || filter.type == 'double' || filter.type == 'percent' }">
+												<option value="="					>{!$Label.c.elfLCXLabel_Equals}</option>
+												<option value="&lt;"				>{!$Label.c.elfLCXLabel_LowerThan}</option>
+												<option value="&gt;"				>{!$Label.c.elfLCXLabel_GreaterThan}</option>
+											</aura:if>
+											<aura:if isTrue="{! filter.type == 'date' || filter.type == 'datetime' }">
+												<option value="="					>{!$Label.c.elfLCXLabel_Equals}</option>
+												<option value="&lt;"				>{!$Label.c.elfLCXLabel_Before}</option>
+												<option value="&gt;"				>{!$Label.c.elfLCXLabel_After}</option>
+											</aura:if>
+											<aura:if isTrue="{!filter.type == 'picklist' || filter.renderType == 'checkbox'}">
+												<option value="="					>{!$Label.c.elfLCXLabel_Equals}</option>
+												<option value="!="					>{!$Label.c.elfLCXLabel_Unequals}</option>
+											</aura:if>	
+											<aura:if isTrue="{!filter.type == 'multipicklist'}">
+												<option value="="					>{!$Label.c.elfLCXLabel_Equals}</option>
+												<option value="!="					>{!$Label.c.elfLCXLabel_Unequals}</option>
+												<option value="includes"			>{!$Label.c.elfLCXLabel_Includes}</option>
+												<option value="excludes"			>{!$Label.c.elfLCXLabel_Excludes}</option>
+											</aura:if>	
+										</aura:if>	
+									</lightning:select>
+								</td>
+								<td width="50%" style="">
+									<table>
+										<tr>
+											<aura:if isTrue="{! filter.type=='multipicklist' }">
+												<!--<aura:iteration items="{!filter.picklistValues}" var="pv">-->
+												<!--	<div>-{!pv.value}-</div>-->
+												<!--</aura:iteration>-->
+												<c:elfLCXMultipicklistRapsacnz class="elfFilterElement"  placeholder="{!$Label.c.elfLCXLabel_SelectAnOption}" lastSelectedOptions="{!filter.value}" options="{!filter.picklistValues}" index="{!index}" variant ="label-hidden"/>
+											</aura:if>
+											<aura:if isTrue="{! filter.renderType == 'checkbox'}">
+												<!--<lightning:input type="checkbox" variant="label-hidden"  value="{!filter.value}" onchange="{! c.checkboxOnChange}"/>-->
+												<!--<ui:inputCheckbox value="{! filter.value}" change="{!c.filterValueChange}"/>-->
+												<lightning:radioGroup	class="elfFilterElement elfFilterOperator elfFilterRadioGroup"
+																		value="{!filter.value}"
+																		variant = "label-hidden" onchange="{!c.filterValueChange}"
+																		options = "{!v.booleanFiltersOptions}"
+																		type="radio"
+																		/>
+																		<!--options="[{'label': 'True'	, 'value': 'true'},-->
+    														<!--					  {'label': 'Flase'	, 'value': 'false'}]"-->
+													
+												<!--<lightning:select class="elfFilterElement elfFilterOperator" value="{!filter.value}"  variant = "label-hidden" onchange="{!c.filterValueChange}">-->
+												<!--	<option value="{! null}">Select Value</option>-->
+												<!--	<option value="true">True</option>-->
+												<!--	<option value="false">False</option>-->
+												<!--</lightning:select>-->
+											</aura:if>
+											<aura:if isTrue="{! filter.type=='picklist' }">
+												<lightning:select class="elfFilterElement elfFilterOperator" value="{!filter.value}"  variant = "label-hidden" onchange="{!c.filterValueChange}">
+													<option value="{! null}">Select Value</option>
+													<aura:iteration items="{!filter.picklistValues}" var="pv">
+														<option value="{!pv.value}">{!pv.label}</option>
+													</aura:iteration>
+												</lightning:select>
+												<!--<c:elfLCXMultipicklistRapsacnz class="elfFilterElement"  placeholder="{!$Label.c.elfLCXLabel_SelectAnOption}" options="{!filter.picklistValues}" index="{!index}" variant ="label-hidden"/>-->
+											</aura:if>
+											<aura:if isTrue = "{! filter.type=='date'}">
+											
+												<td>
+													<lightning:buttonIcon class="elfDateFilterModeToggle elfFilterElement" iconName="{!filter.mode == 'literals' ? 'utility:date_input' : 'utility:list'}" size="medium" tabindex="{!index}" variant="bare" onclick="{!c.filterDateModeToggle_onClick}" alternativeText="Switch Mode"/>
+												</td>
+												<aura:if isTrue="{!filter.mode == 'literals'}">
+													<lightning:select class="elfDateOperatorList elfFilterElement" name="{!filter.type}"	value="{!filter.value}" label="" variant="label-hidden"	>
+														<option value="0"			>Select Value						</option>
+														<option value="YESTERDAY"	>{!$Label.c.elfLCXLabel_Yesterday}	</option>
+														<option value="TODAY"		>{!$Label.c.elfLCXLabel_Today}		</option>
+														<option value="TOMORROW"	>{!$Label.c.elfLCXLabel_Tomorrow}	</option>
+														<option value="LAST_WEEK"	>{!$Label.c.elfLCXLabel_Lastweek}	</option>
+														<option value="THIS_WEEK"	>{!$Label.c.elfLCXLabel_Thisweek}	</option>
+														<option value="NEXT_WEEK"	>{!$Label.c.elfLCXLabel_Nextweek}	</option>
+														<option value="LAST_MONTH"	>{!$Label.c.elfLCXLabel_Lastmonth}	</option>
+														<option value="THIS_MONTH"	>{!$Label.c.elfLCXLabel_Thismonth}	</option>
+														<option value="NEXT_MONTH"	>{!$Label.c.elfLCXLabel_Nextmonth}	</option>
+														<option value="LAST_YEAR"	>{!$Label.c.elfLCXLabel_Lastyear}	</option>
+														<option value="THIS_YEAR"	>{!$Label.c.elfLCXLabel_Thisyear}	</option>
+														<option value="NEXT_YEAR"	>{!$Label.c.elfLCXLabel_Nextyear}	</option>
+													</lightning:select>
+												</aura:if>
+												<aura:if isTrue="{!filter.mode == 'calendar' &amp;&amp; filter.value != null}">
+													<lightning:input class="elfDateCalenderModeInput elfFilterElement" type="date" value="{!filter.value}" name="123" label="-"  variant ="label-hidden" />
+												</aura:if>
+											</aura:if>
+											<aura:if isTrue="{!filter.renderType == 'plain' || filter.renderType == 'number' }">
+												<span onkeyup="{!c.filterValueChange}">
+													<lightning:input class ="elfFilterElement" type="{!filter.type}" value="{!filter.value}" label="-" variant ="label-hidden" onchange="{!c.checkInputValidation}" />
+												</span>
+											</aura:if>
+										</tr>
+									</table>
+								</td>
+								<td width="1px">
+									<lightning:buttonIcon iconName="utility:close" size="medium" tabindex="{!index}" variant="bare" onclick="{!c.filterRemoveButton_onClick}"/>
+								</td>
+								<td width="1px">
+									<lightning:buttonIcon iconName="{!filter.enabled ? 'utility:pause' : 'utility:play'}" size="medium" variant="bare" onclick="{!c.filterActiveToggle_onClick}"/>
+								</td>
+								<td width="1px">
+									<aura:if isTrue="{! !filter.active }">
+										<div style="width:20px;">
+											<img src="/img/msg_icons/error16.png" />
+										</div>
+									</aura:if>
+								</td>
+							</tr>
+						</aura:iteration>
+					</table>
+				</div>
+				<!--DEBUG INFO-->
+				<aura:if isTrue="{!v.debugMode}">
+					<style>
+						{!v.cssPrefix} .elfDebugInfo tr > * 				{ font-size: 9px; vertical-align: top; font-family: monospace; border-bottom: dotted 1px silver; } 
+						{!v.cssPrefix} .elfDebugInfo tr > *:first-child		{ padding-left: 15px; }	 
+						{!v.cssPrefix} .elfDebugInfo tr > *:last-child		{ padding-right: 15px; } 
+						{!v.cssPrefix} .elfDebugInfo tr th 					{ font-weight: bold; background-color: rgb(240,240,240); } 
+						{!v.cssPrefix} .elfDebugInfo  						{ border-bottom: solid 1px silver; background: white; } 
+					</style>
+					<table class="elfDebugInfo">
+						<tr>
+							<th style="min-width:160px; ">Debug Parameter</th>
+							<th>Value</th>
+						</tr>
+						<tr>
+							<td>SOQL</td>
+							<td class="elfWrapCommas">{! v.apexResult.soql }</td>
+						</tr>
+						<tr>
+							<td>Size</td>
+							<td>{! 'Rows:'+ v.apexResult.items.length + ' Columns:' + v.columnInfos.length }</td>
+						</tr>
+						<aura:iteration items="{!v.waringMessages}" var="waringMessage" indexVar ="index">
+							<tr>
+								<td>{! 'Waring '+ index }</td>
+								<td>{! waringMessage} </td>
+							</tr>
+						</aura:iteration>
+					</table>
+				</aura:if>
+				<!-- ITEMS TABLE -->
+				
+				<div class="elfScrollbarSection">
+				<table class="elfItemsTable slds-table slds-table_cell-buffer slds-table_bordered">
+					<thead>
+						<!--column header	-->
+						<tr class="elfHeaderRow slds-line-height_reset">
+							<aura:if isTrue="{!v.showCheckboxes}">
+								<th class="elfCheckBoxColumn slds-text-align_right slds-text-title_caps" scope="col" style="w_idth: 3.25rem;" width="1px">
+									<ui:inputCheckbox class="elfItemSelectAll"	value="{!v.headChechboxIsChecked}" change="{!c.checkAllCheckboxes}"/>
+						        </th>
+					        </aura:if>
+							<aura:if isTrue="{!v.showActionButtons}">
+					        	<th class="elfActionColumn slds-text-title_caps" style = "{! 'd___isplay : ' + (v.showActionButtons ? 'table-cell' : 'none') + '; ' }"></th>
+							</aura:if>
+							<aura:if isTrue="{!v.itemsObjectName == 'ContentDocumentLink'}">
+								<th></th>
+							</aura:if>
+							<aura:iteration items="{!v.columnInfos}" var ="column">
+								<th 
+									class="{! 
+										'elfColumnHeader slds-text-title_caps elfWrap ' 
+										+ ( column.sortable ? ' sortable ' : ' unsortable ' )
+										+ ( v.overFlowEllipsis ? ' overFlowEllipsis ' : '')
+										+ ( column.renderType=='number' || column.renderType=='currency' || column.renderType=='date' ? '' 
+											+ ' slds-text-align_right ' 
+										:'')
+										+ ( column.type=='picklist' || column.type=='boolean' ? '' 
+											+ ' slds-text-align_center ' 
+										:'')
+									}"
+									data-column-reference = "{!column.field}"
+									data-type = "{!column.type}"
+									title = "{!v.overFlowEllipsis ? column.labelEllipsis : ''}"
+								>
+									<div style="{!''+ ' display:' + ( v.debugMode==true ? 'block' : 'none' ) + '; font-size:7px; text-transform: none; color:#3399ff ' }">
+										{!column.renderType}<br/>
+										{!column.type}<br/>
+										<br/>
+									</div>
+									<span style="white-space:nowrap;">
+										<aura:if isTrue="{! column.sortDirection!='' }">
+										<!--<aura:if isTrue="{! column.sortDirection!='' &amp;&amp; (v.overFlowEllipsis) }">-->
+											<i style="padding-right:3px;" class="{!column.sortDirection == 'DESC' ? 'fas fa-arrow-up' : 'fas fa-arrow-down'}"></i><sup>
+											<span style="display:none; background-color:rgb(130, 127, 123);color:white;border-radius:30px;padding:0px 2px;font-size:6px;font-weight: bold;">{!column.sortPriority}</span></sup>
+										</aura:if>
+										<span style="{! v.overFlowEllipsis ? '' : 'white-space:normal;' }">
+											<aura:unescapedHtml value="{!v.overFlowEllipsis ? column.label : column.labelTrail}"/>
+										</span>
+										<!--<aura:if isTrue="{! column.sortDirection!='' &amp;&amp; !(v.overFlowEllipsis) }">-->
+										<!--	<i style="padding-left:2px;" class="{!column.sortDirection == 'DESC' ? 'fas fa-arrow-down' : 'fas fa-arrow-up'}"></i><sup>-->
+										<!--	<span style="display:none; background-color:rgb(130, 127, 123);color:white;border-radius:30px;padding:0px 2px;font-size:6px;font-weight: bold;">{!column.sortPriority}</span></sup>-->
+										<!--</aura:if>-->
+									</span>
+								</th>
+							</aura:iteration>
+						</tr>
+					</thead>
+					<tbody>
+						<!--rows-->
+						<aura:iteration items="{!v.rows}" var="row"> 
+							<tr class="slds-hint-parent">
+								<aura:if isTrue="{!v.showCheckboxes}">
+									<td width="1px" class="elfCheckBoxColumn">
+										<ui:inputCheckbox class="elfRowCheckbox" value="{!row.selected}"/>
+									</td>
+								</aura:if>
+								<aura:if isTrue="{!v.showActionButtons}">
+									<td class="elfActionColumn elfNoWrap">
+										<a class="elfActionButtonEdit"		data-id="{!v.itemsObjectName == 'ContentDocumentLink' ? row.contentVersionId : row.Id}" >	<lightning:icon iconName="utility:edit_form"	size="xx-small"/></a>
+										<a class="elfActionButtonDelete"	data-id="{!row.Id}">	<lightning:icon iconName="utility:close" 		size="xx-small"/></a>
+										<aura:if isTrue="{!v.itemsObjectName=='ContentDocumentLink'}">
+											<a class="elfActionButtonDownload"	data-id="{!row.contentVersionId}">	<lightning:icon iconName="utility:download" 		size="xx-small"/></a>
+										</aura:if>
+									</td>
+								</aura:if>
+								<aura:if isTrue="{!v.itemsObjectName == 'ContentDocumentLink'}">
+									<td class="elfContentDocumentThumbnail" data-filetype="{! row.__fileType }" style="width:1px; text-align: center;" >
+										<span>
+											<a 	class 	= "elfContentDocumentClickLink" 
+												target	= "_blank"	
+												href  	= "{!  ((false 
+												 		|| row.__fileType=='JPG'   
+												 		|| row.__fileType=='PNG'   
+												 		|| row.__fileType=='BMP'   
+													) ? '' 
+														+ '/sfc/servlet.shepherd/version/renditionDownload?rendition='+v.contentDocumentImageRendition+'&amp;versionId=' + row.contentVersionId + '&amp;operationContext=CHATTER' 
+													: '' 
+														+ '/lightning/r/TEMP/'+ row.contentDocumentId  +'/view'
+													)
+												}"
+											>
+												<span class="elfResulotionLow">
+													<img src= "{!	'/sfc/servlet.shepherd/version/renditionDownload?rendition='+v.contentDocumentImageRendition+'&amp;versionId=' + row.contentVersionId 
+														}" 
+														style			= "{! 'max-width : ' + v.contentDocumentImageMaxWidth + 'px; ' + 'max-height : ' + v.contentDocumentImageMaxHeight+ 'px;' }"
+														data-id 		= '{! row.contentVersionId }'
+														data-rendition 	= '{! v.contentDocumentImageRendition }'
+														onerror 		= "{! c.onImageError }"
+													/>	
+												</span>
+												<span class="elfFullResolution" style="display:none;">
+													<aura:if isTrue="{! ((false 
+												 		|| row.__fileType=='JPG'   
+												 		|| row.__fileType=='PNG'   
+												 		|| row.__fileType=='BMP'   
+													) ? true : false ) }">
+														<img src= "{! '/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&amp;versionId=' + row.contentVersionId }" 
+															class 			= ""
+															style			= "{!' max-width : ' + v.contentDocumentImageMaxWidth + 'px; ' + 'max-height : ' + v.contentDocumentImageMaxHeight+ 'px;' }"
+														/>	
+														<aura:set attribute="else">
+															<lightning:icon 
+																iconName="{! 'doctype:'
+																	+ ( row.__fileType == 'PDF' 	? 'pdf' :'')
+																	+ ( row.__fileType == 'WORD_X' 	? 'word' :'')
+																	+ ( row.__fileType == 'EXCEL_X' ? 'excel' :'')
+																}" 
+																alternativeText="Type" 
+															/>
+														</aura:set>
+													</aura:if>
+												</span>
+											</a>
+										</span>
+									</td>
+								</aura:if>
+								<!--columns-->
+								<aura:iteration items="{!row.columns}" var="column">
+									<td class="{! ''
+										+' elfFieldValues '
+										+ ( column.renderType=='number' || column.renderType=='date' ? '' 
+											+' slds-text-align_right ' 
+										:'') 
+										+ ( column.type=='picklist' || column.type=='boolean' || column.renderType== 'formula_Text' ? '' 
+											+' slds-text-align_center ' 
+										:'')
+									}">
+										<aura:if isTrue="{! column.renderType 													== 'link' }">
+											<aura:if isTrue="{! column.type=='reference' }">
+												<c:elfLCXLink href="{! '/lightning/r/TEMP/'+ column.referenceId  +'/view' }" >
+													<span>{!column.referenceValue}</span>
+												</c:elfLCXLink>
+											</aura:if>
+											<aura:if isTrue="{! column.name=='Name' }">
+												<c:elfLCXLink href="{! '/lightning/r/TEMP/'+ column.nameId  +'/view' }" >
+													<span>{!column.value}</span>
+												</c:elfLCXLink>
+											</aura:if>
+											<aura:if isTrue="{! v.itemsObjectName == 'ContentDocumentLink' &amp;&amp; column.field=='ContentDocumentLink.ContentDocument.Title' }">
+												<c:elfLCXLink href="{! '/lightning/r/TEMP/'+ row.contentDocumentId  +'/view' }" >
+													<span>{!column.value}</span>
+												</c:elfLCXLink>
+											</aura:if>
+										</aura:if>
+										<aura:if isTrue="{! column.renderType 													== 'number' }">
+											<aura:if isTrue="{! column.type == 'currency' &amp;&amp; row.CurrencyIsoCode != 'EUR'}">
+												(<lightning:formattedNumber 
+														value = "{!column.value}"
+														style = "currency"
+														maximumFractionDigits = "{!column.decimals}"
+														minimumFractionDigits = "{!column.decimals}"
+														currencyCode = "{!row.CurrencyIsoCode}"
+													/>)
+											</aura:if>
+											<lightning:formattedNumber 
+												value					= "{! (column.type == 'currency' &amp;&amp; row.CurrencyIsoCode != 'EUR') ? column.convertedValue : column.value }" 
+												style					= "{! (column.type == 'integer' ? 'decimal' : column.type) }"
+												minimumFractionDigits	= "{! column.decimals }"
+												maximumFractionDigits	= "{! column.decimals }"
+												currencyCode			= "EUR"
+											/>
+										</aura:if>
+										<aura:if isTrue="{! column.renderType 													== 'date' }">
+											<aura:if isTrue="{! column.type=='date' }">
+												<lightning:formattedDateTime year="numeric" month="2-digit" day="2-digit" 
+													value				="{! column.value }" 
+												/>
+											</aura:if>
+											<aura:if isTrue="{! column.type=='datetime' }">
+												<lightning:formattedDateTime year="numeric" month="2-digit" day="2-digit" hour="2-digit" minute="2-digit" 
+													value				="{! column.value }"
+												/>
+											</aura:if>
+											<aura:if isTrue="{! column.type=='time' }">
+												<lightning:formattedDateTime hour="2-digit" minute="2-digit" second="2-digit"
+													value				="{! column.value }"
+												/>
+											</aura:if>
+										</aura:if>
+										<aura:if isTrue="{! column.renderType 													== 'checkbox' }">
+											<aura:if isTrue="{! column.value}">
+												<lightning:icon iconName = 'utility:check' size="xx-small" />
+											</aura:if>
+										</aura:if>
+										<aura:if isTrue="{! column.renderType													== 'formula_Text'}">
+											<aura:unescapedHtml value="{!column.value}"/>
+										</aura:if>
+										<aura:if isTrue="{! column.renderType 													== 'plain' }">
+											{!column.value}
+										</aura:if>
+									</td>
+								</aura:iteration>
+							</tr>
+							<!--<aura:if isTrue="{!v.childRelationshipName == 'ContentDocumentLinks'}">-->
+							<!--	<tr>-->
+							<!--		<td colspan="2">-->
+							<!--			<img src = "{! '/sfc/servlet.shepherd/version/renditionDownload?rendition=THUMB720BY480&amp;versionId=' + row.contentVersionId}" width="100" height="100"/>-->
+							<!--		</td>-->
+							<!--	</tr>	-->
+							<!--</aura:if>-->
+						</aura:iteration>
+						<!--footer row-->
+						<aura:if isTrue="{!v.showTotals}">
+							<tr class="elfTotalRow"  >
+								<aura:if isTrue="{!v.showCheckboxes}">
+									<td></td>
+								</aura:if>
+								<aura:if isTrue="{!v.showActionButtons}">
+									<td class = "elfActionColumn" style="{! 'd___isplay : ' + (v.showActionButtons ? 'table-cell' : 'none') + '; ' }"></td>
+								</aura:if>
+								<aura:if isTrue="{!v.itemsObjectName == 'ContentDocumentLink'}">
+									<td></td>
+								</aura:if>
+								<aura:iteration items="{!v.columnInfos}" var="column">
+									<td class="slds-text-align_right">
+										<aura:if isTrue="{!column.type == 'integer' || column.type == 'currency' || column.type == 'decimal' || column.type== 'percent'}">
+											<lightning:formattedNumber 
+												value					= "{! column.total }" 
+												style					= "{! (column.type == 'integer' ? 'decimal' : column.type) }"
+												minimumFractionDigits	= "{! column.decimals }"
+												maximumFractionDigits	= "{! column.decimals }"
+											/>
+										</aura:if>
+									</td>
+								</aura:iteration>
+							</tr>
+						</aura:if>
+					</tbody>
+				</table>
+				</div>
+			</c:elfLCXLayoutSection>
+		</aura:if>
+	
+	</div>
+	
+</aura:component>

@@ -1,0 +1,10 @@
+<apex:page standardController="Target_Order_Intake__c" recordSetVar="toirec" extensions="PassSelectedTOIRecsToFlowController" lightningStylesheets="true">
+    
+    
+    <flow:interview name="CreateTasksFromTOI" finishLocation="{!parentId}">
+        <!-- SelectedTOIRecs is flow input variable & SelectedOrderintakeRecs is a property in the Apex controller -->
+        <apex:param name="SelectedTOIRecs" value="{!SelectedOrderintakeRecs}" />
+        
+    </flow:interview>
+    
+</apex:page>

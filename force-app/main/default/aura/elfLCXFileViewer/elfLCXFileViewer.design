@@ -1,0 +1,5 @@
+<design:component>
+	<design:attribute	name="fileName"					label="File Name to display"					/>
+	<design:attribute	name="style"					label="CSS Style of the viewer"					/>
+	
+</design:component>

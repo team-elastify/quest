@@ -1,0 +1,215 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2017-2018 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.7"> added attribute "soqlFilter"															(2018-09-10, heim) </v>
+        <v n="0.1.6"> several fixes																			(2018-07-04, heim) </v>
+        <v n="0.1.5"> added blur handling, still not working												(2018-07-04, heim) </v>
+        <v n="0.1.4"> added attribute labelHide																(2018-06-29, heim) </v>
+        <v n="0.1.3"> added onchange as Aura.Action, fixed close button, fixed icon							(2018-06-28, heim) </v>
+        <v n="0.1.2"> added this header																		(2018-06-28, heim) </v>
+        <v n="0.1.1"> undocumented updated and changes														(2018-??-??, douici) </v>
+        <v n="0.1.0"> created 																				(2017-??-??, douici) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+<aura:component controller="elfLCXLookupLBB" access="global" >
+    
+    <ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+		)}"
+	/>
+    
+<!-- Public Attributes -->
+    <aura:attribute name="selectedId" 			type="String" 		default="" 		required="true"							/>
+    <aura:attribute name="selectedLabel" 		type="String" 		default=""  	required="true"							/>
+    <aura:attribute name="soqlFilter" 			type="String" 																/>
+    <aura:attribute name="objName" 				type="String" 		default="" 		required="true"							/> 
+    <aura:attribute name="lookupId" 			type="String" 		default="" 		required="true"							/>    
+	<aura:attribute name="fieldLabel"			type="String" 																/> 
+	<aura:attribute name="labelHide"			type="Boolean" 		default="false"											/> 
+    <aura:attribute name="isRequired" 			type="Boolean" 		default="false"											/>
+    <aura:attribute name="searchPlaceholder" 	type="String"		default="Type to search" 		description="Optional"	/>
+	<aura:attribute name="classes" 				type="String"																/>	 
+	<aura:attribute name="onchange" 			type="Aura.Action"															/>
+<!-- Internal Attributes -->
+    <aura:attribute name="errorMsg" 			type="String" 		default=""												/>
+    <aura:attribute name="iconDetails" 			type="Object" 																/> 
+    <aura:attribute name="searchResult" 		type="Object[]" 	  														/>
+    <aura:attribute name="showNoResults" 		type="Boolean" 		  														/>
+<!-- Event Handlers -->
+    <aura:handler event="c:elfLCXLookupLBBError" action="{!c.handlerError}" />
+    <aura:handler name="change" value="{!v.selectedId}" action="{!c.onSelectedIdChange}"/>
+
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>-->
+
+	<style>
+		.elfLCXLookupLBB .slds-input-has-icon .slds-input__icon:not(button) { /* fixes the close button */
+		    pointer-events: all;
+		}		
+		.elfLCXLookupLBB .elfButton {
+		    cursor: pointer;
+		}		
+		.elfLCXLookupLBB .elfSelectedOption .slds-pill__label {
+		    width: 100%;
+		}		
+		.elfLCXLookupLBB .elfSelectedOption .slds-pill {
+		    padding: 5px;
+		}		
+	</style>
+
+<!-- CONTENT -->
+    <!-- We have tried using lightning:icon instead of separate component (c:svgIcon) to display SVGs.
+		 But, it disrupts the UI little bit and we ended up using svgIcon component. 
+		 This is the only reason behind explictly including static resource(slds_214) for SLDS despite of extending force:slds on app level.
+	-->
+    <div aura:id="formElem" 
+    	class="{! 'elfLCXLookupLBB slds-form-element slds-lookup slds-is-open ' + v.classes }" 
+    	data-select="single"
+    >
+        <div class="slds-form-element__control">
+            <aura:if isTrue="{! !(v.labelHide) }">
+	            <label class="slds-form-element__label"> 
+	                <aura:if isTrue="{!v.isRequired}"><span class="slds-required" title="required">*</span></aura:if>
+	                <aura:if isTrue="{!!empty(v.fieldLabel)}">{!v.fieldLabel}</aura:if>
+	            </label>
+            </aura:if>
+            <div aura:id="InputSearch" class="slds-input-has-icon slds-input-has-icon--right">
+                <ui:inputText aura:id="typeahead-input" 
+                	class="slds-lookup__search-input slds-input" 
+                    updateOn="keyup" 
+                    placeholder="{!v.searchPlaceholder}" 
+                    value="{!v.selectedLabel}" 
+                    keyup="{!c.onChangeSearchText}" 
+                    focus="{!c.onFocusSearchText}"
+                    blur="{!c.onBlurSearchText}"
+                />
+                <div aura:id="SearchTextIcon" class="elfSearchTextIcon">
+                	<lightning:icon class="slds-input__icon slds-icon-text-default" size="x-small" iconName="utility:search"/>
+                    <!--<c:svgIcon class="slds-input__icon slds-icon-text-default" xlinkHref="{! $Resource.elfSlds+'/assets/icons/utility-sprite/svg/symbols.svg#search' }" />                   -->
+                </div>
+                <div aura:id="clearSearchTextIcon" 
+                	class="slds-hide elfClearSearch elfClearSearchTextIcon" 
+                	onclick="{!c.clearSearchText}" 
+                	style="b_order: red solid 1px;"
+                >
+                    <lightning:icon class="slds-input__icon slds-icon-text-default elfButton" 
+                    	size="x-small" 
+                    	iconName="utility:close"
+                    />
+                    <!--<c:svgIcon class="slds-input__icon slds-icon-text-default" xlinkHref="{! $Resource.elfSlds+'/assets/icons/utility-sprite/svg/symbols.svg#close' }" />  -->
+                </div>
+            </div>
+            <div aura:id="SelectedOption" class="elfSelectedOption slds-pill_container slds-hide">
+                <span class="slds-pill slds-size--1-of-1">
+                    <aura:If isTrue="{!!empty(v.iconDetails.iconName)}">
+                        <span class="slds-icon_container slds-pill__icon_container">
+                        	<lightning:icon class="slds-icon slds-pill__icon" 
+                        		size="small" 
+                        		iconName="{! v.iconDetails.typeOfObj + ':' + v.iconDetails.iconName }"
+                        	/>
+                        	<!--<lightning:icon class="slds-icon slds-pill__icon" -->
+                        	<!--	size="small" -->
+                        	<!--	iconName="{! v.objName == 'Contact' ? 'standard:contact' : 'standard:lead' }"-->
+                        	<!--/>-->
+                            <!--<c:svgIcon colorCode="{!v.iconDetails.colorCode}" class="slds-icon slds-icon_small slds-pill__icon" xlinkHref="{! $Resource.elfSlds+'/assets/icons/'+v.iconDetails.typeOfObj+'-sprite/svg/symbols.svg#'+v.iconDetails.iconName}" />-->
+                        </span>
+                    </aura:If>
+                    <span class="slds-pill__label" title="{!v.selectedLabel}" >{!v.selectedLabel}</span>
+                    <button class="slds-input-has-icon slds-button slds-button--icon slds-pill__remove" 
+                    	title="Remove" 
+                    	onclick="{!c.onCloseSelectedRecord}"
+                    >
+                    	<lightning:icon class="slds-input__icon slds-icon-text-default" size="small" iconName="utility:close" />
+                        <!--<c:svgIcon class="slds-input__icon slds-icon-text-default" xlinkHref="{! $Resource.elfSlds+'/assets/icons/utility-sprite/svg/symbols.svg#close' }" />-->
+                        <!--<span class="slds-assistive-text">Close</span>-->
+                        <span class="slds-assistive-text">{! $Label.c.elfLCXLookupLBBLabel_Close }</span>
+                        <!-- $%$&%$%&%$*******üöäü-2018-10-19-labelbug -->
+                    </button>     
+                </span>
+            </div>
+            <aura:if isTrue="{!!empty(v.errorMsg)}">
+                <div aura:id="error-message" class="slds-form-element__help">{!v.errorMsg}</div>
+            </aura:if>
+        </div>
+        <div aura:id="availableOptions" class="elfLookupMenu slds-hide">
+            <div class="slds-lookup__menu">
+                <ul class="slds-lookup__list" role="listbox">
+                    <aura:if isTrue="{!v.searchResult.length > 0}">
+                        <!-- This span is to escape from known issue : 
+								https://salesforce.stackexchange.com/questions/71604/lightning-bug-in-lightning-framework-when-using-aurarenderif 
+						-->
+                        <SPAN>
+                        	<aura:iteration items="{!v.searchResult}" var="sr" indexVar="itemIndex">
+                                <li class="elfLookupItem" role="presentation" data-index="{!itemIndex}" 
+                                    onclick="{!c.onSelectRecord}">
+                                    <span class="slds-lookup__item-action slds-media slds-media--center" role="option">
+                                        <span class="slds-media__figure">
+                                            <span class="slds-icon-container">
+                                                <!--<c:svgIcon colorCode="{!v.iconDetails.colorCode}" class="slds-icon slds-icon_small slds-pill__icon" xlinkHref="{!$Resource.elfSlds+'/assets/icons/'+v.iconDetails.typeOfObj+'-sprite/svg/symbols.svg#'+v.iconDetails.iconName}" />-->
+												<lightning:icon class="slds-icon slds-pill__icon" 
+													size="small" 
+													iconName="{! v.iconDetails.typeOfObj + ':' + v.iconDetails.iconName }"
+												/>
+                                            </span>
+                                        </span>
+                                        <div class="slds-media__body">
+                                            <div class="slds-lookup__result-text">
+                                                <mark>{!sr.label}</mark>
+                                            </div>
+                                        </div>
+                                    </span>
+                                </li>
+                            </aura:iteration>
+                        </SPAN>
+                        <aura:set attribute="else">
+                            <li role="presentation">
+                                <span class="slds-lookup__item-action slds-media slds-media--center" role="option">
+                                    <div class="slds-media__body">
+                                        <div class="slds-lookup__result-text">
+                                            <!--<mark>Not Found</mark>-->
+                                            <mark>{! $Label.c.elfLCXLookupLBBLabel_NotFound }</mark>
+                                            <!-- $%$&%$%&%$*******üöäü-2018-10-19-labelbug -->
+                                        </div>
+                                    </div>
+                                </span>
+                        	</li>
+                        </aura:set>
+                    </aura:if>
+                </ul>
+            </div>
+        </div>
+    </div>  
+    <!-- CONTENT -->
+</aura:component>

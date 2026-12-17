@@ -1,0 +1,68 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2018 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.3"> added target attribute																(2019-07-05, heim) </v>
+        <v n="0.1.2"> added hrefOutput to rewrite urls for community. rewriting href itself FAILS!			(2019-07-03, heim) </v>
+        <v n="0.1.0"> created																				(2018-07-03, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+<aura:component>
+
+    <ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+	/>
+	<!--PUBLIC-->
+   	<aura:attribute name="href" 					type="String" 			default="" 				access="global" />
+   	<aura:attribute name="target" 					type="String" 			default="" 				access="global" />
+   	<!--PRIVATE-->
+   	<aura:attribute name="hrefOutput" 				type="String" 			default="" 				access="global" />
+	<aura:attribute name="onclick" 					type="Aura.Action"												/>
+
+
+	<aura:if isTrue="{! !(v.target) }" >
+		<a href="{!v.hrefOutput}" onclick="{!c.onClick}">
+			{!v.body} 
+			<!--{!v.body} {!v.href}  {!v.hrefOutput}-->
+		</a>
+	</aura:if>
+	<aura:if isTrue="{! !!(v.target)==true }" >
+		<a href="{!v.hrefOutput}" target="_blank">
+			{!v.body} 
+			<!--{!v.body} {!v.href}  {!v.hrefOutput}-->
+		</a>
+	</aura:if>
+	
+	
+		
+</aura:component>

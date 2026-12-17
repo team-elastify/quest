@@ -1,0 +1,60 @@
+<aura:component>
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.0"> created																				(2019-11-28, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+	<!--BASICS-->
+	<aura:attribute name="componentName"					type="String"			default="elfLCXMultipicklistSelect2"/>
+	<aura:attribute name="guid"								type="String"						/>
+	<aura:attribute name="cssPrefix"						type="String"						/>
+
+	<!--FUNCTIONALITY-->
+	<aura:attribute name="options"							type="Map"						/>
+	<!--<aura:attribute name="selectedOptions"					type="String[]"						/>-->
+
+
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+	/>
+
+	<style>
+
+		{!v.cssPrefix} .elfRoot														{ border: red solid 2px; }
+		{!v.c___ssPrefix} .elfFilterSection											{ display: none; }
+	
+	</style>
+	
+	<div class="{! v.guid + ' slds-form-element'}" style="{!'width:' + v.width }">
+		<aura:iteration items="{!v.options}" var="option" >
+			<div>{! option.label }</div>
+		</aura:iteration>
+		
+	</div>
+	
+
+</aura:component>

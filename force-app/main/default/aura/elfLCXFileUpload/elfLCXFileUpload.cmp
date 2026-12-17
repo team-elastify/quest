@@ -1,0 +1,85 @@
+<aura:component controller="elfLCXFileUpload" implements="flexipage:availableForRecordHome,force:hasRecordId,force:appHostable,force:lightningQuickAction" access="global">
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    
+    	Lightning Aura Component as replacement for Salesforce Standard Related List, to overcome the limitations 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.3"> added linkVisibility, linkShareType													(2019-10-23, heim) </v>
+        <v n="0.1.2"> removed font-size																		(2019-07-03, heim) </v>
+        <v n="0.1.1"> added onUploadComplete action															(2019-05-25, heim) </v>
+        <v n="0.1.0"> created																				(2019-05-09, awad) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->		
+	<aura:attribute name="recordId"							type="String"			default="" 	/>
+
+	<!--Designer-->
+	<aura:attribute name="destinationReference"				type="String"			default="" 					access="global"/>
+	<aura:attribute name="label"							type="String"			default="Drag 	&amp; Drop"	access="global"/>
+	<aura:attribute name="defaultFieldValues"				type="String"			default=""					access="global"/>
+	<aura:attribute name="linkShareType"					type="String"			default="I"					access="global"/>
+	<aura:attribute name="linkVisibility"					type="String"			default="InternalUsers"		access="global"/>
+	
+	<!--Actions-->
+	<aura:attribute name="onUploadComplete" 				type="Aura.Action"                          />
+
+	
+	<!--Internal-->
+	<aura:attribute name="destinationRecordId"				type="String"			default="" 									/>
+	
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCX_js
+			,$Resource.elfLCXMicroFramework_js
+			,$Resource.elfHjson_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+	/>
+
+	<style>
+		
+	</style>
+	
+	<div class="elfDragAndDrop">
+		<span 
+			style="
+				border: silver dashed 1px; border-radius:12px; 
+				f_ont-size:13px; padding: 4px 10px;
+				position: relative; top:0px; display: inline-block; width : 100%; text-align : center; 
+			"
+  		>
+			{!v.label}
+			<lightning:spinner variant="brand" size="small" aura:id="mySpinner"  />
+  		</span>
+	</div>
+</aura:component>

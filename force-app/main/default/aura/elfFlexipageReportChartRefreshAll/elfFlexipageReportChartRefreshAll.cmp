@@ -1,0 +1,69 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>	
+		<v n="0.1.1"> added attr "style" and "label"														(2021-04-15, heim) </v>
+        <v n="0.1.0"> created																				(2021-04-15, douici) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+	<!--BASICS-->
+	<aura:attribute name="componentName"							type="String"							default="elfFlexipageReportChartRefreshAll"/>
+	<aura:attribute name="guid"										type="String"						/>
+	<aura:attribute name="cssPrefix"								type="String"						/>
+
+	<!--DESIGNER-->
+	<aura:attribute name="style"									type="String"		access="global"	/>
+	<aura:attribute name="label"									type="String"		access="global"		default="Refresh Charts"/>
+
+  	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome4+'/css/font-awesome.min.css'
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+		
+	/>
+	
+  	
+  	<div  
+  		class="{!'elfRoot ' + v.componentName + ' ' + v.guid }" 
+  		style="{! 'display:flex; justify-content: flex-end; ' + v.style }"
+  	>
+  		<span style="padding-right: 8px; "> {!v.label} </span>
+  		<lightning:buttonIcon iconName="utility:refresh"  variant="border-filled" alternativeText="Refresh All Report Charts" title="Refresh All Report Charts" onclick="{! c.onClickRefreshAll }" />
+  	</div>
+
+
+</aura:component>

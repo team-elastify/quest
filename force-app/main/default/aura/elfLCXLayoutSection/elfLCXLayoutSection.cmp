@@ -1,0 +1,172 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> css fixes																				(2020-06-03, heim) </v>
+        <v n="0.2.0"> added attribute border, cleanup, css-classes changed to elfLCX						(2020-03-20, heim) </v>
+        <v n="0.1.9"> globalized component																	(2020-03-19, heim) </v>
+        <v n="0.1.8"> added componentName, guid, cssPrefix and made wrapper more standard, cleanup			(2019-07-03, heim) </v>
+        <v n="0.1.7"> added right alignment to elfLCXLayoutSection_HeaderButtonWrapper						(2019-05-25, heim) </v>
+        <v n="0.1.6"> fixed the cevron to work in MPs 														(2019-04-27, heim) </v>
+        <v n="0.1.5"> css adjustments 																		(2019-03-01, heim) </v>
+        <v n="0.1.4"> css adjustments 																		(2019-01-30, heim) </v>
+        <v n="0.1.3"> css adjustment for padding at toggle and toolbar										(2018-11-26, heim) </v>
+        <v n="0.1.2"> added attributes "collapsible", "iconClick"											(2018-09-16, heim) </v>
+        <v n="0.1.1"> refactoring classnames																(2017-08-22, heim) </v>
+        <v n="0.1.0"> create																				(2016-12-01, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+<aura:component access="global">
+	<!--BASICS-->
+	<aura:attribute name="componentName"			type="String"			default="elfLCXLayoutSection"/>
+	<aura:attribute name="guid"						type="String"						/>
+	<aura:attribute name="cssPrefix"				type="String"						/>
+	<!--CUSTOM-->
+   	<aura:attribute name="title" 					type="String" 			default="" 				access="global" />
+   	<aura:attribute name="class" 					type="String" 			default="" 				access="global" />
+   	<aura:attribute name="icon" 					type="String" 			default="" 				access="global" />
+   	<aura:attribute name="iconColor" 				type="String" 			default="" 				access="global" />
+   	<aura:attribute name="iconBackgroundColor"		type="String" 			default="" 				access="global" />
+	<aura:attribute name="iconClick" 				type="Aura.Action"												/>
+   	<aura:attribute name="styleClass" 				type="String" 			default="" 				access="global" />
+	<aura:attribute name="collapsible" 				type="Boolean" 			default="true" 			access="global" />
+	<aura:attribute name="collapsed" 				type="Boolean" 			default="false" 		access="global" />
+	<aura:attribute name="border" 					type="Boolean" 			default="false" 		access="global" />
+	<aura:attribute name="afterScriptsLoaded"		type="Boolean"			default="false"			access="global" />
+   	<aura:attribute name="iconDir"					type="String" 			default="" 				access="global" />
+   	<aura:attribute name="iconName"					type="String" 			default="" 				access="global" />
+   	<aura:attribute name="elfId" 					type="String" 			default="12345" 		access="global" />
+	<!--METHODS-->
+	<aura:method 	name="expand" 					action="{!c.expand}" 							description="" /> 
+	<aura:method 	name="collapse" 				action="{!c.collapse}" 							description="" /> 
+	<aura:method 	name="toggle" 					action="{!c.toggle}" 							description="" /> 
+	<!--INIT-->
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}" 
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+    />
+	<!--STYLE-->
+	<style>
+		{!v.cssPrefix} .elfLCXLayoutSection .elfLCXLayoutSection_Icon 				{ font-size: 24px; padding-left: 5px; width: 1px; }
+		{!v.cssPrefix} .elfLCXLayoutSection .elfLCXLayoutSection_Title				{ font-size: 16px; width:100%; padding-left: 6px; }
+		
+		{!v.cssPrefix} .elfLCXLayoutSection.collapsed .elfLCXLayoutSection_Body		{ display: none; }
+		{!v.cssPrefix} .elfLCXLayoutSection.collapsed .elfToggle 					{ transform: rotate(-90deg); }
+		
+		{!v.cssPrefix} .elfLCXLayoutSection_Table td 								{ background-color: rgb(244, 246, 249); padding-bottom: 4px; padding-top:4px;  vertical-align: middle; }
+		{!v.cssPrefix} .elfLCXLayoutSection_Table  > tr > td.firstCell				{ border-top-left-radius: 4px;  padding-left:12px;}
+		{!v.cssPrefix} .elfLCXLayoutSection_Table  > tr > td:last-child				{ border-top-right-radius: 4px; padding-right:8px;}
+
+		{!v.cssPrefix} .elfLCXLayoutSection_Table  > tr > td						{ border: none;  }
+	<aura:if isTrue="{! v.border }">
+		{!v.cssPrefix} .elfLCXLayoutSection_Table  > tr > td						{ border: solid 0px rgb(216, 221, 230); border-top-width: 1px;  }
+		{!v.cssPrefix} .elfLCXLayoutSection_Table  > tr > td.firstCell				{ border-left-width: 1px; }
+		{!v.cssPrefix} .elfLCXLayoutSection_Table  > tr > td:last-child				{ border-right-width: 1px; }
+		{!v.cssPrefix} .elfLCXLayoutSection.collapsed .elfLCXLayoutSection_Table  > tr > td	{ border-bottom-width: 1px; }
+	</aura:if>
+
+		{!v.cssPrefix} .elfLCXLayoutSection.collapsed .elfLCXLayoutSection_Table td.firstCell 		
+																					{ border-bottom-left-radius: 4px;}
+		{!v.cssPrefix} .elfLCXLayoutSection.collapsed .elfLCXLayoutSection_Table td:last-child 		
+																					{ border-bottom-right-radius: 4px;}
+		{!v.cssPrefix} 								  .elfLCXLayoutSection_Table	{ border-collapse: separate; }
+		{!v.cssPrefix} .elfLCXLayoutSection.expanded  .elfLCXLayoutSection_Table	{ border-bottom: silver solid 1px; }
+		
+		{!v.cssPrefix} .elfLCXLayoutSection_Body									{ padding: 10px; border: #eee solid 1px; border-top: silver solid 1px; 
+															  				  		  border-bottom-left-radius:4px; border-bottom-right-radius:4px; }
+		{!v.cssPrefix} .elfLCXLayoutSection_Toggle									{ padding-left: 4px;}
+		{!v.cssPrefix} .elfLCXLayoutSection_HeaderButtonWrapper						{ white-space: nowrap; text-align: right; }
+		{!v.cssPrefix} div.elfLCXLayoutSection 										{ border: none; border-radius: 5px;  
+																					  margin-bottom:5px; 
+																					  background: #fdfdfd; b_ox-shadow: 2px 2px 3px 0 rgba(0, 0, 0, 0.26); }
+		{!v.cssPrefix} div.elfLCXLayoutSection.border								{ border-width: 1px; }													  			  
+		{!v.cssPrefix} div.elfLCXLayoutSection.border .elfLCXLayoutSection_Body		{ border-width: 0px; border-top-width: 1px; }	
+		
+		{!v.cssPrefix} .elfLCXLayoutSection_Table td * 								{ vertical-align: middle; }
+		{!v.cssPrefix} .elfLCXLayoutSection_Table td button 						{ line-height: calc( 1.5rem ); align-items: auto; }
+		{!v.cssPrefix} .elfLCXLayoutSection_Table td button.slds-button_brand		{ line-height: calc( 1.5rem - 1.5px ); }
+		{!v.cssPrefix} .elfLCXLayoutSection_Table td input 							{ line-height: calc( 1.5rem + 0px ); min-height: 0px; }
+	</style>
+	<aura:if isTrue="{! v.collapsible }"><style>
+		{!v.cssPrefix} .elfLCXLayoutSection_Title									{ cursor: pointer;}
+		{!v.cssPrefix} .elfLCXLayoutSection_Toggle									{ cursor: pointer;}
+	</style></aura:if>
+	<aura:if isTrue="{! v.collapsible || v.iconClick}"><style>
+		{!v.cssPrefix} .elfLCXLayoutSection_Icon									{ cursor: pointer;}
+	</style></aura:if>
+	<!-- MAIN COMPONENT -->	
+	<div 
+		aura:id="container" 
+		class="{!'' 
+			+'elfRoot ' + v.componentName + ' ' + v.guid  + ' ' 
+			+'elfBody '+v.class+' '
+		}"
+	>
+		<div class="{!' elfLCXLayoutSection ' + (v.collapsed?'collapsed':'expanded') +' '+ elfId +' '+ v.styleClass +' '}" elfId="{!elfId}">
+			<table class="{!' elfLCXLayoutSection_Table '+ elfId +' '}" border="0"><tr>
+				<td class="{!' elfLCXLayoutSection_Icon ' + (v.icon!=''  ? 'firstCell':'')}"  
+					onclick="{! c.onIconClick }" 
+					style="{!'display: ' + (v.icon!='' ? 'table-cell' : 'none' ) +';  padding-top: 0; padding-bottom: 0px; padding-right: 0px; '}"
+				>
+					<div style="padding:0px; padding-bottom: 3px">
+						<c:elfLCXSvgIcon name="{!v.icon}"  
+							containerStyle="{! ( v.iconBackgroundColor 	? ' background-color:'+v.iconBackgroundColor+'; ' 	: '' ) }"
+							style="{! ( v.iconColor 			? ' fill:'+v.iconColor+'; ' 						: '' ) }"
+							size="small"  
+						/>
+					</div>
+				</td >
+				<td class="{!' elfLCXLayoutSection_Title '+ elfId +' ' + (v.icon=='' ? 'firstCell' : '')}" 
+					style=""   
+					onclick="{!c.toggle}" 
+				>
+					<span style="white-space: nowrap;">{!v.title}</span>	
+				</td>
+				<td class="elfLCXLayoutSection_HeaderButtonWrapper">
+				</td>
+				<aura:if isTrue="{!v.collapsible}">
+					<td class="{!' elfLCXLayoutSection_Toggle ' +elfId+' '}" 
+						onclick="{!c.toggle}" 
+					>
+						<c:elfLCXSvgIcon 
+							name="utility/chevrondown"
+							category="standard" size="x-small"  style="fill:black;" class="elfToggle" containerStyle="margin-left: 5px; "
+						/>
+					</td>
+				</aura:if>
+			</tr></table>
+			<div class="{!' elfLCXLayoutSection_Body '+elfId+' '}" style="{!(collapsed ? 'display:none;' : '')}" >
+				{!v.body}
+			</div>
+		</div>
+	</div>
+
+</aura:component>

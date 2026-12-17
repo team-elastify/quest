@@ -1,0 +1,118 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+		<v n="0.1.5"> added facet layoutBottom																(2018-09-06, heim) </v>
+		<v n="0.1.4"> added attributes for icon, iconSize, variant, background, style						(2018-08-26, heim) </v>
+		<v n="0.1.3"> removed flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes	(2018-04-05, heim) </v>
+		<v n="0.1.2"> use v.title instead of fixed "Opportunity Overview" in header							(2017-11-13, skrei) </v>
+        <v n="0.1.1"> added facet layoutRight																(2017-10-13, heim) </v>
+        <v n="0.1.0"> create																				(2017-10-02, douici) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+<!--<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" 	access="global" >-->
+<aura:component >
+   	<aura:attribute name="title" 					type="String" 			default="" 						access="global" />
+   	<aura:attribute name="variant" 					type="String" 			default="sticky" 				access="global" />
+   	<aura:attribute name="background" 				type="String" 			default="" 						access="global" />
+   	<aura:attribute name="style" 					type="String" 			default="" 						access="global" />
+   	<aura:attribute name="icon" 					type="String" 			default="" 						access="global" />
+   	<aura:attribute name="iconSize"					type="String" 			default="medium"				access="global" />
+	<aura:attribute name="layoutRight" 				type="Aura.Component[]"/>
+	<aura:attribute name="layoutBottom" 			type="Aura.Component[]"/>
+
+ 	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+		)}"
+	/>
+	
+	<aura:if isTrue="{!v.variant=='sticky'}">
+		<style>
+			.elfLCXLayoutHeader 								{ position: -webkit-sticky; position: sticky; top: 0; z-index: 3;
+																  background: white; padding: 5px; box-shadow: 0 1px 20px -3px lightgrey; 
+			}
+		</style>
+	</aura:if>
+
+	<style>
+		.elfLCXLayoutHeader .slds-form-element label 		{ display: none; } 
+	</style>
+
+	<div class="elfLCXLayoutHeader" 
+		style="{!''
+			+( v.background ? ' ' +'background:'	+v.background+'; ' 	: '')
+			+( v.style		? ' ' + v.style 		+'; ' 				: '')
+		}"
+	>
+		<table 
+			class="elfLCXLayoutHeaderTable" 
+			style="{! ''
+				+' width:100%; '
+			}"
+		>
+			<tr>
+				<td>
+					<lightning:layout verticalAlign="center" >
+						<aura:if isTrue="{!v.icon}">
+							<lightning:layoutItem padding="horizontal-none">
+								<lightning:icon iconName="{!v.icon}" size="{!v.iconSize}"/>	
+							</lightning:layoutItem>
+						</aura:if>
+						<aura:if isTrue="{!v.title}">
+							<lightning:layoutItem padding="horizontal-small">
+								<span class="slds-text-heading_small">{!v.title}</span>	
+							</lightning:layoutItem>
+						</aura:if>
+						{! v.body }
+					</lightning:layout>	
+				</td>	
+				<td>
+			        <lightning:layout horizontalAlign="end">
+						{! v.layoutRight }
+			        </lightning:layout>
+
+				</td>	
+			</tr>
+			<aura:if isTrue="{!v.layoutBottom}">
+				<tr>
+					<td colspan="2">
+						{! v.layoutBottom }
+					</td>
+				</tr>
+			</aura:if>
+		
+		
+		
+		</table>
+	</div>	
+</aura:component>

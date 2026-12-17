@@ -1,0 +1,72 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="elfVCXField" longname="VCX Field Component">
+    <description>
+
+        apex:inputField Wrapped to work with Layouts for the VCX Framework 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> added styleClass	                                                                 	(2017-07-26, heim) </v>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.2"> backported Peters changes from sesotec												(2017-06-01, heim) </v>
+        <v n="0.1.1"> added tooltip-override-option															(2017-05-18, heim) </v>
+        <v n="0.1.0"> created																				(2017-03-15, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component layout="none" controller="elfVCXController" >
+
+	<apex:attribute name="field" 			assignTo="{!aField}"  	type="String"	 	required="false" 	description="."/>
+	<apex:attribute name="objectType" 								type="String"	 	required="false" 	description="."/>
+    <apex:attribute name="required" 								type="String"	 	required="false" 	description="."/>
+	<apex:attribute name="label" 									type="String"	 	required="false" 	description="."/>
+	<apex:attribute name="tooltip" 									type="String"	 	required="false" 	description="."/>
+	<apex:attribute name="styleClass"								type="String"	 	required="false" 	description="."/>
+
+
+	<label class="{!styleClass}" for="">
+		<apex:outputPanel layout="none" rendered="{!required}"><abbr class="slds-required" title="required" >*</abbr></apex:outputPanel>
+		{!IF( label!=null , label, $ObjectType[ objectType ]['fields'][ field ].Label)}
+		<apex:outputPanel rendered="{! !ISBLANK(tooltip) || $ObjectType[ objectType ]['fields'][ aField ].InlineHelpText != null }" layout="none">
+			<c:elfVCXIcon name="utility/info" color="rgb(159, 170, 181)" size="13px" 
+				style=""  
+				styleClass="tooltipster"
+				backgroundColor="transparent"
+				tooltip="{! IF(!ISBLANK(tooltip) , tooltip , $ObjectType[ objectType ]['fields'][ aField ].InlineHelpText ) }"
+			/>
+		</apex:outputPanel>
+	</label>
+
+
+	
+	
+</apex:component>

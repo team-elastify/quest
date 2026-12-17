@@ -1,0 +1,96 @@
+<aura:component controller="elfLCXStatusPath" implements="flexipage:availableForRecordHome,force:hasRecordId,force:appHostable,force:lightningQuickAction" access="global">
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    
+    	Custom Status Path 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.0"> created																				(2019-05-27, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+	<!--BASICS-->
+	<aura:attribute name="recordId"							type="String"			default="" 	/>
+	<aura:attribute name="recordObjectName"					type="String"			default="" 	/>
+	<aura:attribute name="componentName"					type="String"			default="elfLCXStatusPath"/>
+	<aura:attribute name="guid"								type="String"						/>
+	<aura:attribute name="cssPrefix"						type="String"						/>
+	<!--<aura:attribute name="isMobile"							type="Boolean"			default="false"/>-->
+
+	<!--DESIGNER-->
+	<aura:attribute name="FieldReference"					type="String"											access="global"	/>
+
+	<!--INTERNAL-->
+	<aura:attribute name="PathRecordId"						type="String"											access="global"	/>
+	<aura:attribute name="PathFieldName"					type="String"											access="global"	/>
+	<!--<aura:attribute name="statusFieldName"					type="String"			default=""						access="global"	/>-->
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCX_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+	/>
+	
+	<style>
+
+		{!v.cssPrefix} .runtime_sales_pathassistantPathAssistantHeader				{ display: none; }
+
+	</style>
+	
+
+	<div class="{!''
+			+'elfRoot ' + v.componentName + ' ' + v.guid  + ' ' 
+		}" 
+		style="position:relative; "
+	>
+	
+		<span class="{! 'elfSpinner' }" >
+			<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		
+		</span>
+		
+		<aura:if isTrue="{! v.PathRecordId }">
+			<c:elfLCXStatusPath_PicklistPathWrapper
+				recordId				="{!v.PathRecordId}"
+	        	statusFieldName			="{!v.PathFieldName}"
+	        	onselect 				="{!c.onSelect}"
+	        />
+		</aura:if>
+
+        	<!--onselect="{!c.handleSelect}"-->
+		
+	</div>
+
+
+</aura:component>

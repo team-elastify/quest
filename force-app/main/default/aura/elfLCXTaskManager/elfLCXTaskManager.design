@@ -1,0 +1,40 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify 
+All rights reserved.
+
+<aura:componentDesign name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+    	<v n="0.3.2"> introduce ItemsShowLimitMoreCount														(2019-10-30, douici) </v>
+    	<v n="0.3.1"> introduce ItemsShowLimit																(2019-10-30, douici) </v>
+    	<v n="0.3.0"> globalized the entire component, completed the header									(2019-04-26, heim) </v>
+    	<v n="0.2.0"> CSS-Outbleed error fixed by jailing all CSS using cssPrefix-technique					(2018-12-05, heim) </v>
+        <v n="0.1.0"> created                                                                               (2018-09-14, douici) </v>
+    </changelog>
+</aura:componentDesign>
+___________________________________________________________________________________________________________________________________
+
+-->
+<design:component label="elastify Task Manager">
+	<design:attribute name="maxHeight" 						label="Max Height" 							description="Container maximum height" />
+	<design:attribute name="ItemsShowLimit" 				label="Items Show Limit" 	 				default="100"							/>
+	<design:attribute name="ItemsShowLimitMoreCount" 		label="Items Show Limit Increase By" 	 	default="100"							/>
+</design:component>

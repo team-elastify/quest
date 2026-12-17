@@ -1,0 +1,110 @@
+<aura:component controller="elfLCXRecordNew" access="global">
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+		<v n="0.1.7"> deactivated some console.log() and cleanup											(2019-12-13, heim) </v>
+        <v n="0.1.6"> added aura:handler change.											 				(2019-09-16, awad) </v>
+        <v n="0.1.5"> added access="global" to be usable in managed packages, cleanup 						(2019-02-26, heim) </v>
+        <v n="0.1.4"> included hjson.js as elfHjson_js from https://github.com/hjson/hjson-js 				(2019-01-30, heim) </v>
+        <v n="0.1.3"> cleanup   																			(2019-01-30, heim) </v>
+        <v n="0.1.2"> tweaked css and improved header   													(2019-01-30, douici) </v>
+        <v n="0.1.1"> reformatted file																		(2019-01-29, douici) </v>
+        <v n="0.1.0"> created																				(2019-01-25, douici) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+	<aura:attribute name="guid" 							type="String"								/>
+	<aura:attribute name="onSave" 							type="Aura.Action"                          />
+	<aura:attribute name="objectLabel" 						type="String" 			default=""          />
+	<aura:attribute name="objectName" 						type="String" 			default=""          />
+
+	<aura:attribute name="defaultValues" 					type="String" 			default=""  		/>
+	<aura:attribute name="fieldWrappers" 					type="Object[]" 		default="[]"  		/>
+	<aura:attribute name="fields" 							type="String" 			default=""          />
+	<aura:attribute name="disabled" 						type="Boolean" 			default="false" 	/>
+	<aura:attribute name="saved" 							type="Boolean" 			default="false" 	/>
+	<aura:attribute name="showSpinner" 						type="Boolean" 			default="true" 		/>
+	
+	<aura:attribute name="hideModal" 						type="Boolean" 			default="true" 		/>
+	<aura:attribute name="contentContainerHeight" 			type="String" 			default="" 			/>
+	<aura:attribute name="contentContainerWidth" 			type="String" 			default="" 			/>
+
+	<aura:handler 	name="change" 							value="{!v.defaultValues}" action="{!c.afterScriptsLoaded}"/> 
+	<!--
+		we need aura:handler to inherit the updates from parent components. for EXAMPLE in pfBCAccountplanManager
+	  	we need to initializ the date field with today's date. so we change it in the parent component , and this component 
+	 	will automaticly update itself 
+	-->
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+        scripts="{!join(','
+            ,$Resource.elfJquery_js
+            ,$Resource.elfTools_js
+            ,$Resource.elfStrings_js
+            ,$Resource.elfHjson_js
+            ,$Resource.elfLCXMicroFramework_js
+        )}"
+        styles="{!join(','
+            ,$Resource.elfLCX_css
+            ,$Resource.elfFontAwesome4+'/css/font-awesome.min.css'
+        )}"
+        
+    />
+
+    <aura:if isTrue="{!!v.saved}">
+        <lightning:recordEditForm
+        	aura:id ="myRecordForm"
+        	onload="{!c.handleLoad}"
+        	onsubmit="{!c.handleSubmit}"
+        	onsuccess="{!c.handleSuccess}"
+        	objectApiName="{!v.objectName}"
+        >
+            <c:elfLCXModal hidden="{!v.hideModal}" 
+                headerContainerClasses="elfRecordNewHeader" 		 contentContainerClasses="elfRecordNewContent"
+                footerContainerClasses="elfRecordNewFooter" 		 dialogContainerClasses="{!'elfRecordNewDialog ' + v.guid }"
+                contentContainerHeight="{!v.contentContainerHeight}" contentContainerWidth="{!v.contentContainerWidth}"
+            >
+                <aura:set attribute="header">
+                    <h6 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{! 'New '+v.objectLabel }</h6>
+                </aura:set>
+                <aura:set attribute="content">
+                    <aura:if isTrue="{!v.showSpinner}">
+                        <lightning:spinner />
+                    </aura:if>
+                    <lightning:messages />
+                    <aura:iteration items="{!v.fieldWrappers}" var="field" >
+                        <lightning:inputField fieldName="{!field.name}" value="{!field.value}" />
+                    </aura:iteration> 
+                </aura:set>
+                <aura:set attribute="footer">
+                	<lightning:button disabled="{!v.disabled}" variant="brand" type="submit" name="save" label="Save" />
+                </aura:set>
+            </c:elfLCXModal>
+        </lightning:recordEditForm>
+    </aura:if>
+</aura:component>

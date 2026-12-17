@@ -1,0 +1,111 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    
+    	Custom Status Path 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.1"> improved logic																		(2019-07-09, heim) </v>
+        <v n="0.1.0"> created																				(2019-06-24, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+<!--flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName-->
+
+<aura:component 
+	controller="elfLCXUtilitybarContinuum" 
+	implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:appHostable,force:lightningQuickAction" 
+	access="global"
+>
+
+	<!--BASICS-->
+	<aura:attribute name="recordId"							type="String"			default="" 	/>
+	<aura:attribute name="recordName"						type="String"			default="" 	/>
+	<aura:attribute name="recordObjectName"					type="String"			default="" 	/>
+	<aura:attribute name="componentName"					type="String"			default="elfLCXUtilitybarContinuum"/>
+	<aura:attribute name="guid"								type="String"						/>
+	<aura:attribute name="cssPrefix"						type="String"						/>
+
+	<!--DESIGNER-->
+	<!--<aura:attribute name="isActive"							type="Boolean" 			default="true"/>-->
+
+	<!--INTERNAL-->
+	<aura:attribute name="navigationUrl"					type="String"			default="" 	/>
+	<aura:attribute name="loadedRecordId"					type="String"			default="" 	/>
+	<aura:attribute name="loadedRecordName"					type="String"			default="" 	/>
+	<aura:attribute name="isInjected"						type="Boolean"			default="false"/>
+	<aura:attribute name="interval"							type="Integer"			default="0"/>
+
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCX_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+		)}"
+	/>
+			<!--,$Resource.elfFontAwesome5+'/css/all.css'-->
+	
+	<style>
+
+	</style>
+	
+
+	<div class="{!''
+			+'elfRoot ' + v.componentName + ' ' + v.guid  + ' ' 
+		}" 
+		style="position:relative; height: 100%; "
+	>
+	
+		<!--<lightning:input type="checkbox" label="Active" name="elfIsActive" value="{! v.isActive }" />-->
+		<!--<div>DO NOT POP-OUT THIS TOOL</div>-->
+		<div 
+			class="elfLog" 
+			style="
+				overflow-y:auto; 
+				font-size: 10px; 
+				b_order: red solid 1px; 
+				height: 100%; 
+				font-family:'Lucida Sans Typewriter','Menlo','Monaco','Ubuntu Mono','Consolas','source-code-pro',monospace;
+				background-color:#222;
+				color:white;
+				padding: 2px 5px;
+			"
+		></div>
+		<!--<span class="{! 'elfSpinner' }" >-->
+		<!--	<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		-->
+		<!--</span>-->
+		
+
+	</div>
+
+
+</aura:component>

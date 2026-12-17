@@ -1,0 +1,91 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="elfVCXHeader" longname="VCX Header Component">
+    <description>
+
+        Layout Headers for the VCX Framework 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.1"> added styleClass-attribute + added header												(2017-02-23, heim) </v>
+        <v n="0.1.0"> created																				(2016-12-20, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+<apex:component >
+	<apex:attribute name="title" 				type="String" 	required="false" 	description="." />
+	<apex:attribute name="icon" 				type="String" 	required="false" 	description="." />
+	<apex:attribute name="iconType" 			type="String" 	required="false" 	description="." />
+	<apex:attribute name="iconBackgroundColor" 	type="String" 	required="false" 	description="." />
+	<apex:attribute name="style" 				type="String" 	required="false" 	description="." />
+	<apex:attribute name="styleClass" 			type="String" 	required="false" 	description="." />
+	
+		
+	<table class="elfVCXHeader {!styleClass}" style="{!style}">
+		<tr>
+			<!--<apex:outputPanel rendered="{!IF(icon!=null, true, false)}">--><!-- 2017-02-28, heim: does not work after rerednering... -->
+				<td class="elfVCXHeaderIconTd" style="width:1px; padding-right: 5px; d_isplay: none; " elficon='{!icon}'>
+					<!--{!icon}-->
+					<c:elfVCXIcon name="{!icon}" backgroundColor="{!iconBackgroundColor}" />
+					<!--<c:elfVCXIcon name="custom/custom41" />-->
+				</td>
+			<!--</apex:outputPanel>-->
+			
+			<td style="width: 100%" class="{!IF(icon=null, 'elfVCXHeaderNoIcon', '')}">
+				<span class="title">{!title}</span>
+				<apex:componentBody />
+			</td>
+			
+		</tr>
+	</table>
+	
+	<style>
+		table.elfVCXHeader 													{ margin-bottom: 5px; width: 100%; }
+		table.elfVCXHeader tr												{ background: rgb(244, 246, 249); }
+		table.elfVCXHeader td												{ padding: 5px 0px; }
+		
+		table.elfVCXHeader td:first-child									{ padding-left: 10px;  }
+		table.elfVCXHeader td.elfVCXHeaderNoIcon							{ padding-left: 10px;  }
+		table.elfVCXHeader td:last-child									{ padding-right: 2px; }
+		table.elfVCXHeader td .elfAlignRight								{ float: right; }
+		/*table.elfVCXHeader td input.slds-button								{ margin: 0 5px; line-height: 2;  }*/
+		/*table.elfVCXHeader td input.slds-button								{ margin: 0 0px; line-height: 1;  }*/
+		table.elfVCXHeader td input.slds-button								{ margin: 0 5px; line-height: 2;  }
+		table.elfVCXHeader td .title										{ font-size: 16px; }
+		
+		table.elfVCXHeader.fixed											{ position: fixed; z-index: 20; }
+		
+		
+		/*.elfVCXHeader table tr td									{ line-height: 50px; }*/
+	</style>
+	
+	
+</apex:component>

@@ -1,0 +1,425 @@
+<apex:page standardController="elfChangeRequest__c" renderas="pdf" standardstylesheets="false" sidebar="false" showheader="false" applyBodyTag="false" applyHtmlTag="false">
+<html> 
+<head>
+    <style> 
+        html {counter-reset: cha }
+        body {
+            font-family: Sans-Serif; 
+            font-size: 11pt;
+            margin:0px;
+            padding:0px;
+            }
+        div.pageNumber {counter-increment: page; }
+        @page {
+            size: A4 portrait; 
+            margin-top: 2cm;
+            margin-bottom: 2cm;
+            margin-left: 2cm;
+            margin-right: 2cm;
+            padding-bottom: 1cm;
+            @top-left {
+                font-family: Sans-Serif; 
+                font-size: 9pt;
+                white-space: pre;
+                background-color:none;
+                w__idth: 10cm;
+                content: "{!elfChangeRequest__c.elfOpportunity__r.Name} | Change ID: {!ROUND(elfChangeRequest__c.elfCRID__c,0)} | Version: {!elfChangeRequest__c.elfCRVersion__c} \A {!elfChangeRequest__c.elfTitle__c}";
+            }
+            @top-right {
+                white-space: pre;
+                background: url("{!$Resource.printlogo}");
+                background-repeat:no-repeat;
+                b__ackground-position: top left;
+                background-position: 100% 50%;
+                width: 160px;
+                content: " ";
+            }
+            @bottom-left { 
+                font-family: Sans-Serif; 
+                font-size: 9pt;
+                vertical-align: top;
+                padding-top: 0.5cm;
+                white-space: pre;
+                border-top: black solid 1px; 
+                content: "Qvest Media GmbH";
+            }
+            @bottom-center { 
+                font-family: Sans-Serif; 
+                font-size: 9pt;
+                vertical-align: top;
+                padding-top: 0.5cm;
+                white-space: pre;
+                border-top: black solid 1px; 
+                content: "";
+            }
+            @bottom-right { 
+                font-family: Sans-Serif; 
+                font-size: 9pt;
+                vertical-align: top;
+                padding-top: 0.5cm;
+                white-space: pre;
+                border-top: black solid 1px; 
+                content: counter(page) "/" counter(pages);
+            }
+        }    
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            text-replace: "OPP" ".."; 
+        }
+        h1 {        
+            font-size: 18pt;
+            margin: 0cm 0cm 0.5cm 0cm;
+            page-break-before: always;
+            page-break-after: avoid;       
+        }
+
+        h2 {        
+            counter-reset: chc;
+            margin: 0cm;
+            page-break-after: avoid;        
+        }
+
+        p {
+            margin-top: 0cm;
+        }       
+
+ 
+        table {
+                -fs-table-paginate: paginate;
+                border: 1px solid black;
+                border-collapse: collapse;
+                padding: 0px;
+                margin: 0px;
+            }
+        table th, table td {
+            font-weight: normal;
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 3px;
+            vertical-align:top;
+            }
+                    
+        table th {
+            background-color: #dddddd;
+            width: 35%;
+            }
+        table td {
+            background-color: #ffffff;
+            }
+        table thead td {
+            background: #e56a0d;
+            font-weight: bold;
+        }
+        ol {
+            margin-top: 0cm;
+            p_adding: 0px;
+        }
+        
+    </style>
+ </head>
+<body>
+<div class="pageNumber"></div>
+<div>
+    <h1>Part I: Change Request Description / Impact</h1>
+    <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+        <tbody>
+            <tr>
+                <th>Project:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfOpportunity__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>Customer Account:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfCustomerAccount__c}"/></td>
+            </tr>
+            <tr>
+                <th>Customer Project Manager:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfCustomerProjectManager__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>QM Project Manager:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfProjectManager__r.Name}"/></td>
+            </tr>
+            <tr>
+                <th>QM Project Number:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfProjectNumber__c}"/></td>
+            </tr>
+        </tbody>
+     </table>
+     <br/>
+     <br/>
+    <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+        <thead>
+            <tr>
+              <td colspan='2'>Change Request Information:</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Title of Change Request:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfTitle__c}"/></td>
+            </tr>
+            <tr>
+                <th>Change Control Log-ID / Version:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfCRID__c}"/> / <apex:outputField value="{!elfChangeRequest__c.elfCRVersion__c}"/></td>
+            </tr>
+            <tr>
+                <th>Change Category:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfCRCategory__c}"/></td>
+            </tr>
+            <tr>
+                <th>Task Name (Project Schedule):</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfTaskName__c}"/></td>
+            </tr>
+             <tr>
+                <th>Source of Change Request:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfSource__c}"/></td>
+            </tr>
+             <tr>
+                <th>Enquiry for Change by (Name):</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfEnquiry__c}"/></td>
+            </tr>
+             <tr>
+                <th>E-Mail:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfEmail__c}"/></td>
+            </tr>
+             <tr>
+                <th>Tel/Mobile:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfPhone__c}"/></td>
+            </tr>
+             <tr>
+                <th>Date:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfDate__c}"/></td>
+            </tr>
+             <tr>
+                <th>Author of Change Request:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfAuthor__r.Name}"/></td>
+            </tr>
+        </tbody>
+     </table>
+     <br />
+     <br />
+
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td colspan="2">Change Request Impact - Project costs:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+             <td colspan="2">For a detailed breakdown of the cost, refer to the attached quotation. (+ Addition/ - decrease)</td>
+           </tr>
+           <tr>
+               <th>Change in Qvest Media services:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfCostsQM__c}"/></td>
+           </tr>
+            <tr>
+               <th>Other additional costs:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfCostsAdditional__c}"/></td>
+           </tr>
+           <tr>
+               <th><strong>Change of contract price (net):</strong></th>
+               <td><strong><apex:outputField value="{!elfChangeRequest__c.elfCostsSum__c}"/></strong></td>
+           </tr>
+       </tbody>
+    </table>
+     <br />
+     <br />
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td colspan="2">Change Request Impact - Project schedule:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <th>Offset on impacted task:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfScheduleOffset__c}"/></td>
+           </tr>
+            <tr>
+               <th>Resulting project end date:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfScheduleProjectDate__c}"/></td>
+           </tr>
+           <tr>
+               <th>Lead time:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfScheduleLeadTime__c}"/></td>
+           </tr>
+            <tr>
+               <th>Classification:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfClassification__c}"/></td>
+           </tr>
+             <tr>
+               <th>Due date for decision:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfDueDate__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+     <br />
+     <br />
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td>Change Request Description:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <td><apex:outputText escape="false" value="{!elfChangeRequest__c.elfDescription__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+     <br />
+     <br />
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td>Change Request Impact - System performances or deliverables functionalities:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <td><apex:outputText escape="false" value="{!elfChangeRequest__c.elfImpact__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+     <br />
+     <br />  
+   
+
+   
+   <h1>Part II: Change Request Evaluation</h1>
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td>Change Request Justification:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <td><apex:outputText escape="false" value="{!elfChangeRequest__c.elfJustification__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+     <br />
+     <br />
+    <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+        <thead>
+            <tr>
+              <td colspan='2'>Change Request Evaluation:</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>Contact:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfEvaluationName__r.Name}"/></td>
+            </tr>
+             <tr>
+                <th>E-Mail:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfEvaluationEmail__c}"/></td>
+            </tr>
+             <tr>
+                <th>Tel/Mobile:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfEvaluationPhone__c}"/></td>
+            </tr>
+             <tr>
+                <th>Date:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfEvaluationDate__c}"/></td>
+            </tr>
+        </tbody>
+     </table>
+     <br />
+     <br />
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td>Change Request review and analysis:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <td><apex:outputText escape="false" value="{!elfChangeRequest__c.elfReview__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+    <h1>Part III: Change Request Decision</h1>
+    <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+        <tbody>
+            <tr>
+                <th>Title of Change Request:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfTitle__c}"/></td>
+            </tr>
+            <tr>
+                <th>Change Control Log-ID / Version:</th>
+                <td><apex:outputField value="{!elfChangeRequest__c.elfCRID__c}"/> / <apex:outputField value="{!elfChangeRequest__c.elfCRVersion__c}"/></td>
+            </tr>
+
+        </tbody>
+     </table>    
+     <br />
+     <br />
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td colspan="2">The Change is accepted and shall be executed:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <th>Accepted:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfCRAccepted__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+     <br />
+     <br />
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <tbody>
+           <tr>
+               <th>This decision is made by:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfDecisionName__c}"/></td>
+           </tr>
+           <tr>
+               <th>Decision date:</th>
+               <td><apex:outputField value="{!elfChangeRequest__c.elfAwardingDate__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+      <br />
+     <br />
+   <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; ">
+       <thead>
+           <tr>
+             <td>Additional comments:</td>
+           </tr>
+       </thead>
+       <tbody>
+           <tr>
+               <td><apex:outputText escape="false" value="{!elfChangeRequest__c.elfDecisionComments__c}"/></td>
+           </tr>
+       </tbody>
+    </table>
+   <br/>
+   <br/>
+   <table border="0" cellpadding="0" cellspacing="0" style="width:100%;border:none;">
+       <tbody>
+           <tr style="text-align:center;height:3cm">
+               <td style="border:none;vertical-align:bottom;">_______________________________<br/>QM Approval</td>
+               <td style="border:none;vertical-align:bottom;width:20%"></td>
+               <td style="border:none;vertical-align:bottom;">_______________________________<br/>Place, Date</td>
+           </tr>
+           <tr style="text-align:center;vertical-align:bottom;height:3cm">
+               <td style="border:none;vertical-align:bottom;">_______________________________<br/>Customer Approval</td>
+               <td style="border:none;vertical-align:bottom;width:20%"></td>
+               <td style="border:none;vertical-align:bottom;">_______________________________<br/>Place, Date</td>
+           </tr>
+       </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
+
+
+</apex:page>

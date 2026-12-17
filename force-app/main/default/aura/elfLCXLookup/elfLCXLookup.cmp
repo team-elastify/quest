@@ -1,0 +1,109 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    
+    	Lightning Aura Component as replacement for Salesforce Standard Related List, to overcome the limitations 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+		<metadata="/staticresources/elfJquery_js"						min="2.2.4" max="2.2.4" />
+		<metadata="/staticresources/elfTools_js"						min="0.2.5" />
+		<metadata="/staticresources/elfStrings_js"						min="0.1.2" />
+    </require>
+    <changelog>
+        <v n="0.1.0"> created																				(2019-09-23, Aji) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+<aura:component controller = "elfLCXLookup"  >
+	<!--BASICS-->
+	<aura:attribute name="componentName"					type="String"			default="elfLCXLookup"/>
+	<aura:attribute name="guid"								type="String"						/>
+	<aura:attribute name="cssPrefix"						type="String"						/>
+	<!--NEW ATTRIBUTES-->
+	
+	<!---->
+	<!--DESIGNER-->
+	<aura:attribute name="objectName"						type="String"			default="Project" 			access="global"	/>
+	<aura:attribute name="columns"							type="String"			default="Name" 				access="global"	/>
+	<aura:attribute name="searchColumns"					type="String"			default="Name"				access="global" />
+	
+	<!--INTERNAL-->
+	<aura:attribute name="values"							type="String[]"			default="[]"/>
+	<aura:attribute name="multiSelect"						type="Boolean"			default="true"/>
+	<aura:attribute name="displayFields"   	 				type="String"       	default="Name"								/>
+	<!--ERROR + DEBUG -->
+	<!--FILTER-->
+
+
+
+    <ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+			,$Resource.elfLCXLookup_select2_zip + '/select2.js'
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCXLookup_css
+		)}"
+	/>
+	
+	<style>
+		 /* FILTER SECTION */	
+		{!v.cssPrefix} .elfFilterSection															 { display: none; }
+		{!v.cssPrefix} .elfVCXLookup .select2-container .select2-choices .select2-search-field input { padding: 1px; height: auto; line-height: 1; font-family: Salesforce Sans;  }
+		{!v.cssPrefix} .select2-search-choice-close  												 { color : rgb(0,109,204); background: none;   }
+		{!v.cssPrefix} .select2-container .select2-choices .select2-search-choice 					 { 
+																			  						   font-size: 12px; 
+																			  						   border-radius:20px; border: none;  
+																			  						   margin: 2px; webkit-box-shadow:none; box-shadow: none; 
+																			  						   background-image: none;
+																			  						   background: #0070d2; background: #949494; background: #dedede; color: black; }
+		{!v.cssPrefix} .select2-search-choice-close:before 											{ content: "\00d7"; font-family: "FontAwesome"; c_olor:white; font-size:20px; padding-left: 1px;padding-top:3px;  }
+		{!v.cssPrefix} li.elfLCXResultRow  td														{  cursor: pointer; }
+		{!v.cssPrefix} .select2-container .select2-choices .select2-search-field input 				{ padding: 1px; height: auto; line-height: 1; font-family: Salesforce Sans;  }
+	</style>
+	
+	<div class="{!''+'elfRoot ' + v.componentName + ' ' + v.guid  + '' }" style="width: 100%;">
+		
+		<span class="{! 'elfSpinner' }" >
+			<lightning:spinner variant="brand" size="medium" aura:id="mySpinner"  />		
+		</span>
+		
+		<div class="LCXSelect2" style="width:100%;"  >
+			<label>
+				<span>
+					{! v.label}
+				</span>
+			</label>
+			<div class="LCXselector" style="width:100%;">
+			</div>
+		</div>
+
+		
+	</div>
+ <!--class="elfBootstrap"-->
+
+</aura:component>

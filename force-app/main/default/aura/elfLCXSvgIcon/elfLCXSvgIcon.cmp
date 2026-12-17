@@ -1,0 +1,63 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2019 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.0"> added support to run inside of managed packages										(2019-04-26, heim) </v>
+        <v n="0.1.2"> added communityMode																	(2017-09-26, heim) </v>
+        <v n="0.1.1"> added containerStyle																	(2017-08-22, heim) </v>
+        <v n="0.1.0"> created																				(2016-12-01, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+<aura:component >
+	<aura:attribute name="name"           	default="" 		type="String" 	description="Symbol name of icon" />
+	<aura:attribute name="class"          	default="" 		type="String" 	description="the class of this SVG tag, can be use for CSS purpose" />
+	<aura:attribute name="style"          	default="" 		type="String" 	description="CSS Style" />
+	<aura:attribute name="containerClass" 	default="" 		type="String" 	description="Container class name for span container of icon" />
+	<aura:attribute name="containerStyle" 	default="" 		type="String" 	description="Container style name for span container of icon" />
+	<aura:attribute name="category"       	default="" 		type="String" 	description="Category of icon- action, standard, utility etc." />
+	<aura:attribute name="size"           	default="" 		type="String" 	description="Size of icon-- small, medium, large" />
+	<aura:attribute name="assistiveText"  	default="" 		type="String" 	description="Description name of icon" />
+	<aura:attribute name="svgPath"        	default="" 		type="String" 	description="the path for the icon in the static resource, this will be use in a SVG use tag" />
+	<aura:attribute name="namespacePrefix"	default="" 		type="String" 	description="" />
+	
+	<!--<aura:attribute name="communityMode"  default="false" type="Boolean" 	description="..." />-->
+	<!--<span aura:id="container" class="{!v.containerClass}" style=" font-size:unset; line-height: 1; ">-->
+	<span aura:id="container" class="{!v.containerClass}" style="{! v.containerStyle + '; font-size:unset; line-height: 1; ' }">
+		<span aura:id="assistiveText" class="slds-assistive-text">{!v.assistiveText}</span>
+	</span>
+  
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+	/>
+  
+  
+  
+</aura:component>

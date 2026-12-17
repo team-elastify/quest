@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Font Awesome 5 Brands";
+  font-style: normal;
+  font-weight: normal;
+  src: url(../webfonts/fa-brands-400.eot?orgId=00D20000000QEKs);
+  src: url(../webfonts/fa-brands-400.eot?orgId=00D20000000QEKs#iefix) format("embedded-opentype"), url(../webfonts/fa-brands-400.woff2?orgId=00D20000000QEKs) format("woff2"), url(../webfonts/fa-brands-400.woff?orgId=00D20000000QEKs) format("woff"), url(../webfonts/fa-brands-400.ttf?orgId=00D20000000QEKs) format("truetype"), url(../webfonts/fa-brands-400.svg?orgId=00D20000000QEKs#fontawesome) format("svg");
+}
+
+.fab {
+  font-family: "Font Awesome 5 Brands";
+}

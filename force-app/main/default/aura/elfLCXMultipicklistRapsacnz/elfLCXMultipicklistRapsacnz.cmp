@@ -1,0 +1,122 @@
+<aura:component access="global">
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2018 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.4"> added lastSelectedOptions attribute													(2019-09-17, awad) </v>
+        <v n="0.1.3"> added access="global" to be usable in managed packages, code reformat					(2019-02-26, heim) </v>
+        <v n="0.1.2"> added placeholder attribute															(2019-02-21, awad) </v>
+        <v n="0.1.1"> updated																				(2019-01-24, awad) </v>
+        <v n="0.1.0"> created																				(2019-01-21, awad) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+	<aura:attribute name="objectLabel" 						type="String" 			default=""          />
+
+	<aura:attribute name="guid" 							type="String"  			default="" />
+	<aura:attribute name="options" 							type="Object[]" 		default="[]" />
+	<aura:attribute name="lastSelectedOptions" 				type="Object[]" 		default="[]" />
+	<aura:attribute name="selectedOptions" 					type="Object[]" 		default="[]" />
+  <!-- the displayed text, its either "select an option" or "the label of only selected option" or "the number of selected options-->
+	<aura:attribute name="placeholder" 						type="String" 			default="Select an option..." />
+	<aura:attribute name="infoText" 						type="String" 			default="" />
+	<aura:attribute name="label" 							type="String" 			default="" />
+  <!--exactly like other lightning components , where you can choose which varian you want. "hidden-label" ...-->
+	<aura:attribute name="variant" 							type="String" 			default="" 				description="to hide label, add 'label-hidden' as a variant" />
+	<aura:attribute name="width" 							type="String" 			default="100%" />
+	<aura:attribute name="dropdownLength" 					type="Integer" 			default="5" />
+	<aura:attribute name="dropdownOver" 					type="Boolean" 			default="false" />
+	<aura:attribute name="initialized" 						type="Boolean" 			default="false" />
+	<aura:attribute name="class"		 					type="String"  			default="" 				description="class name which can be used as selector for jquery , css" />
+	<aura:attribute name="index"		 					type="Integer" 			default="0" 			description="we set index of the component in other components incase there is more than one multipicklist"/>
+  <!--after the initialion we sort the options and save them in sortedOptions and after that every operation works with sortedOptions -->
+	<aura:attribute name="sortedOptions" 					type="Object[]" />
+
+	<aura:registerEvent name="selectChange" 				type="c:elfLCXMultipicklistRapsacnz_SelectChange" />
+	<aura:handler 	name="init" 							value="{!this}" 		action="{!c.init}"/>
+	<aura:handler 	name="change" 							value="{!v.options}" 	action="{!c.reInit}"/>
+	<aura:method 	name="reInit" 													action="{!c.reInit}" 	description="Allows the lookup to be reinitalized" />
+
+	<div class="{! v.guid + ' ' + v.class +' slds-form-element'}" style="{!'width:' + v.width }">
+		<label class="{!if (v.variant == 'label-hidden' , 'slds-hide' , 'slds-form-element__label')}" for="combobox-id-1">{!v.label}</label>
+		<div class="slds-form-element__control">
+			<div class="slds-combobox_container">
+				<div 
+					class					= "{! 'elfMainListBox' + v.index + ' slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click'}" 
+					aria-expanded			= "false" 
+					aria-haspopup			= "listbox" 
+					role					= "combobox"
+				>
+					<div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+						<input 
+							class			= "slds-input slds-combobox__input" role="textbox" 
+							type			= "text" 
+							id				= "combobox-id-1" 
+							aria-controls	= "listbox-id-1" 
+							autoComplete	= "off" 
+							placeholder		= "{!v.infoText}" 
+							readonly		= "" 
+							onclick			= "{!c.openList_onClick}" 
+							onmouseleave	= "{!c.handleMouseOutButton}" 
+						/>
+						<span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+							<lightning:icon 
+								iconName	= "utility:down" 
+								size		= "x-small" 
+								class		= "slds-icon slds-icon slds-icon_x-small slds-icon-text-default" 
+							/>
+						</span>
+					</div>
+					<div 
+						class				= "{!' ' + v.class + ' slds-dropdown  slds-dropdown_fluid slds-dropdown_length-5' + v.dropdownLength}" 
+						role				= "listbox"
+						onmouseenter		= "{!c.openList_onEnter}" 
+						onmouseleave		= "{!c.openList_onLeave}" 
+					>
+						<ul class="slds-listbox slds-listbox_vertical" role="presentation">
+							<aura:iteration items="{!v.sortedOptions}" var="option">
+								<li class			= "{!v.class + ' slds-listbox__item'}" 
+									role			= "presentation" 
+									onclick			= "{!c.selectOptions_onSelect}" 
+									data-value		= "{!option.value}" 
+									data-selected	= "{!option.selected}"
+								>
+									<div 
+										class		= "{!''
+											+' slds-media  slds-listbox__option_plain slds-media_small slds-listbox__option ' 
+											+ (option.selected == true ? ' slds-is-selected' : '')
+										}" 
+										role		= "option"
+									>
+										<span class="slds-media__figure">
+											<lightning:icon 
+												iconName	= "utility:check" 
+												size		= "x-small" 
+												class       = "slds-icon-utility-check slds-current-color slds-listbox__icon-selected slds-icon_container" 
+											/>
+										</span>
+										<span class="slds-media__body">
+											<span class="slds-truncate" title="{!option.label}">&nbsp;{!option.label}</span>
+										</span>
+									</div>
+							
+								</li>
+							</aura:iteration>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</aura:component>

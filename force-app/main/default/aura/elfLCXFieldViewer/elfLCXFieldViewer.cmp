@@ -1,0 +1,109 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2021 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+	<description>
+	
+		Lightning Aura Component as replacement for Salesforce Standard Related List, to overcome the limitations 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+	</description>
+	<require>
+		<metadata="/staticresources/elfJquery_js"						min="2.2.4" max="2.2.4" />
+		<metadata="/staticresources/elfTools_js"						min="0.2.5" />
+		<metadata="/staticresources/elfStrings_js"						min="0.1.2" />
+	</require>
+	<changelog>
+		<v n="0.1.4"> added header button																	(2021-02-09, villalta)></v>
+		<v n="0.1.3"> added style-attribute	for designer													(2021-02-09, villalta)></v>
+		<v n="0.1.2"> added design/field-picklist															(2021-02-09, villalta)></v>
+		<v n="0.1.1"> added header																			(2021-02-02, heim)></v>
+		<v n="0.1.0"> created																				(2021-01-27, villalta) </v>
+	</changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+
+<aura:component	controller="elfLCXFieldViewer"	implements="forceCommunity:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:appHostable,force:lightningQuickAction"	access="global">
+	<!--CONTAINMENT-->
+	<aura:attribute name="componentName"					type="String"			default="elfLCXFieldViewer"/>
+	<aura:attribute name="guid"								type="String"						/>
+	<aura:attribute name="cssPrefix"						type="String"						/>
+	<!--INTERNALS-->
+	<aura:attribute name="recordId"							type="String"						/>
+	<aura:attribute name="objectName"						type="String"			default=""				access="global"	/>
+	<aura:attribute name="fieldValue"						type="String"			default=""					/>
+	<aura:attribute name="fieldLabel"						type="String"			default=""					/>
+	<!--DESIGNER-->
+	<aura:attribute name="fieldName"						type="String"			default="Id"					access="global"	/>
+	<aura:attribute name="style"							type="String"			default=""						access="global"	/>
+	<aura:attribute name="header"							type="String"			default="Yes"					access="global"	/>
+	
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCX_js
+			,$Resource.elfLCXMicroFramework_js
+			,$Resource.elfACE+'/src/ace.js'
+			,$Resource.elfACE+'/src/ext-language_tools.js'
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome5+'/css/all.css'
+			,$Resource.elfACE+'/styles/ace_editor.css'
+		)}"
+	/>
+
+	<style>
+		{!v.cssPrefix} .LCXFieldViewerContainer .elfHeader		{ padding: 5px; font-size: 16px;
+																  padding-left: 14px;
+																  background-color: #F3F2F2; 
+																  border-top-right-radius: 0.25rem; 
+																  border-top-left-radius: 0.25rem; 
+																  border: rgb(221, 219, 218) solid 1px;
+																}
+		{!v.cssPrefix} .LCXFieldViewerContainer .elfBody		{ font-family:monospace; 
+																  margin: 0; padding: 0px; padding: 5px;  
+																  border-bottom-right-radius: 0.25rem; 
+																  border-bottom-left-radius: 0.25rem; 
+																  border: rgb(221, 219, 218) solid 1px;
+																  border-top: 0px;
+																  {!v.style};
+																}
+	</style>
+
+
+	<div class="{!''
+			+'elfRoot ' + v.componentName + ' ' + v.guid  + ' ' 
+			}"
+	>
+		<div class="LCXFieldViewerContainer" style="" >
+			<aura:if isTrue="{!v.header == 'Yes'}">
+				<div class="elfHeader" style=" ">
+					{! v.fieldLabel }
+				</div>
+			</aura:if>
+			<div class="elfBody" style=" ">
+				<aura:unescapedHtml value="{! v.fieldValue }" />
+			</div>
+		</div>
+	</div>
+</aura:component>

@@ -1,0 +1,169 @@
+
+/*
+* (c)2012-2018 elastify GmbH & Co. KG
+* All rights reserved.
+
+<resource name="" >
+	<description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+	</description>
+	<require>
+	</require>
+	<changelog>
+        <v n="0.2.1"> css update for Spring'20 																(2020-06-03, heim) </v>
+        <v n="0.2.0"> created from elfLC_alohaRelatedLists													(2019-05-08, heim) </v>
+        <v n="0.1.7"> make it look more like lightning + using bootstrap-checkboxes							(2018-09-06, heim) </v>
+        <v n="0.1.6"> fixed "body .bRelatedList" bottom-margin from 18px to 12px							(2018-08-15, heim) </v>
+        <v n="0.1.5"> fixed "pShowMore"																		(2018-08-15, heim) </v>
+        <v n="0.1.4"> increased font-size from 12 to 13 in tables											(2017-11-08, heim) </v>
+        <v n="0.1.3"> .bRelatedList bottom margin fix														(2017-08-30, heim) </v>
+        <v n="0.1.2"> several changes and refactoring														(2017-07-26, heim) </v>
+        <v n="0.1.1"> adaptions for Lightning																(2017-01-15, pozar) </v>
+        <v n="0.1.0"> created																				(2016-11-15, heim) </v>
+	</changelog>
+</resource>
+*/
+/*_______________________________________________________________________________________________________________*/
+
+
+	.bDetailBlock 										{ display:none; }	
+	.bPageTitle 										{ display:none; }	
+	.fewerMore 											{ display:none; }
+	.noRowsHeader 										{ display:none; }
+	
+	body .pbBody table.list td.actionColumn .actionLink	{ color:#666; }
+	body .pbBody table.list td.actionColumn .actionLink	i { font-size:15px;}
+	
+	body .bRelatedList									{ margin-bottom: 12px; }
+	body .bRelatedList:last-child						{ margin-bottom: 0px; }
+	
+	html body.sfdcBody									{ padding:0px; }
+	html body.sfdcBody *								{ font-size:12px; }
+	html body.sfdcBody .elfVCXWrapper .pbTitle h3 		{ font-size:16px; }
+	html .bRelatedList .bPageBlock						{ border: none; margin-bottom: 0px; background: transparent;}
+	html .bRelatedList .bPageBlock .pbTitle				{ white-space: nowrap; padding-left: 10px; }
+	/*html .bRelatedList .bPageBlock .pbTitle	h3			{ margin-left: 35px; }*/
+	html .bRelatedList .bPageBlock .pbButton			{ text-align: right; padding-right:2px; }
+	html .bRelatedList .bPageBlock .pbHelp				{ display :none; }
+	html .bRelatedList .bPageBlock .pbBody				{ margin: 0px; padding: 0px; }
+	html .bRelatedList .bPageBlock .pbFooter			{ display: block; background: none; width:100%; height: 4px; float: none; 
+														  border: solid 1px rgb(216, 221, 230); border-top: none;
+														  border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;  }
+	
+	body .bPageBlock .pbHeader
+   ,body .bRelatedList .bPageBlock .pbHeader
+   ,body .listRelatedObject .bPageBlock .pbHeader	    { background: rgb(244, 246, 249); padding: 1px 5px; 
+														  border-top-left-radius: 4px; border-top-right-radius: 4px;
+														  border: solid 1px rgb(216, 221, 230);
+														  border-bottom: none;
+														}
+	
+	body .bRelatedList .pbBody table.list				{ b_order-left: none; b_order-right: none; b_order-top: none; border-bottom: none;
+														  b_order-bottom-left-radius: 4px; b_order-bottom-right-radius: 4px;
+														  b_order-collapse: separate;
+														}
+	html .pbBody table.list * *							{ font-size: 13px;  }
+
+/*background: rgb(244, 246, 249);*/
+
+
+	body .pbBody table.list tr.headerRow td
+   ,body .pbBody table.list tr.headerRow th 			{ background: rgb(250,250,249); font-size: 12px; color:#666;
+   														  font-weight: normal; text-transform: uppercase;
+  														  border-left: none; border-right: none; 
+  														  b_order-top: 1px silver; b_order-bottom: 2px transparent; 
+  														  b_order: none;
+  														  p_adding__old_working_value: 3px 4px; 
+														  padding: 1px 4px 0px 4px;	   	
+   														}
+
+	body .pbBody table.list tr.dataRow td				
+   ,body .pbBody table.list tr.dataRow th				{ vertical-align: top;
+														  padding: 1px 4px 0px 4px;
+														  p_adding__old_working_value 3px 4px; 
+														  b_order-top: 1px solid transparent; 
+														  m_argin-top: 1px;
+														  b_order-bottom: 1px solid silver; 	
+														  m_argin-bottom: 1px; 	
+   	
+   														}
+
+	body .pbBody table.list tr.dataRow td > img			{ margin-top: -1px; }				
+	
+	
+	body .pbBody table.list tr.headerRow td:first-child
+   ,body .pbBody table.list tr.headerRow th:first-child	{ padding-left: 10px; }
+
+	body .pbBody table.list tr.dataRow td:first-child				
+   ,body .pbBody table.list tr.dataRow th:first-child	{ padding-left: 10px; }
+	
+	body .pbBody table.list tr.headerRow td:last-child
+   ,body .pbBody table.list tr.headerRow th:last-child	{ padding-right: 10px; }
+
+	body .pbBody table.list tr.dataRow td:last-child				
+   ,body .pbBody table.list tr.dataRow th:last-child	{ padding-right: 10px; }
+
+	body .pbBody table.list tr.dataRow:last-child td:last-child				
+   ,body .pbBody table.list tr.dataRow:last-child th:last-child	{ 
+   														  border-bottom-right-radius: 4px; }
+	
+	b__ody .pbBody table.list .actionColumn      			{ padding: 0px; }
+	b__ody .pbBody table.list tr.dataRow td.actionColumn  { padding: 3px 4px 0px 4px; }
+
+/* checkboxes */
+	b___ody .pbBody table.list .actionColumn input[type='checkbox'] { margin: 2px; } /*2018-09-06, heim: CAUTION: conflict with bootstrap-checkboxes*/
+	body .pbBody table.list .checkbox label::before 	{ top: 1px; width:15px; height:15px;}
+	body .pbBody table.list .checkbox label::after 		{ top: 1px; left:-1px; }
+	body .pbBody table.list .checkbox input[type="checkbox"] { width: 16px; height: 16px; }
+
+
+	
+	html .pbBody table.list tr.headerRow th				{ max-width: 40px; overflow-x: hidden; text-overflow: ellipsis; }
+	html .pbBody table.list tr td						{ width: auto; }
+
+	body .pbBody table.list tr.dataRow.highlight td
+   ,body .pbBody table.list tr.dataRow.highlight th 	{ background-color: rgb(233,232,232); m_argin-top:0px;m_argin-bottom:0px; b_order-top: solid silver 1px; b_order-bottom:solid silver 1px;}
+
+	body .pbBody .pShowMore {
+														 border-left: 1px solid #e0e3e5;
+    													 border-right: 1px solid #e0e3e5;
+    													 border-top: 1px solid #e0e3e5;
+    													 background-color: white;
+    													 text-align: center;
+	}
+
+	body .bRelatedList table.list tr.headerRow th.noRowsHeader {
+														  background: transparent; }
+	
+	.bRelatedList										{ margin-bottom : 25px; }
+	th 													{ overflow : hidden; }
+	
+	html body.elfBody .pbBody table.list .elfCurrencyTypeColumn { 
+														  width: 1px; padding-right: 5px; padding-left: 0px; }
+	
+	html body.elfBody .bPageBlock .pbHeader				{ cursor: pointer; }	
+	/* toggel */														  
+	body.elfBody .pbHeader .pbCollapsibleControll		{ padding-left:8px; padding-right:10px;}		
+	.elfRelatedListToggle								{ transform: rotate(0deg); 		margin-right: 0px; margin-left: 0px; cursor: pointer; }													  
+	.elfRelatedListToggle.collapsed						{ transform: rotate(-90deg); }													  
+	html body.elfBody .bPageBlock.collapsed .pbFooter 	{ display: none; }	
+	html body.elfBody .bPageBlock.collapsed .pbHeader 	{ border-radius: 4px; border: solid 1px rgb(216, 221, 230); }	
+	/* empty */
+	html body.elfBody .bPageBlock.empty .pbFooter 		{ display: none; }	
+	html body.elfBody .bPageBlock.empty .pbHeader 		{ border-radius: 4px; border: solid 1px rgb(216, 221, 230); }	
+
+
+	
+	

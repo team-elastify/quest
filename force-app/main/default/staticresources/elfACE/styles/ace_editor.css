@@ -1,0 +1,26 @@
+
+pre.ace_editor {
+	position: relative;
+	border: 1px solid #CCC;
+	background-color: white;
+}
+
+pre.ace-tm {
+	
+}
+
+div.ace_gutter-cell.ace_error,
+div.ace_gutter-cell.ace_warning {
+	background: none;
+}
+
+
+//#executeForm div.elfAceEditor 
+
+.ace_editor {
+    //f__ont-family: 'Monaco','Menlo','Ubuntu Mono','Consolas','source-code-pro',monospace;
+    f_ont-family: font-family: 'lucida console',monospace;
+    f_ont-size: 24px;
+    l_ine-height: normal;
+}
+

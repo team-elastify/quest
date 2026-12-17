@@ -1,0 +1,75 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2021 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.2"> updates for spring'21	to support lwc app pages										(2021-04-22, heim) </v>
+        <v n="0.1.1"> adjusted column with																	(2018-08-30, heim) </v>
+        <v n="0.1.0"> created																				(2018-08-30, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+
+	<ltng:require afterScriptsLoaded="{!c.afterScriptsLoaded}"
+		scripts="{!join(','
+			,$Resource.elfJquery_js
+			,$Resource.elfTools_js
+			,$Resource.elfStrings_js
+			,$Resource.elfLCXMicroFramework_js
+		)}"
+		styles="{!join(','
+			,$Resource.elfLCX_css
+			,$Resource.elfFontAwesome5+'/css/all.css'
+		)}"
+	/>
+
+
+	<!--<aura:attribute name="leftWidth" 		type="String" 			default="50%" />-->
+
+
+	<!--  -->
+
+	<style>
+		<!--.flexipageHeader { display: none; }-->
+		
+		.homeDesktopTemplate .colMain 														{ width: 60%; }
+		.homeDesktopTemplate .colSide 														{ width: 40%; }
+		 
+		.fake___null___placeholder___null___fake 
+		,body .lwcAppFlexipage .elfPerspectiveMy
+		,body .lwcAppFlexipage .elfPerspectiveMy table.forceRecordLayout tr 	
+		,body .flexipagePage .elfPerspectiveMy
+		,body .flexipagePage .elfPerspectiveMy table.forceRecordLayout tr 					{ background-color: lavender;	b_ackground-color: bisque;	}
+		
+		
+		
+	</style> 
+
+	<!--<style>-->
+	<!--	.dashboardApp .dashboardHeader .icon { display: none; }-->
+	<!--	.dashboardApp .dashboardHeader .info { display: none; }-->
+	<!--	.dashboardApp .dashboardHeader .actionRibbon {-->
+	<!--	    float: right;-->
+	<!--	    display: inherit;-->
+	<!--	    position: absolute;-->
+	<!--	    z-index: 1000;-->
+	<!--	    right: 13px;-->
+	<!--	    top: 0px;-->
+	<!--	}-->
+	<!--</style> -->
+
+
+
+
+</aura:component>

@@ -1,0 +1,291 @@
+/*
+* (c)2012-2015 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+<resource name="elfVFX_css" >
+	<description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+	</description>
+	<require>
+	</require>
+	<changelog>
+        <v n="0.2.9"> fixed: unwanted v-scroller prevented													(2019-06-23, heim) </v>
+        <v n="0.2.8"> SLDS button font-size correction														(2019-05-01, heim) </v>
+        <v n="0.2.7"> hide ckeditor source-code popup-button												(2018-04-05, heim) </v>
+        <v n="0.2.6"> fixed height of xs-multiselects														(2017-10-27, heim) </v>
+        <v n="0.2.5"> fixed sticky header 																	(2017-09-15, heim) </v>
+		<v n="0.2.4"> ".bootstrap .table" bottom margin fix													(2017-08-30, heim) </v>
+		<v n="0.2.3"> fixed stickyheader for mac															(2017-07-30, heim) </v>
+		<v n="0.2.2"> fixes for buttons (line-height)														(2017-03-08, heim) </v>
+		<v n="0.2.1"> fixed issues with padding and overflow in Real-Lightning-Mode							(2017-03-03, heim) </v>
+		<v n="0.2.0"> forked from elfVFX_css into elfVCX_css, refactoring									(2016-12-01, heim) </v>
+		<v n="0.1.3"> fixed rendering for required field	 												(2016-08-06, heim) </v>
+		<v n="0.1.2"> added button style to support FontAwesome												(2016-08-04, heim) </v>
+		<v n="0.1.1"> improved outline																		(2016-08-03, heim) </v>
+		<v n="0.1.0"> start track 																			(2015-07-31, heim) </v>
+	</changelog>
+</resource>
+*/
+/*_______________________________________________________________________________________________________________*/
+
+
+/*Lightning html body fixes*/
+html body.elfBody.elfVCXBody												{ padding: 0; overflow: visible; height: 100%;}
+
+/*SLDS fixes*/
+.slds .cke_textarea_inline ul 												{ list-style: disc; 	margin-left: 20px;}
+.slds .cke_textarea_inline ol 												{ list-style: decimal; 	margin-left: 20px;}
+
+/*Salesforce apex:include artifacts*/
+h_tml body span[id*='j_'] 													{ border: red solid 3px; display: block; }
+
+/*page-messages*/
+	body .message .messageText												{ font-size: 100%; h_eight: 19px; }
+	body .message .messageCell h4											{ margin: 4px 0 0 0; font-size: 14px; }
+	body .message .messageCell h4:empty										{ display: none; }
+	body .message.infoM3													{ background-color: rgba(51,153,255,0.15); }
+	body .message.errorM3													{ background-color: rgba(204,0,0,0.15); }
+	body .message.warningM3													{ background-color: rgba(255,153,0,0.15); }
+
+/*outputField*/
+	.form-output															{ display: block; padding: 6px 6px;}
+
+/*Kill outlines*/
+	body.elfBody input:focus, body.elfBody select:focus, 
+	body.elfBody textarea:focus, body.elfBody button:focus 					{ outline: none; }
+
+	body.elfBody .btn:focus, body.elfBody .btn:active:focus, 
+	body.elfBody .btn.active:focus,	body.elfBody .btn.focus, 
+	body.elfBody .btn.focus:active,	body.elfBody .btn.active.focus			{ outline: none; outline-offset: 0px; }
+
+
+
+/*Buttons*/			
+	.slds .slds-button 														{ font-size: 13px; }
+	body button, body btn 													{ background-image: none; color: auto;}
+	body.elfBody input.slds-button											{ line-height: 2;}
+	body.elfBody .btn														{ cursor: pointer; display: inline-block; background-image: none; 
+															  				  border: 1px solid transparent; border-radius: 4px; -moz-user-select: none;
+															  				  font-size: 14px; font-weight: 400; font-family: inherit; 
+															  				  l_ine-height: 1.42857; 
+															  				  line-height: 1.1; 
+															  				  text-align: center; vertical-align: middle;  white-space: nowrap;			
+															  				  margin: 2px; margin-bottom: 0; padding: 6px 12px; }
+	.elfBody .btn-success 													{ background-color: #5cb85c; border-color: #4cae4c; color: #fff; }			
+	.elfBody .btn-primary 													{ background-color: #337ab7; border-color: #2e6da4; color: #fff; }
+	.elfBody .btn-info 														{ background-color: #5bc0de; border-color: #46b8da; color: #fff; }
+	.elfBody .btn-warning 													{ background-color: #f0ad4e; border-color: #eea236; color: #fff; }
+	.elfBody .btn-danger 													{ background-color: #d9534f; border-color: #d43f3a; color: #fff; }
+	body.elfBody .btn-lg, body.elfBody .btn-group-lg > .btn 				{ padding: 10px 16px; font-size: 18px; line-height: 1.3333333; 	border-radius: 6px; }
+	body.elfBody .btn-sm, body.elfBody .btn-group-sm > .btn 				{ padding: 5px 10px;  font-size: 12px; line-height: 1.5; 		border-radius: 3px; }
+	body.elfBody .btn-xs, body.elfBody .btn-group-xs > .btn 				{ padding: 1px 5px;   font-size: 12px; line-height: 1.5; 		border-radius: 3px; }
+	body .btn.fa 															{ font-family: FontAwesome; } 	
+
+/*Checkboxes*/
+	
+
+
+/*Lookups*/			
+	a.salesforceLookup 														{ display: block; float: right; position: absolute; right: 23px; top: 23px; }
+	.lookupIcon																{ position: absolute; right: 0px; top: 1px;  font-size: 24px;  background-image: none;  }
+	.lookupIconOn    														{ position: absolute; right: 0px; top: 1px;  font-size: 24px;  background-image: none;  }
+	.salesforceLookupOwner .lookupIcon										{ top: -4px; }
+	.salesforceLookupOwner .lookupIconOn									{ top: -4px; }
+
+
+/*Combobox*/			
+	/*a.salesforceLookup 													{ display: block; float: right; position: absolute; right: 23px; top: 23px; }*/
+	.comboboxIcon															{ position: absolute; right: 0px; top: -2px;  font-size: 24px;  background-image: none;  }
+	.comboboxIconOn    														{ position: absolute; right: 0px; top: -2px;  font-size: 24px;  background-image: none;  }
+
+
+/*DatePicker*/			
+	.dateOnlyInput input 													{ width: 100%; }
+	.dateFormat 															{ position: absolute; right: 18px; top: 24px; font-size: 24px; }
+	body .datePicker > div 													{ display: block; }
+	body .dateBar > div 													{ display: block; }
+	body .datePicker .calDays .dayOfWeek, body .datePicker .calDays .weekday, body.datePicker .calDays .weekend {
+															  				  padding: 3px 5px; font-size:15px;	}
+
+/*Multi-Select-Picklist*/			
+	body .multiSelectPicklistTable											{ width: 100%; }		
+	body .multiSelectPicklistTable > * > tr > td							{ width: 50%; height: 100%;}		
+	body .multiSelectPicklistTable > * > tr > td > select					{ max-height: 8em; width: 100%;}		
+	body .multiSelectPicklistTable > * > tr > td.multiSelectPicklistCell	{ width: 1px; padding: 0 10px; }		
+	b_ody .multiSelectPicklistTable > * > tr > td > a						{ width: 100%; padding: 0 10px; }		
+
+
+
+/*required*/
+	body.elfBody .requiredInput .form-control								{ border-color:orange; }
+	/*.requiredInput input.form-control:focus, .requiredInput input.form-control:focus, .requiredInput input.form-control:focus, {*/
+	body.elfBody .requiredInput .form-control:focus 						{ border-color:orange; box-shadow: 0px 0px 8px 0px rgba(255, 132, 50, 0.75);
+															  				  transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s; }
+	body.elfBody :-moz-ui-invalid:not(output)								{ box-shadow: none; }														  				  
+
+/*Inline Edit*/
+	.elfBody .inlineEditDiv input[type='text']										{ width: 100%;}
+
+/*chatter*/
+	.publishercontainer .publisherattach span.pArrow 						{ bottom: -13px; }
+	.publishercontainer .bottomBar 											{ height: 48px; }
+	.publishercontainer .publisherQuestionTitleInner 						{ padding-right: 0px; }
+	.publishercontainer 													{ max-width: none; padding: 0px; }
+	.publishercontainer input[type="text"] 									{ width: 100%; }
+	.publisherpollchoice 													{ padding-right: 10px; }
+
+/*ckeditor*/
+	/*.cke_button.cke_button__sourcedialog									{ display: none; }*/
+	/*body.cke_editable														{ margin: 1px; }*/
+	body.elfBody textarea.cke_source										{ 
+																			  /*padding: 20px; */
+																			  font-family: 'lucida sans typewriter','Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+																			  font-size: 12px;
+																			  /*font-weight: bold;*/
+																			}
+
+
+/*_____________________________________________________________________________________________________________*/
+/*bootstrap-defaults*/
+
+
+/* 2019-06-23, heim: fixed: unwanted v-scroller prevented*/
+b_ody.elfBody .bootstrap .row 												{ margin-right: -10px; margin-left: -10px; } 
+
+
+/*Alignment*/
+	body.elfBody .elfAlignRight 											{ text-align: right; }
+	body.elfBody .elfAlignCenter 											{ text-align: center; }
+	body.elfBody .elfAlignLeft 												{ text-align: left; }
+
+
+
+/*Labels*/
+	body.elfBody label														{ font-size: 11px; font-weight: normal; padding: 0px 0px 0px 6px; margin: 0px; color:gray;}
+
+/*Legend*/
+	.elfBody .bootstrap legend 												{ font-size: 20px; font-weight: 100; padding: 3px 10px; line-height:1.4; 
+																			  border-radius: 0px; margin-bottom:10px; border-top:1px solid #e5e5e5; 
+																			  color: rgb(84, 105, 141); background-color:rgb(244, 246, 249);}
+	.elfBody .bootstrap legend span:last-child 								{ margin-top: -3px;}
+    .elfBody .bootstrap legend .elfIcon										{ width: 23px; font-size: 20px; text-align: center; }																			  
+
+/*Tables*/
+
+	.elfBody .bootstrap .table 												{ margin-bottom: 0; }
+
+	 .elfBody table td, .elfBody table th									{ padding: 0;}
+
+	 .elfBody .bootstrap .table > thead > tr > th
+	,.elfBody .bootstrap .table > thead > tr > td        					{ border-bottom: none; }
+
+	.elfBody .bootstrap .table  tr  .btn-xs   								{ padding: 2px 6px;     line-height: 1.5; }
+
+	 .elfBody .bootstrap .table > tbody > tr:last-child > th
+	,.elfBody .bootstrap .table > tbody > tr:last-child > td				{ border-bottom: 1px #ddd solid;  }
+
+	 .elfBody .bootstrap .table-small > thead > tr > th
+	,.elfBody .bootstrap .table-small > tbody > tr > th
+	,.elfBody .bootstrap .table-small > tfoot > tr > th
+	,.elfBody .bootstrap .table-small > thead > tr > td
+	,.elfBody .bootstrap .table-small > tbody > tr > td
+	,.elfBody .bootstrap .table-small > tfoot > tr > td					    { padding: 2px; line-height: 1;}
+
+	 .elfBody .bootstrap .table-small > thead > tr > th:first-child
+	,.elfBody .bootstrap .table-small > tbody > tr > th:first-child
+	,.elfBody .bootstrap .table-small > tfoot > tr > th:first-child
+	,.elfBody .bootstrap .table-small > thead > tr > td:first-child
+	,.elfBody .bootstrap .table-small > tbody > tr > td:first-child
+	,.elfBody .bootstrap .table-small > tfoot > tr > td:first-child		    { padding-left: 10px; }
+
+	 .elfBody .bootstrap .table-small > thead > tr > th:last-child
+	,.elfBody .bootstrap .table-small > tbody > tr > th:last-child
+	,.elfBody .bootstrap .table-small > tfoot > tr > th:last-child
+	,.elfBody .bootstrap .table-small > thead > tr > td:last-child
+	,.elfBody .bootstrap .table-small > tbody > tr > td:last-child
+	,.elfBody .bootstrap .table-small > tfoot > tr > td:last-child		    { padding-right: 10px; }
+
+	 .elfBody .bootstrap .table-small > thead > tr > th
+	,.elfBody .bootstrap .table-small > thead > tr > td 					{ font-size: 11px; font-weight: normal; c_olor:gray; }
+
+	 .elfBody .bootstrap .table-cell-middle > thead > tr > th
+	,.elfBody .bootstrap .table-cell-middle > tbody > tr > th
+	,.elfBody .bootstrap .table-cell-middle > tfoot > tr > th
+	,.elfBody .bootstrap .table-cell-middle > thead > tr > td
+	,.elfBody .bootstrap .table-cell-middle > tbody > tr > td
+	,.elfBody .bootstrap .table-cell-middle > tfoot > tr > td				{ vertical-align:middle; }
+	
+	
+	body .elfHeaderSticky thead th	{ 
+																			position: sticky;  top:0px; z-index:20000;
+																			background: #eee;
+																			border: 0;
+																			border-bottom: silver solid 1px;
+																			box-shadow: 2px 1px 4px 0px rgba(0, 0, 0, 0.2);
+																			text-transform: initial;
+	}
+	body.mac .elfHeaderSticky thead th									{ box-shadow: 0 1px 0px 0 rgba(0, 0, 0, 0.2); } 
+
+	
+	
+/*
+	 .elfBody .bootstrap table.elfHeaderSticky thead 						{ position: sticky; top:0; z-index:20000; 
+	 																		  text-transform: uppercase;
+	 																		  background: #fdfdfd;
+    																		  border-bottom: silver solid 1px;
+    																		  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2); }
+	 .elfBody.mac .bootstrap table.elfHeaderSticky thead					{ box-shadow: 0 1px 0px 0 rgba(0, 0, 0, 0.2); } 
+*/
+
+
+/* bootstrap-switch */
+	.elfField.form-group .bootstrap-switch.bootstrap-switch-wrapper			{ display: block; }
+	.elfField.form-group .bootstrap-switch.bootstrap-switch-wrapper	input	{ display: none; }
+
+ /*adding some xs designs*/
+	 .elfBody .bootstrap .form-group.form-group-xs 							{ margin-bottom: 4px;}
+	 .elfBody .bootstrap .input-xs 											{ height: 24px; padding: 2px 5px; font-size: 12px; 
+	 																		  l_ine-height: 24px; line-height: inherit;
+	 																		  border-radius: 3px; }
+	 .elfBody .bootstrap select.input-xs 									{ height: 24px; line-height: 24px; }
+	 .elfBody .bootstrap select[multiple].input-xs 							{ height: auto; }
+	 .elfBody .bootstrap .lookupIcon .fa, .bootstrap .lookupIconOn .fa		{ font-size: 18px; }
+	 .elfBody .bootstrap .lookupIcon, .bootstrap .lookupIconOn 				{ font-size: 0px;     right: -7px; }
+
+	 .elfBody .bootstrap .dateFormat .fa									{ font-size: 18px; }
+	 .elfBody .bootstrap .dateFormat						 				{ right: 16px; top: 11px; }
+
+		/*.bootstrap textarea.input-xs, .bootstrap select[multiple].input-xs { */
+		/*													      height: auto; }*/
+		/*.bootstrap .form-group-sm .form-control 				{ height: 30px; padding: 5px 10px; font-size: 12px; line-height: 1.5; border-radius: 3px; }*/
+		/*.bootstrap .form-group-sm select.form-control 			{ height: 30px; line-height: 30px; }*/
+		/*.bootstrap .form-group-sm textarea.form-control, .bootstrap .form-group-sm select[multiple].form-control { */
+		/*														  height: auto; }*/
+		/*.bootstrap .form-group-sm .form-control-static 			{ height: 30px; min-height: 32px; padding: 6px 10px; font-size: 12px; line-height: 1.5; }		*/
+
+
+	.elfBody .message 														{ margin : 2px; }
+	.elfBody .message td:first-child										{ width: 32px; padding-right: 5px;}
+

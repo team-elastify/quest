@@ -1,0 +1,133 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="elfVCXField" longname="VCX Field Component">
+    <description>
+
+        apex:inputField Wrapped to work with Layouts for the VCX Framework 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> added labelClas		                                                                (2017-07-26, heim) </v>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.3"> passing down required and requiredHtml to the label									(2017-06-01, heim) </v>
+        <v n="0.1.2"> added tooltip-override-option															(2017-05-18, heim) </v>
+        <v n="0.1.1"> refactoring + added header															(2017-02-23, heim) </v>
+        <v n="0.1.0"> created																				(2016-12-15, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component controller="elfVCXController">
+
+	<apex:attribute name="object" 		type="SObject"	 	required="true"    assignTo="{!aObject}" 								description="."/>
+	<apex:attribute name="field" 		type="String"	 	required="true" 														description="."/>
+	<apex:attribute name="label" 		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="labelClass" 	type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="labelHide" 	type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="tooltip" 		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="readonly"		type="Boolean"	 	required="false"    						default="false"				description="."/>
+	<apex:attribute name="required"		type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="requiredHtml"	type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="onchange"		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="onkeyup"		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="style" 		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="styleClass" 	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="controlStyle"	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="controlClass"	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="size" 		type="String"	 	required="false"   							default="xs" 				description="."/>
+	<apex:attribute name="span" 		type="String"	 	required="false"   assignTo="{!aSpan}" 		default="md-6 sm-6 xs-6" 	description="."/>
+	
+    <div class='elfField form-group 
+    		form-group-{!size} 
+    		{! if(requiredHtml,"requiredInput","")  } 
+    		{!spanRendered} 
+    		{!styleClass} 
+    		{!IF(readonly,"readonly","")}
+    	' 
+    	style="{!style}" 
+    	elfControlClass="{!controlClass} input-{!size}"
+    >    
+
+        <apex:outputPanel rendered="{! aObject!=null }" layout="none">
+		  	<apex:outputPanel rendered="{! labelHide!=true }" layout="none">
+		  		<c:elfVCXFieldLabel label="{!label}" objectType="{!objectType}" field="{!field}" 
+		  			styleClass="{!labelClass}"
+		  			required="{!IF(required||requiredHtml,true,false)}"
+		  			tooltip="{!tooltip}" 
+		  		/>
+		  	</apex:outputPanel>
+
+    <!--    	<label for="">-->
+    <!--    		{!IF(label!=null, label, $ObjectType[ objectType ]['fields'][ field ].Label)}-->
+    <!--    		<apex:outputPanel rendered="{! $ObjectType[ objectType ]['fields'][ field ].InlineHelpText != null }" layout="none">-->
+				<!--	<c:elfVCXIcon name="utility/info" color="rgb(159, 170, 181)" size="13px" -->
+				<!--		style=""  -->
+				<!--		styleClass="tooltipster"-->
+				<!--		backgroundColor="transparent"-->
+				<!--		tooltip="{! $ObjectType[ objectType ]['fields'][ field ].InlineHelpText}"-->
+				<!--	/>-->
+				<!--</apex:outputPanel>-->
+    <!--    	</label>-->
+	        
+	        <!--<div style="display: {!IF(!readonly,'inline','none')};">-->
+		        <apex:outputPanel rendered="{!readonly=false}" layout="none">
+			        <apex:inputField value="{!object[ field ]}"  
+			        	styleClass="elfFieldControl form-control input-{!size} {!controlClass} " 
+			        	html-elfClass="{!controlClass}"
+			        	style="{!controlStyle}"
+			        	required="{!required}"
+			        	onchange="{!onchange}"
+			        	onkeyup="{!onkeyup}"
+			        />
+		        </apex:outputPanel>
+			<!--</div>-->
+	        
+	        <div elfClass="{!controlClass}"
+	        	style="display: {!IF(readonly,'block','none')}; {!controlStyle} "
+		        class="elfFieldControl readonly form-control input-{!size} {!controlClass} " 
+		        	
+	        >
+				<apex:outputPanel rendered="{!readonly=true}" layout="none">
+		        	<apex:outputField value="{!object[ field ]}" />
+		        </apex:outputPanel>
+	        </div>
+	        
+        </apex:outputPanel>
+        
+        <!--<apex:outputPanel rendered="{! aObject==null }" layout="none">-->
+        <!--	<label for="">Object is NULL for {!field}</label>-->
+        <!--</apex:outputPanel>-->
+        
+    </div>
+
+	
+	
+	
+</apex:component>

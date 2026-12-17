@@ -1,0 +1,56 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2018 elastify 
+All rights reserved.
+
+<aura:componentDesign name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.9"> added HideEmpty																		(2019-06-23, heim) </v>
+        <v n="0.1.7"> added ParentObjectReference and Title													(2019-05-13, heim) </v>
+        <v n="0.1.6"> added Heigt-management and Carousel and new attributes to control them				(2019-05-03, heim) </v>
+        <v n="0.1.5"> added designer Label 																	(2019-04-26, heim) </v>
+        <v n="0.1.4"> added FilterBaseSoql																	(2019-04-24, heim) </v>
+        <v n="0.1.1"> added SliderTitleShow																	(2018-09-05, heim) </v>
+        <v n="0.1.0"> created																				(2018-09-04, heim) </v>
+    </changelog>
+</aura:componentDesign>
+___________________________________________________________________________________________________________________________________
+
+-->
+<design:component label="elastify Record Images (L)">
+    <design:attribute name="ParentObjectReference" 		label="Parent Object Reference"		 						description="If blank, the current object's images will be fetched. You can add fieldnames or reference-paths to access images for related records instead. Many comma-separated references can be provided, too. " />
+    <design:attribute name="Title" 						label="Title"		 										description="If not blank, use it to override the default title assigned by the component itself. " />
+    <design:attribute name="Mode" 						label="Mode" 						default="slider" 		description="Supported Modes: 'slider', 'tiles'" />
+    <design:attribute name="FilterName" 				label="Filter Name" 				default="*" 			description="Filter images and show only those matching a naming pattern. Use * as joker." />
+    <design:attribute name="FilterNameNot" 				label="Filter Name Exclude"	 								description="Filter images and hide those matching a naming pattern. Use * as joker." />
+    <design:attribute name="FilterBaseSoql" 			label="Filter Base SOQL"	 								description="Filter images based a SOQL-statement which will appended using AND at the end of the WHERE-clause" />
+    <design:attribute name="Collapsed" 					label="Collapsed"	 				default="false"			description="Start with surrounding layout section collapsed" />
+    <design:attribute name="HideEmpty" 					label="Hide Empty"	 				default="false"			description="Hide if there are no images" />
+    <design:attribute name="SliderInterval" 			label="Slider Interval" 			default="3000" 			description="Slider Slideshow Speed" />
+    <design:attribute name="SliderBackgroundColor"		label="Slider Background Color" 	 						description="Color of the slider viewport background" />
+    <design:attribute name="SliderControlsColor"		label="Slider Controls Color" 		default="white" 		description="Color of the slider controls" />
+    <design:attribute name="SliderTitleShow"			label="Slider Show Image Titles" 	default="true" 			description="Show or hide the titles" />
+    <design:attribute name="SliderHeight"				label="Slider Height" 				  						description="If set, this will shrink or stretch the images to the given height. When omited the slider will adapt to the images" />
+    <design:attribute name="SliderCarousel"				label="Slider Carousel" 			default="false" 		description="Single-image or carousel mode. Default is single-image." />
+    <design:attribute name="SliderCarouselImageWidth"	label="Slider Carousel Image Width" default="200" 			description="Width of each image in carousel mode. If not set, carousel mode will not work." />
+
+	
+</design:component>

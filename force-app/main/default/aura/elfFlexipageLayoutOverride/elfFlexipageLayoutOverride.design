@@ -1,0 +1,40 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2018 elastify 
+All rights reserved.
+
+<aura:componentDesign name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+		<v n="0.3.1"> renamed homeListViewMaxHeight and exposed it in the designer							(2019-06-28, heim) </v>
+        <v n="0.2.0"> added attributes actionPopupWidth, actionPopupPadding									(2018-08-25, heim) </v>
+        <v n="0.1.0"> created																				(2017-10-15, heim) </v>
+    </changelog>
+</aura:componentDesign>
+___________________________________________________________________________________________________________________________________
+
+-->
+<design:component label="elastify Flexipage Layout Override (L)">
+    <design:attribute name="leftWidth" 					label="Left Width" 				description="Width of the left Column" />
+    <design:attribute name="actionPopupWidth" 			label="Action Popup Width"		description="Width of Action Popups" />
+    <design:attribute name="actionPopupPadding"			label="Action Popup Padding"	description="Padding of Action Popups" />
+    <design:attribute name="homeListViewMaxHeight"		label="Home List View Max Height"	description="Padding of Action Popups" />
+	
+</design:component>

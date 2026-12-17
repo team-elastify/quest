@@ -1,0 +1,111 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.0"> created																				(2017-01-01, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+<apex:component >
+
+<script>
+    window.elfVCX = $.extend(true,{},window.elfVCX,{
+		spinner : {
+			show : function(){
+				$('.elfVFCSpinner').show();					
+				elfVCX.spinner.adjustSize();
+			},
+			hide : function(){
+				// elfVCX.spinner.adjustSize();
+				$('.elfVFCSpinner').hide();					
+			},
+			adjustSize : function(){
+				var h 			= $(window).height();
+				var $spinner	= $('.elfVFCSpinner .animation');
+				if(elfVCX.debug) console.log(' - spinner : ', h , $spinner.height() );
+				$('.elfVFCSpinner .animation .fa').css({fontSize: 100 });
+				if( h < 100 ) {
+					$('.elfVFCSpinner .animation .fa').css({fontSize: h });
+					$spinner.css({ top	: (h/2) - ($spinner.height()/2) , });
+					// $spinner.css({top: 0 });
+				} else if( h < 600){
+					$spinner.css({ top	: (h/2) - ($spinner.height()/2) , });
+				} else {
+					$spinner.css({top: 50 });
+
+				}
+		// $spinner.css({ top	: (h/2) - ($spinner.height()/2) , });
+		
+					
+			},
+			
+			
+		},
+    });
+
+	$('body').on("elfVCX:bootstrap.apply.after", function(e) { // this event will be fired after eflVFX.bootstrap.apply has kicked in
+		if(elfVCX.debug) console.log('elfVCXSpinner : on(elfVFX.bootstrap.apply.after) ' ); 
+		elfVCX.spinner.hide();
+	});
+	
+	$(document).ready(function(){
+		// /adjustSize
+		
+	});
+
+	$(window).resize(function(){
+		// onResize();
+		elfVCX.spinner.adjustSize();
+	});
+
+
+</script>
+
+
+<style>
+
+	.elfVFCSpinner .background 				{ position:fixed; left:0px; margin:0px; top:0px; z-index:199998; width:100%; height:1500px; background:#fff; opacity:.5; }
+	.elfVFCSpinner .animation 				{ position:fixed; left:50%; margin-left:-100px; width:200px; top:30px; z-index:99999; 
+											  text-align:center; font-size:30pt; color:#666; }
+											  
+</style>
+
+<div class="elfVFCSpinner">
+    <div class="background" style=""></div>
+    <div class="animation" style=""><i class="fa fa-cog fa-spin fa-3x fa-fw" aria-hidden="true"></i></div>
+</div> 
+
+	
+	
+</apex:component>

@@ -1,0 +1,188 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="elfVCXIcon" longname="VCX Icon Component">
+    <description>
+
+        SVG Icons for the VCX Framework 
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> added new type "entypo" and fixed issues with "fa"'s alignment when backgrounded		(2017-08-06, heim) </v>
+        <v n="0.2.0"> added/extended header 																(2017-06-13, heim) </v>
+        <v n="0.1.2"> prevent output if name==null 															(2017-03-03, heim) </v>
+        <v n="0.1.1"> refactoring + added header															(2017-02-23, heim) </v>
+        <v n="0.1.0"> created																				(2016-12-20, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component >
+
+	<apex:attribute name="name" 			description="." type="String"	 	required="true" />
+	<apex:attribute name="type" 			description="." type="String"	 	required="false"  default="slds" />
+	<apex:attribute name="tooltip" 			description="." type="String"	 	required="false" />
+	<apex:attribute name="style" 			description="." type="String"	 	required="false" />
+	<apex:attribute name="styleClass" 		description="." type="String"	 	required="false" />
+	<apex:attribute name="size" 			description="." type="String"	 	required="false" default="24px"  />
+	<apex:attribute name="color" 			description="." type="String"	 	required="false" default="white" />
+	<apex:attribute name="backgroundColor"	description="." type="String"	 	required="false" />
+	<apex:attribute name="borderRadius"		description="." type="String"	 	required="false" default="4px"/>
+	<apex:attribute name="containerStyle"	description="." type="String"	 	required="false" />
+	
+	<span class="elfIcon {!name}">
+
+		<script>
+			
+			// 2017-02-23, heim: for unkown reasons, this must stay here
+			$(document).ready(function(){
+				// return;
+				$('img.svg').svgInject(function() { 
+					$('svg > g'		).removeAttr('fill');
+					$('svg > path'	).removeAttr('fill');
+				});
+			});
+
+		</script>
+	
+		<!---------------------------------------------------------------------------------------------------------------------------------
+		SLDS (slds, default)			
+		------------------------------------------------------------------------------------------------------------------------------------>
+		<apex:outputPanel rendered="{! type='slds' && name!=null  }">
+			<div class="slds-icon_container slds-icon-{! SUBSTITUTE(name,'/','-') } {!styleClass}" 
+				title="{!tooltip}" 
+				style="	line-height: 1; 
+						{! IF(backgroundColor!=null		, ' background-color	: ' + backgroundColor 	+ '; ', '')}  
+						{!containerStyle};
+				"
+			>
+				<img aria-hidden="true" class="svg slds-icon" 
+					src="{!URLFOR($Resource.elfSlds, ''
+							+'assets/icons/'
+							+ name 
+							+ '.svg' 
+						 )}"
+					style="
+															width 				: {!size}; 
+															height  			: {!size}; 
+						{! IF(color!=null				, ' fill				: '	+ color 			+ '; ', '')}   
+						{! IF(backgroundColor!=null && false		, ' background-color	: ' + backgroundColor 	+ '; ', '')}  
+						{! IF(borderRadius!=null		, ' border-radius		: '	+ borderRadius 		+ '; ', '')}  
+						{! style }
+					"
+				/>
+			</div>	
+		</apex:outputPanel>
+		
+		<!---------------------------------------------------------------------------------------------------------------------------------
+		Fontawesome (fa)			
+		------------------------------------------------------------------------------------------------------------------------------------>
+		<apex:outputPanel rendered="{! type = 'fa' }" style="line-height: 1.45;">
+			<!--<span style="line-height:1.45;">-->
+			<div class="{! IF( BEGINS(backgroundColor,'sf-') , 'slds-icon-standard-' + SUBSTITUTE( backgroundColor,'sf-','') , '')}" 
+				title="{!tooltip}"
+				style="										l_ine-height 		: inherit;
+						{! IF( backgroundColor!=null, '
+															width  				: ' + size + '; 
+															height 				: ' + size + '; 
+															display: inline-block; 
+															font-size			: ' + size + ';
+															vertical-align		: middle;
+															text-align			: center;
+						','')}										
+						{! IF(backgroundColor!=null	&& !(BEGINS(backgroundColor,'sf-')) 
+														, ' background-color: ' + backgroundColor 	+ '; ', '')}  
+						{! IF(backgroundColor!=null	&& borderRadius!=null		
+														, ' border-radius: ' 	+ borderRadius 		+ '; ', '')}  
+						;
+						{!containerStyle};
+			    "			
+			>
+			
+					<i class="fa fa-{!name}" style="
+						{! IF(backgroundColor=null  	, ' font-size			: '+ size +'; ', '')}  
+						{! IF(backgroundColor!=null 	, ' font-size			: 70%; ', '')}  
+															vertical-align		: middle;
+															transform			: translateX(0%) translateY(-25%);															
+															padding-bottom		: {!  VALUE( (SUBSTITUTE( size, 'px','' )  ) ) * 0.2 }px ;
+						{! IF(color!=null				, ' color: ' 			+ color 			+ '; ', 'color: white; ')}   
+					" />
+			</div>
+			<!--</span>-->
+		</apex:outputPanel>
+
+		<!---------------------------------------------------------------------------------------------------------------------------------
+		Entypo+ (entypo)	
+		 - two folder: base + social
+		 - usage examples name="base/add-user" or name="social/facebook"
+		------------------------------------------------------------------------------------------------------------------------------------>
+		<apex:outputPanel rendered="{! type = 'entypo' }">
+			<div class="{! IF( BEGINS(backgroundColor,'sf-') , 'slds-icon-standard-' + SUBSTITUTE( backgroundColor,'sf-','') , '')}"  
+				title="{!tooltip}" 
+				style=" 
+						line-height: 1;
+						{! IF( backgroundColor!=null, '
+															width  				: ' + size + '; 
+															height 				: ' + size + '; 
+															display: inline-block; 
+															font-size			: ' + size + ';
+															vertical-align		: middle;
+															t_ext-align			: center;
+						','')}										
+						{! IF(backgroundColor!=null	&& !(BEGINS(backgroundColor,'sf-')) 
+														, ' background-color: ' + backgroundColor 	+ '; ', '')}  
+						{! IF(backgroundColor!=null	&& borderRadius!=null		
+														, ' border-radius: ' 	+ borderRadius 		+ '; ', '')}  
+						;
+						{!containerStyle};
+			    "			
+			>
+				<img aria-hidden="true" class="svg entypo-icon" 
+					src="{!URLFOR($Resource.elfVCXIcon_entypo_zip, ''
+							+'svg/'
+							+ name 
+							+ '.svg' 
+						 )}"
+					style="
+															width 				: {!size}; 
+															height  			: {!size}; 
+															transform			: scale(0.7);
+															vertical-align		: bottom;
+						{! IF(color!=null				, ' fill				: '	+ color 			+ '; ', '')}   
+						{! IF(backgroundColor!=null && false		, ' background-color	: ' + backgroundColor 	+ '; ', '')}  
+						{! IF(borderRadius!=null		, ' border-radius		: '	+ borderRadius 		+ '; ', '')}  
+						{! style }
+					"
+				/>
+			</div>	
+		</apex:outputPanel>
+
+	</span>
+	
+</apex:component>

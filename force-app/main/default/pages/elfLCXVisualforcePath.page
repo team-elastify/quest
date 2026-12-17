@@ -1,0 +1,228 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+(c)2015-2016 elastify 
+All rights reserved.
+
+<page name="elfLCXVisualforcePath" longname="">
+    <description>
+		
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+		
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+		
+        Status Path for any SObject
+		
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.3"> fixed SF replacing LEX document.title by VF document.title, so we set it preemptively (2019-06-23, heim) </v>
+        <v n="0.1.2"> fixed display of completed for last value, prevented to change value for current		(2018-08-27, heim) </v>
+        <v n="0.1.1"> fixed background for W18																(2017-10-13, heim) </v>
+        <v n="0.1.0"> created																				(2017-01-08, heim) </v>
+    </changelog>
+</class>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:page controller="elfLCXVisualforcePath" title="{!$CurrentPage.parameters.hostPageTitle}"  action="{!init}"  
+	docType="html-5.0" showHeader="false"  standardStylesheets="true" applyBodyTag="true" applyHtmlTag="false"
+>
+	<apex:stylesheet value="{!URLFOR($Resource.elfSlds, 'assets/styles/salesforce-lightning-design-system-vf.css')}" />
+	<apex:includeScript value="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js" />
+	
+	<apex:includeScript value="{!URLFOR($Resource.elfTools_js)}"/>
+	<apex:includeScript value="{!URLFOR($Resource.elfPolyfill_js)}"/>
+	<!--<apex:includeScript value="{!URLFOR($Resource.elfLC_containerVisualForce_js)}"/>-->
+	<apex:includeScript value="{!URLFOR($Resource.elfLCXVisualforceContainer_js)}"/>
+	     
+	<!-- HTML Tag with xmlns attribute Important to Render SLDS Icons -->
+	<html>  
+	
+ <!--xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"-->
+
+<script>
+	var elfStartTS = elf.xt.getTimestamp();
+</script>
+
+	<c:elfVCX >
+	    <div class="slds" style="padding: 0 0px; d_isplay: none; ">
+			<!-- Apex InputField for the Picklist you want to visualize with id as VisualPicklist -->
+		    <apex:form styleClass="slds-hide" id="elfForm">
+		        <apex:inputField styleClass="elfStatusPicklist" id="VisualPicklist" value="{! item[ statusFieldName ] }"/>
+		        <apex:commandButton styleClass="elfButtonSave"  	value="Save" 	action="{!save}" 	rerender="elfForm" onclick="" oncomplete="view.rerender(1);"   />
+		        <apex:commandButton styleClass="elfButtonRefresh"  	value="Refresh" action="{!refresh}" rerender="elfForm" onclick="" oncomplete="view.rerender( false );"   />
+	
+		    </apex:form>
+	        <div class="slds-grid">
+	            <div class="slds-tabs--path" role="application">
+					<!--Sales Path Content UL-->
+	                <ul class="slds-tabs--path__nav" role="tablist" id="TheLis">
+	                     
+	                </ul>
+	            </div>
+	         </div>
+    	</div> 
+    	
+    </c:elfVCX>	
+    	
+    	
+	</html>
+ 
+	<script>
+	
+
+	
+	$(document).ready(function(){ 
+		view.init();
+	});
+	
+	
+	view = {
+		containerIframe 						: null,
+		init : function(){
+			view.containerIframe = elfLC_containerVisualForce.client.init();
+			view.rerender();
+			$('body').on('elfLC:refresh',function(event,message){
+				if(message.sender == view.containerIframe) {
+					console.log('elfLCXVisualforcePath(',view.containerIframe,') :: refresh ' ,message);
+					// window.location.reload(); // unsure workaround
+					$('.elfButtonRefresh').click();
+				}
+			});
+		},
+
+		afterUpdate : function(){
+			console.log('  -- elfStatusPath :: view.afterUpdate ', elf.xt.getTimestamp() );
+			// view.rerender();
+			elfLC_containerVisualForce.client.refresh();
+		},
+
+		afterRerender : function(){
+			elfVCX.bootstrap.apply();
+			elfLC_containerVisualForce.client.resize();
+		},
+
+		rerender : function(andReload){
+			console.log('  -- elfStatusPath :: reredering...', elf.xt.getTimestamp() ); 
+			view.renderPath();
+			if( ! {!readonly} ) {
+				$('.slds-tabs--path__link').not('.elfIsComplete').click(function(){
+					console.log(' elfStatusPath :: valueChange to ',$(this).attr('elfValue'),$(this)  );	
+					$('.elfStatusPicklist').val( $(this).attr('elfValue') );
+					if( confirm('Please confirm change to "' + $(".elfStatusPicklist option:selected").text() +'" ?' ) ) {
+						$('.elfButtonSave').click();
+					}
+				});
+			} else {
+				$('.slds-tabs--path__link').css('cursor','default');
+			}
+			if(andReload) { view.afterUpdate();	}
+			view.afterRerender();
+		},
+
+		renderPath : function(){
+
+			var translatedValues 			= [];
+			var masterValues 				= [];
+			$('[id$=VisualPicklist] option').each(function(){
+			    translatedValues.push(		$(this).text());
+			    masterValues.push(			$(this).val());
+			});
+			var translatedValuesLen 		= translatedValues.length;
+			var CurrentStg 					= $('[id$=VisualPicklist] option:selected').text();	// Current Record Picklist Value
+			var CurrentStgPos 				= translatedValues.indexOf(CurrentStg); 			// Checking The Current Picklist Value Against All The Picklist Values
+			var out 						= '';												// Creating the Sale Path Content based on the Records Picklist Value
+			for(var i=1; i<translatedValuesLen; i++){
+				var displayValue 			= translatedValues[i];
+				var masterValue				= masterValues[i];
+				var displayTitle			= displayValue;
+				var displayExtended 		= masterValue.contains('•');
+				if(masterValue.contains('•')) { 
+					displayValue 			= ''
+						+ masterValue.substringBefore('•') 
+						+ '<br><span>' 
+						+ ( displayValue.contains('•') ? ''
+							+ (displayValue).substringAfter('•').substringBefore('•').trim()
+						  :''
+							+(displayValue).trim()
+						)	
+						+'</span>'
+					;
+					displayTitle = (displayValue).substringAfter('•').substringBefore('•').trim();
+				}
+		
+				var sprite 					= ''
+					+'<svg aria-hidden="true" class="slds-icon slds-icon--x-small">'
+						+'<use xlink:href="{!$Resource.elfSlds}/assets/icons/utility-sprite/svg/symbols.svg#check"></use>'
+					+'</svg>'
+				;
+				           
+				if(CurrentStgPos > i){ out += '' 												// HTML Content For Completed Stages
+						+ '<li class="slds-tabs--path__item slds-is-complete  '+(displayExtended?'extended':'')+' " role="presentation">'
+							+ '<a elfValue="'+masterValue+'" class="slds-tabs--path__link" id="tabs-path-1" aria-controls="content-path-1" aria-selected="false" tabindex="-1" role="tab" href="#void" aria-live="assertive">'
+								+ '<span class="slds-tabs--path__stage">' + sprite + '</span>'
+								+ '<span class="slds-tabs--path__title title '+(displayExtended?'extended':'')+' " title="'+displayTitle+'">'
+									+ displayValue
+								+ '</span>'
+							+ '</a>'
+						+ '</li>' 
+				} else if(CurrentStgPos == i){													// HTML Content For Current Stage  
+					// if(i == translatedValuesLen-1){ out += ''									// HTML Content If Current Stage is Last Stage
+					// 	+ '<li class="slds-tabs--path__item slds-is-complete  '+(displayExtended?'extended':'')+' " role="presentation">'
+					// 		+ '<a elfValue="'+masterValue+'" class="slds-tabs--path__link" id="tabs-path-1" aria-controls="content-path-1" aria-selected="false" tabindex="-1" role="tab" href="#void" aria-live="assertive">'
+					// 			+ '<span class="slds-tabs--path__stage">' + sprite + '</span>'
+					// 			+ '<span class="slds-tabs--path__title  '+(displayExtended?'extended':'')+'  " title="'+displayTitle+'">'
+					// 				+ displayValue
+					// 			+ '</span>'
+					// 		+ '</a>'
+					// 	+ '</li>' 
+					// } else 
+					{ out += ''															// HTML Content If Current Stage is Not Last Stage
+						+'<li class="slds-tabs--path__item slds-is-current  '+(displayExtended?'extended':'')+' " role="presentation">'
+							+ '<a elfValue="'+masterValue+'" class="elfIsComplete slds-tabs--path__link" id="tabs-path-1" aria-controls="content-path-1" aria-selected="false" tabindex="-1" role="tab" href="#void" aria-live="assertive">'
+								+ '<span class="slds-tabs--path__stage">' + sprite + '</span>'
+								+ '<span class="slds-tabs--path__title  '+(displayExtended?'extended':'')+'  " title="'+displayTitle+'">'
+									+ displayValue
+								+ '</span>'
+							+ '</a>'
+						+ '</li>' 
+					}
+				} else if(CurrentStgPos < i){ out += ''											// HTML Content For Next Stages
+						+ '<li class="slds-tabs--path__item slds-is-incomplete  '+(displayExtended?'extended':'')+' " role="presentation">'
+							+ '<a elfValue="'+masterValue+'" class="slds-tabs--path__link" id="tabs-path-1" aria-controls="content-path-1" aria-selected="false" tabindex="-1" role="tab" href="#void" aria-live="assertive">'
+								+ '<span class="slds-tabs--path__stage">' + sprite + '</span>'
+								+ '<span class="slds-tabs--path__title  '+(displayExtended?'extended':'')+'  " title="'+displayTitle+'">'
+									+ displayValue
+								+ '</span>'
+							+ '</a>'
+						+ '</li>' 
+				}
+			}
+			
+			$('#TheLis').html(out);	
+		},
+
+	}
+	
+	</script>
+	
+	<style>
+		body.elfBody .elfVCXWrapper 								{ o_verflow-x: hidden; }
+		body.elfBody 												{ background: transparent; }
+		.slds .slds-tabs--path__title.extended 						{ line-height: 1.2; }
+		.slds .slds-tabs--path__title.extended span 				{ font-weight: bold; }
+		.slds .slds-tabs--path__item.extended:before 				{ transform: scale3d(1, 1.5, 1) rotate(45deg);     top: 4px; }
+		.slds .slds-tabs--path__nav 								{ border: white solid 3px; border-radius: 500px; }
+		
+	</style>
+	
+</apex:page>

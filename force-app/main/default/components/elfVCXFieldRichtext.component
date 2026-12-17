@@ -1,0 +1,95 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.2"> added ACE into the resources to be loaded for CKEditor plugin							(2020-07-14, douici) </v>
+        <v n="0.2.1"> mapped field to aField due to errors using in elfVCXFieldset							(2017-08-08, heim) </v>
+        <v n="0.2.0"> added/extended header 																(2017-06-13, heim) </v>
+        <v n="0.1.0"> created																				(2017-02-27, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component controller="elfVCXController">
+
+	<!--<apex:includeScript value="https://cdnjs.cloudflare.com/ajax/libs/ckeditor/4.6.2/ckeditor.js"/>-->
+	<apex:includeScript value="https://cdn.ckeditor.com/4.13.0/full-all/ckeditor.js"/>
+   	<apex:includeScript value="{!URLFOR($Resource.elfACE, '/src/ace.js')}"/>
+   	<apex:includeScript value="{!URLFOR($Resource.elfACE, '/src/ext-language_tools.js')}"/>
+ 	<link  href="{!URLFOR($Resource.elfACE, '/styles/ace_editor.css')}" type="text/css" rel="stylesheet"></link>
+	<!--<apex:includeScript value="{!URLFOR($Resource.elfCKEditor,'ckeditor/ckeditor.js')}"/>-->
+
+	<apex:attribute name="object" 		type="SObject"	 	required="true"    assignTo="{!aObject}" 								description="."/>
+	<apex:attribute name="field" 		type="String"	 	required="true"	   assignTo="{!aField}"									description="."/>
+
+	<apex:attribute name="editorType" 	type="String"	 	required="false"   							default="classic" 			description="."/>
+	<apex:attribute name="label" 		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="labelHide" 	type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="required"		type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="readonly"		type="Boolean"	 	required="false" 							default="false"				description="."/>
+	<apex:attribute name="requiredHtml"	type="Boolean"	 	required="false" 														description="."/>
+	<apex:attribute name="onchange"		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="onkeyup"		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="style" 		type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="styleClass" 	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="controlStyle"	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="controlClass"	type="String"	 	required="false" 														description="."/>
+	<apex:attribute name="size" 		type="String"	 	required="false"   							default="xs" 				description="."/>
+	<apex:attribute name="span" 		type="String"	 	required="false"   assignTo="{!aSpan}" 		default="md-6 sm-6 xs-6" 	description="."/>
+	
+    <div class='elfField form-group form-group-{!size} {! if(requiredHtml,"requiredInput","")  } {!spanRendered} {!styleClass} ' 
+    	style="{!style}" 
+    	elfControlClass="{!controlClass} input-{!size}"
+    >    
+    	<apex:outputPanel rendered="{! labelHide!=true }" layout="none">
+        	<label for="">
+        		{!IF( label!=null , label, $ObjectType[ objectType ]['fields'][ field ].Label)}
+        		<apex:outputPanel rendered="{! $ObjectType[ objectType ]['fields'][ field ].InlineHelpText != null }" layout="none">
+					<c:elfVCXIcon name="utility/info" color="rgb(159, 170, 181)" size="13px" 
+						style=""  
+						styleClass="tooltipster"
+						backgroundColor="transparent"
+						tooltip="{! $ObjectType[ objectType ]['fields'][ field ].InlineHelpText}"
+					/>
+				</apex:outputPanel>
+        	</label>
+		</apex:outputPanel>
+		<apex:inputTextarea value="{!object[ field ]}" 
+			id="elfVCXFieldRichtextTextarea"
+			styleClass="elfVCXFieldRichtextTextarea {! objectType+'.'+field  }"
+			html-editortype="{!editorType}"
+			html-reference="{! objectType+'.'+aField  }"
+			html-contenteditable="true"
+		/>
+    </div>
+</apex:component>

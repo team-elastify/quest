@@ -1,0 +1,583 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+		<v n="0.3.5"> improved list-view selector matching  												(2021-02-02, heim) </v>
+		<v n="0.3.4"> disabled some overrides for ListViews to ensure more functionality 					(2020-06-21, heim) </v>
+		<v n="0.3.3"> Updated to Spring'20																	(2020-03-24, heim) </v>
+		<v n="0.3.2"> related lists improvements															(2019-07-03, heim) </v>
+		<v n="0.3.1"> renamed homeListViewMaxHeight and exposed it in the designer							(2019-06-28, heim) </v>
+		<v n="0.3.0"> fixes for summer'19 release 															(2019-06-21, heim) </v>
+		<v n="0.2.9"> changed class flexipageBaseRecordHomeTemplateDesktop to windowViewMode-normal on tabs	(2019-05-31, douici) </v>
+		<v n="0.2.8"> added added override for Record-Page Template "Two Equal Columns"						(2019-05-15, heim) </v>
+		<v n="0.2.7"> added attr homeListViewHeight															(2019-05-01, heim) </v>
+		<v n="0.2.6"> globalized attributes for MPs															(2019-04-27, heim) </v>
+		<v n="0.2.5"> bugfix for recordhomeleftsidebartemplatedesktop2										(2019-04-10, heim) </v>
+		<v n="0.2.4"> added support for new recordhomeleftsidebartemplatedesktop2							(2019-04-05, heim) </v>
+		<v n="0.2.3"> added Embedded Action Layout tweaks													(2018-12-12, heim) </v>
+		<v n="0.2.2"> bugfixes 																				(2018-12-05, heim) </v>
+		<v n="0.2.1"> updated to work with Winter'18 Update 												(2018-10-08, heim) </v>
+        <v n="0.2.0"> added attributes actionPopupWidth, actionPopupPadding									(2018-08-25, heim) </v>
+        <v n="0.1.9"> allow line-breaks in RLs																(2018-08-23, heim) </v>
+        <v n="0.1.8"> added support for Hompage:ListViews													(2018-04-05, heim) </v>
+        <v n="0.1.7"> added support for Report Charts														(2018-03-20, heim) </v>
+        <v n="0.1.6"> added support for Sortable Data Grid (Lightning Extended Data Grid)					(2018-03-20, heim) </v>
+        <v n="0.1.5"> related-lists: removed ellipsis cut-off for Name-fields								(2018-01-11, heim) </v>
+        <v n="0.1.4"> renamed from elfBCLayoutOverride to elfFlexipageLayoutOverride						(2018-01-11, heim) </v>
+        <v n="0.1.3"> more fixes																			(2017-11-09, heim) </v>
+        <v n="0.1.2"> added fixes for popup menus															(2017-11-08, heim) </v>
+        <v n="0.1.1"> added header																			(2017-11-08, heim) </v>
+        <v n="0.1.0"> created																				(2017-10-15, heim) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+
+	<aura:attribute name="leftWidth" 				type="String" 			default="50%" 			access="global"/>
+	<aura:attribute name="actionPopupWidth"			type="String" 			default="60%" 			access="global"/>
+	<aura:attribute name="actionPopupPadding"		type="String" 			default="" 				access="global"/>
+	<!--<aura:attribute name="homeListViewHeight"	type="String" 			default="304px" 		access="global"/>-->
+	<aura:attribute name="homeListViewMaxHeight"	type="String" 			default="170px" 		access="global"/>
+
+	<!--utility bar-->
+	<style>
+		.slds-utility-bar { 
+			height						: 1.7rem; 
+		}
+	</style>
+
+	<!--merge-compo overrides -->
+	<style> 
+		body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard {
+			padding						: 0px 13px;
+			border						: rgb(216, 221, 230) solid 1px;
+			background-color			: rgb(244, 246, 249);
+		}
+		body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .header-title-container {
+			font-weight: normal;
+		}
+		body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .slds-card__header {
+			padding-top					: 8px;
+			margin-bottom				: 8px;
+			padding-left				: 0rem;
+		}
+		body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .slds-media__figure {
+			margin-right				: 0.4rem;
+		}
+		body.desktop .flexipageComponent  .runtime_sales_mergeMergeCandidatesPreviewCard.container.SMALL .slds-card__header a {
+			margin-left					: 0rem;
+		}
+		body.desktop .flexipageComponent  .runtime_sales_mergeMergeCandidatesPreviewCard.container.SMALL .slds-card__header .slds-no-flex {
+			padding-top					: 0.5rem;
+			padding-bottom				: 0.5rem;
+		}		
+		body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .errorMessage {
+    		padding						: .5rem 0 0.25rem;
+    	}
+	</style>
+
+	
+	<!--layout (top-level) overrides - this affects all pages -->
+	<style> 	
+		.s_lds-template_default 	{ 
+			padding						: 1rem; 
+		}
+		
+		body.desktop .lafStandardLayoutContainer.desktop .viewport .stage.hasFixedFooter .slds-brand-band:not(.brand-band_magnetic)>.slds-template__container .oneContent>*:last-child:not(.slds-template_iframe) {
+			margin-bottom: 0rem;
+		}
+	</style>
+
+
+	<!--report charts -->
+	<style> 	
+		body.desktop .flexipageReportChart .analyticsEmbeddedReportChart {	
+			max-width: none;
+		}
+	</style>
+
+
+
+	<!--RECORD PAGE-->
+		<!--TEMPLATE: Left Sidebar-->
+			<!--layout overrides (recordpage template ORIGINAL)  -->
+			<style> 	
+				body.desktop .flexipageBaseRecordHomeTemplateDesktop .region-sidebar-right {
+					width						: calc(100% / 2.3);
+					min-width					: 300px;
+				}
+		    	body.desktop .flexipageBaseRecordHomeTemplateDesktop .region-sidebar-left {
+					width						: calc( {!v.leftWidth} );
+					min-width					: 300px;
+				} 
+			</style>
+			<!--layout2 overrides (recordpage template 2, first seen 2019-04)  -->
+			<style> 	
+				body.desktop .row-main[flexipage-recordhomeleftsidebartemplatedesktop2_recordhomeleftsidebartemplatedesktop2] .region-sidebar-left {
+					width						: calc( {!v.leftWidth} );
+					min-width					: 300px;
+				}
+				body.desktop .row-main[flexipage-recordhomeleftsidebartemplatedesktop2_recordhomeleftsidebartemplatedesktop2] .region-main {
+					width						: calc(100% - {!v.leftWidth} );
+					min-width					: 300px;
+				} 
+			</style>
+		<!--TEMPLATE: Two Equal Columns-->
+			<style> 	
+				body.desktop .flexipageRecordHomeTwoColEqualHeaderTemplateDesktop .left-col {
+					margin-right: calc(.75rem/2);
+				}
+				body.desktop .flexipageRecordHomeTwoColEqualHeaderTemplateDesktop .right-col {
+	    			margin-left: calc(.75rem/2);
+				}
+				body.desktop .flexipageRecordHomeTwoColEqualHeaderTemplateDesktop .column {
+					max-width: calc(50% - 0.75rem/2);
+				}
+			</style>
+
+
+	<!--record view -->
+	<style>
+		body.desktop .flexipageBaseRecordHomeTemplateDesktop .forceDetailPanelDesktop.slds-card {
+			padding-top: 0;
+		}
+	
+	<!--
+		body.desktop .flexipageBaseRecordHomeTemplateDesktop .forcePageBlockItemView {
+		    border-bottom				: 1px solid rgb(221, 219, 218);
+		    border-top-style			: none;
+		}
+		body.desktop .flexipageBaseRecordHomeTemplateDesktop .forcePageBlockSectionEdit .forcePageBlockItemView {
+		    border-bottom				: none;
+		    border-top-style			: none;
+		}
+		body.desktop .flexipageBaseRecordHomeTemplateDesktop .forcePageBlockSectionRow:last-child .forcePageBlockItemView {
+		    border-bottom				: none;
+		}		
+	-->	
+		body.desktop .flexipageBaseRecordHomeTemplateDesktop .slds-p-vertical_xx-small {
+			padding-top					: .25rem;
+			padding-bottom				: .0rem;
+		}
+	
+	</style>
+	
+	<!--Activity Panel-->
+	<style>
+		body.desktop .flexipageBaseRecordHomeTemplateDesktop .slds-card-wrapper#activityPanelContainer {
+			padding: 0;
+		}
+	</style>
+	
+	<!--UI-Tabset-->
+	<style>
+		 
+		<!--summer'19-->
+		body.desktop .slds-tabs_default__content {
+			padding: 0.25rem 0rem 0rem 0rem;
+		}
+		<!--old-->
+		body.desktop .windowViewMode-normal .uiTabset--task .tabs__item>a {
+    		padding: 0.35rem 0.5rem;
+    	}
+    	body.desktop .flexipageBaseRecordHomeTemplateDesktop .forceChatterRecordFeedContainerDesktop .oneActionsComposer {
+    		margin: 0;
+    	}
+	</style>
+
+	<!--related list table-->
+	<style>
+		/* winter'21-update */
+
+		 body.desktop lst-related-list-single-container .slds-page-header
+	    ,body.desktop .forceListViewManager .slds-page-header 
+	    { 
+			background-color			: rgb(244, 246, 249); 
+    		padding-top					: 5px;
+    		padding-bottom				: 5px;
+    		padding-left				: 14px;
+		}
+
+		 body.desktop lst-related-list-single-container .slds-page-header h2 a span  
+		,body.desktop .forceListViewManager .slds-page-header h2 a span 
+		{ 
+			font-size					: 16px;
+			font-weight 				: normal;
+		}
+    	body.desktop .forceListViewManager .slds-page-header .slds-button {
+    		line-height					: 1.5rem;
+    	}
+    	body.desktop .forceListViewManager .slds-page-header button.slds-button {
+    		height						: 1.7rem;
+    	}
+    	body.desktop .forceListViewManager .slds-page-header .actionsContainer {
+    		padding-top					: 3px;
+    	}
+	
+    	body.desktop .forceListViewManager .slds-page-header .slds-media__figure {
+			margin-right				: 6px;
+		}	
+	
+
+		/* spring'20-update */
+		body.desktop .forceRelatedListCardDesktop .slds-grid.slds-page-header.forceRelatedListCardHeader { 
+			background-color			: rgb(244, 246, 249); 
+    		padding-top					: 2px;
+    		padding-bottom				: 2px;
+    		padding-left				: 14px;
+		}
+
+		body.desktop .forceRelatedListCardDesktop .slds-grid.slds-page-header.forceRelatedListCardHeader h2 a span { 
+			font-size					: 16px;
+			font-weight 				: normal;
+		}
+    	body.desktop .forceRelatedListCardDesktop .slds-grid.slds-page-header.forceRelatedListCardHeader .slds-button {
+    		line-height					: 1.5rem;
+    	}
+    	body.desktop .forceRelatedListCardDesktop .slds-grid.slds-page-header.forceRelatedListCardHeader .actionsContainer {
+    		padding-top					: 3px;
+    	}
+	
+    	body.desktop .forceRelatedListCardDesktop .slds-grid.slds-page-header.forceRelatedListCardHeader .slds-media__figure {
+			margin-right				: 6px;
+		}	
+	
+	
+	
+		/* pre-Winter'18-version */
+		.forceBaseListView thead th, .forceBaseListView tbody td, .forceBaseListView tbody th { 
+			padding						: 1px;
+		}
+		/* Winter'18-update */
+		.forceRelatedListPreviewGrid.forceBaseListView tbody th, .forceRelatedListPreviewGrid.forceBaseListView tbody td {
+			padding						: 1px;
+		}
+		/* Winter'18-update */
+		.forceBaseListView .uiVirtualDataGrid thead th {
+			padding-top					: 1px;
+			padding-bottom				: 1px;
+			height						: auto;
+			min-height					: none;
+		}
+		/* Winter'18-update */
+		.forceBaseListView thead th:last-of-type, .forceBaseListView tbody td:last-of-type {
+			p_adding-right				: 1rem;
+			padding-right				: 22px;
+		}
+    	/* Summer'19-update */
+		body.desktop .forceStyle .slds-tabs_card.slds-tabs_card .slds-card_boundary.related_list_card_border_top {
+			border-top-width			: 1px;	
+    	}
+    	body.desktop .forceStyle .slds-tabs_card.slds-tabs_card .related_list_themed_border_top {
+			border-top-width			: 0;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header .slds-media__body h2 a span {
+			font-size					: 16px;
+    	}
+    	
+    	/* base version */
+    	body.desktop .flexipageBaseRecordHomeTemplateDesktop .uiVirtualDataGrid thead tr th:first-child {
+    		width						: 40%;
+    	}
+    	body.desktop .flexipageBaseRecordHomeTemplateDesktop th.actionColumnHeader {
+    		width						: 1px;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop {
+			background					: rgb(244, 246, 249);
+		}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header {
+    		padding-top					: 6px;
+    		margin-bottom				: -2px;
+    		padding-left				: 14px;
+    		b_ackground					: rgb(244, 246, 249);
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header header .slds-media__figure {
+			margin-right				: 6px;
+		}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header .slds-button {
+    		line-height					: 1.5rem;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header .slds-button--icon-border-filled {
+    		height 						: auto;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header .oneActionsDropDown .sldsButtonHeightFix {
+		    height: 1.25rem;
+		}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header .slds-card__header-link {
+			font-weight					: normal;
+    	}
+		body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__header .slds-text-heading--small {
+			font-size					: 15.4px;
+			color						: black;
+		}
+
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__body {
+    		margin-bottom				: 0;
+    		border-top					: rgb(216, 221, 230) solid 1px;
+	   		background					: white;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__body .forceBaseListView thead th {
+    		border-top					: 0px;
+    		font-weight					: normal;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__footer {
+    		padding						: 0.2rem 0rem;
+    		margin-top					: 0px;
+    		border-top					: none;
+    		background					: white;
+    		border-bottom-left-radius	: 4px;
+    		border-bottom-right-radius	: 4px;
+    	}
+    	body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .forceOutputLookupWithPreview a.textUnderline {
+    		border-bottom: none;
+		}
+		
+		body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__body .forceBaseListView tbody td span {
+			white-space					: normal;
+			
+		}
+		body.desktop .slds-card.slds-card_boundary.forceRelatedListCardDesktop .slds-card__body .forceBaseListView tbody .itemTitle {
+			white-space					: normal;
+		}
+
+		
+	</style>
+	
+	<!--popup menu overrides -->
+	<style>
+		.uiMenuList--default.uiMenuList {
+			padding-top 				: 0px;
+			padding-bottom				: 0px;
+		}
+	</style>
+
+	<!--Sortable Data Grid-->
+	<style>
+    	body.desktop .sortablegridSdgBase .sdgborder {
+    		b_order-bottom				: none;
+    		border-radius				: 4px;
+    	}
+    	body.desktop .sortablegridSdgBase .slds-card__body table.slds-table_bordered, .slds-table--bordered {
+    		border-bottom				: none;
+    		border-radius				: 4px;
+    	}
+    	
+    	body.desktop .sortablegridSdgBase .slds-card {
+			background					: rgb(244, 246, 249);
+			border-radius				: 4px;
+		}
+      	body.desktop .sortablegridSdgBase .slds-card .slds-card__header {
+    		padding-top					: 6px;
+    		margin-bottom				: 6px;
+    		padding-left				: 14px;
+    	}
+    	body.desktop .sortablegridSdgBase .slds-card header .slds-media__figure {
+			margin-right				: 6px;
+		}
+    	body.desktop .sortablegridSdgBase .slds-card .slds-button {
+    		line-height					: 1.5rem;
+    	}
+    	body.desktop .sortablegridSdgBase .slds-card .slds-button--icon-border-filled {
+    		height 						: auto;
+    	}
+    	body.desktop .sortablegridSdgBase .slds-card .oneActionsDropDown .sldsButtonHeightFix {
+		    height: 1.25rem;
+		}
+    	body.desktop .sortablegridSdgBase .slds-card .slds-card__header-link {
+			font-weight					: normal;
+    	}
+		body.desktop .sortablegridSdgBase .slds-card .slds-text-heading--small {
+			font-size					: 15.4px;
+			color						: black;
+		}
+
+    	body.desktop .sortablegridSdgBase .slds-card__body {
+    		margin-bottom				: 0;
+    	}
+    	body.desktop .sortablegridSdgBase .slds-card__footer {
+    		padding						: 0.2rem 0rem;
+    		margin-top					: 0px;
+    		border-top					: none;
+    		background					: white;
+    		border-bottom-left-radius	: 4px;
+    		border-bottom-right-radius	: 4px;
+    	}
+    	body.desktop .sortablegridSdgBase .forceOutputLookupWithPreview a.textUnderline {
+    		border-bottom: none;
+		}
+		
+		body.desktop .sortablegridSdgBase .slds-card__body table.forceRecordLayout tbody tr th a {
+			white-space: normal;
+		}
+	</style>
+
+	<!-- Homepage : List-Views -->
+	<style>
+		.homeDesktopTemplate .flexipageFilterListCard.desktop {
+			border-radius				: 10px;
+		}
+		.homeDesktopTemplate .slds-page-header--object-home {
+			padding: 4px;
+			background-color: white;
+			border-bottom: rgb(221, 219, 218) solid 1px;
+		}
+		
+		 .homeDesktopTemplate  .slds-table.forceRecordLayout th
+		,.homeDesktopTemplate  .slds-table.forceRecordLayout td
+		{
+			padding: 0px;
+		}
+		 .homeDesktopTemplate  .flexipageFilterListCard .forceListViewManagerHeader .slds-align-bottom
+		,.homeDesktopTemplate  .flexipageFilterListCard .forceListViewManagerHeader .slds-breadcrumb
+		,.homeDesktopTemplate  .flexipageFilterListCard .forceListViewManagerHeader .forceEntityIcon
+		{
+			d_isplay: none;
+		}
+		 .homeDesktopTemplate  .flexipageFilterListCard tr > th.errorColumnHeader
+		,.homeDesktopTemplate  .flexipageFilterListCard tr > td.slds-cell-error
+
+		{
+			display: none;
+		}
+		 .homeDesktopTemplate  .flexipageFilterListCard tr > th.actionColumnHeader
+		,.homeDesktopTemplate  .flexipageFilterListCard tbody tr > td:last-child
+
+		{
+			display: none;
+		}
+		.homeDesktopTemplate  .flexipageFilterListCard .forceListViewManagerHeader .slds-icon_container {
+			height: 29px;
+		}
+		.homeDesktopTemplate  .flexipageFilterListCard .forceListViewManagerHeader .slds-page-header__title a {
+			color: rgb(62, 62, 60) !important; 
+			font-size: 16px;
+		}
+		.homeDesktopTemplate  .flexipageFilterListCard .slds-table--edit_container
+		{
+			max-height: {!v.homeListViewMaxHeight};
+			overflow-x: hidden;
+		}
+		.homeDesktopTemplate .flexipageFilterListCard.desktop .forceListViewManager {
+			m_in-height: 0px; 
+		}
+		.homeDesktopTemplate .flexipageFilterListCard.desktop .oneActionsDropDown .sldsButtonHeightFix {
+			padding-top: 10px;
+		}
+	</style>
+
+	<!-- Modal Popups -->
+	<style>
+		body.desktop  .slds-modal__container {
+			width: {!v.actionPopupWidth};
+			max-width: none;
+		}
+	</style>
+	<aura:if isTrue="{!v.actionPopupPadding}">
+		<style>
+			body.desktop .slds-p-around_medium, .slds-p-around--medium {
+				padding: {!v.actionPopupPadding};
+			}
+			body.desktop .forceChatterBasePublisher :not(.PHONE) .cuf-content {
+				padding: 0;
+			}
+		</style>
+	</aura:if>
+
+	<!--Embedded Action Layout-->
+	<style>
+		body.desktop section .flexipageComponent article.consoleRelatedRecord .slds-card__header {
+    		background: rgb(238, 241, 246);
+    		d___isplay: none;
+    		padding-bottom: 1px;
+    		padding-top: 1px;
+    		padding-left: 3px;
+    		padding-right: 3px;	
+    		border-radius: .25rem;
+		}
+		body.desktop section .flexipageComponent article.consoleRelatedRecord .slds-media__body.slds-text-heading--small {
+			margin-top: 6px;
+			f__ont-weight: normal;
+		}
+		body.desktop section .flexipageComponent article.consoleRelatedRecord .slds-media__body.slds-text-heading--small .slds-card__header-link {
+			font-weight: normal;
+		}
+		body.desktop section .flexipageComponent article.consoleRelatedRecord .optionsMenu.uiMenu {
+			padding-top: 5px;
+		}
+	</style>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<!--OBSOLETE STUFF-->
+
+	<!--<style>-->
+	<!--	body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard {-->
+	<!--		padding: 0px 13px;-->
+	<!--		border: rgb(216, 221, 230) solid 1px;-->
+	<!--		background-color: rgb(244, 246, 249);-->
+	<!--	}-->
+	<!--	body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .header-title-container {-->
+	<!--		font-weight: normal;-->
+	<!--	}-->
+	<!--	body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .slds-card__header {-->
+	<!--		padding-top: 4px;-->
+	<!--		margin-bottom: 4px;-->
+	<!--	}-->
+	<!--	body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .slds-media__figure {-->
+	<!--		margin-right: 0.4rem;-->
+	<!--	}-->
+	<!--	body.desktop .flexipageComponent  .runtime_sales_mergeMergeCandidatesPreviewCard.container.SMALL .slds-card__header a {-->
+	<!--		margin-left: 0rem;-->
+	<!--	}-->
+	<!--	body.desktop .flexipageComponent  .runtime_sales_mergeMergeCandidatesPreviewCard.container.SMALL .slds-card__header .slds-no-flex {-->
+	<!--		padding-top: 0.5rem;-->
+	<!--		padding-bottom: 0.5rem;-->
+	<!--	}		-->
+	<!--	body.desktop .flexipageComponent .runtime_sales_mergeMergeCandidatesPreviewCard .errorMessage {-->
+ <!--   		padding: .5rem 0 0.25rem;-->
+ <!--   	}-->
+    	
+    	
+	<!--	body.desktop .flexipageBaseRecordHomeTemplateDesktop .region-sidebar-right, .flexipageBaseRecordHomeTemplateDesktop .region-sidebar-left {-->
+	<!--		width: calc(100% / 2.3);-->
+	<!--		min-width: 300px;-->
+	<!--	}-->
+    	
+	<!--</style>-->
+</aura:component>

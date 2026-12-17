@@ -1,0 +1,57 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2018 elastify 
+All rights reserved.
+
+<aura:component name="" longname="">
+    <description>
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.1.1"> added sortBaseSoql + filterBaseSoql													(2018-12-06, awad) </v>
+        <v n="0.1.0"> created																				(2018-11-23, awad) </v>
+    </changelog>
+</aura:component>
+___________________________________________________________________________________________________________________________________
+
+-->
+<aura:component>
+	<aura:attribute name="recordId"						type="String"			default=""	/>
+	<aura:attribute name="columns"						type="String"			default=""	/>
+	<aura:attribute name="childRelationshipName"		type="String"			default=""	/>
+	<aura:attribute name="limit"						type="Integer"			default=""	/>
+	<aura:attribute name="filterColumns"				type="String"			default=""	/>
+	<aura:attribute name="hidden" 						type="Boolean" 			default="true"/>
+	<aura:attribute name="dialogContainerClasses" 		type="String"						/>
+	<aura:attribute name="filterBaseSoql" 				type="String"			default=""	/>
+	<aura:attribute name="sortBaseSoql" 				type="String"			default=""	/>
+	
+	<aura:method name="hide" action="{!c.hide}" />
+    <aura:method name="show" action="{!c.show}" />
+    <aura:if isTrue="{! !v.hidden}">
+	    <div class="{!v.hidden ? 'slds-hide' : ''}">
+			<div class="slds-modal slds-fade-in-open">  
+				<div class="slds-modal__container">  
+						<header class="{!'slds-modal__header ' + v.dialogContainerClasses}">  
+							<lightning:buttonIcon iconName="utility:close" alternativeText="Close" variant="bare-inverse" class="slds-modal__close" size="large" onclick="{!c.hide}"/>
+						</header>  
+						<div class="{!'slds-modal__content slds-p-around_small ' + v.dialogContainerClasses}">  
+							<!--<c:elfLCXListview -->
+							<!--	recordId				= "{!v.recordId}"-->
+							<!--	columns					= "{!v.columns}"-->
+						 <!--       childRelationshipName	= "{!v.childRelationshipName}"-->
+						 <!--       filterColumns			= "{!v.filterColumns}"-->
+						 <!--       limit					= "{!v.limit}"-->
+						 <!--       filterBaseSoql			= "{!v.filterBaseSoql}"-->
+						 <!--       sortBaseSoql			= "{!v.sortBaseSoql}"-->
+						 <!--       isModal					= "true"-->
+						 <!--   />-->
+						</div>  
+					</div>	
+				</div>  
+			<div class="modal-glass slds-backdrop slds-backdrop_open" style="{!'opacity:'+v.opacity}"></div> 	
+	    </div>
+    </aura:if>
+</aura:component>

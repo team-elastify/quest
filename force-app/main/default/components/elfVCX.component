@@ -1,0 +1,148 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="elfVCX" longname="VisualforceComponentsXtended">
+    <description>
+
+        Visualforce Components Framework for Lightning UI
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> added class for elfVCXWrapper                                                         (2019-06-233, heim) </v>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.2"> refactoring																			(2017-02-23, heim) </v>
+        <v n="0.1.1"> added header																			(2017-01-08, heim) </v>
+        <v n="0.1.0"> created																				(2016-12-15, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component controller="elfVCX" >
+
+    <script>
+            // console.log('elfVCX.component : start ',(new Date()).toISOString() ); 
+
+            // window.elfVCX = $.extend({},window.elfVCX,{
+            //     components                      : {},
+            //     spinner                     : {
+            //         show                    : function(){},
+            //         hide                    : function(){},
+            //     },
+            //     session : {
+            //         id                          : '{!$Api.Session_Id}',     
+            //     },
+            // });
+            // if(elfVCX.session.id=='NULL_SESSION_ID') window.location.href='./login'; // prevent guest login
+
+
+    </script>
+
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!--<title></title>-->
+        <apex:includeScript value="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js" />
+
+        <!--<apex:includeScript value="{!URLFOR($Resource.elfTooltipster, '/tooltipster-master/dist/js/tooltipster.bundle.min.js')}"/>-->
+        <apex:includeScript value="{!URLFOR($Resource.elfTooltipster, '/tooltipster-master/dist/js/tooltipster.bundle.js')}"/>
+        <link               href ="{!URLFOR($Resource.elfTooltipster, '/tooltipster-master/dist/css/tooltipster.bundle.min.css')}" 						type="text/css" rel="stylesheet"></link>
+        <link               href ="{!URLFOR($Resource.elfTooltipster, '/tooltipster-master/dist/css/plugins/tooltipster/sideTip/themes/tooltipster-sideTip-shadow.min.css')}" type="text/css" rel="stylesheet"></link>
+
+        <!--<apex:includeScript value="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.3.0/js/jquery.tooltipster.min.js" />-->
+        <!--<apex:stylesheet value="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.3.0/css/tooltipster.min.css" />-->
+        <!--<apex:stylesheet value="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.3.0/css/themes/tooltipster-noir.min.css" />-->
+        <!--<apex:stylesheet value="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.3.0/css/themes/tooltipster-shadow.min.css" />-->
+        <!--<apex:stylesheet value="https://cdnjs.cloudflare.com/ajax/libs/tooltipster/3.3.0/css/themes/tooltipster-light.min.css" />-->
+
+    <!-- elastify Libs -->
+        <apex:includeScript value="{!URLFOR($Resource.elfPolyfill_js)}"/>
+        <apex:includeScript value="{!URLFOR($Resource.elfTools_js)}"/>
+    <!-- elastify VFXFramework -->
+        <link               href ="{!URLFOR($Resource.elfVCX_css)}"                                             										type="text/css" rel="stylesheet"></link>
+        <apex:includeScript value="{!URLFOR($Resource.elfVCX_js)}"/>
+    <!-- basics -->
+        <apex:stylesheet value="{!URLFOR($Resource.elfSlds, 'assets/styles/salesforce-lightning-design-system-vf.min.css')}" />
+        <!--<apex:stylesheet value="{!URLFOR($Resource.elfSlds222, 'assets/styles/salesforce-lightning-design-system-vf.min.css')}" />-->
+        <apex:includeScript value="{!URLFOR($Resource.elfBootstrapX, '/js/bootstrap.min.js')}"/>
+        <link               href ="{!URLFOR($Resource.elfBootstrapX, '/css/bootstrap.min.css')}"                        								type="text/css" rel="stylesheet"></link>
+        <apex:includeScript value="{!URLFOR($Resource.elfBootstrapSwitch, '/js/bootstrap-switch.min.js')}"/>
+        <link               href ="{!URLFOR($Resource.elfBootstrapSwitch, '/css/bootstrap3/bootstrap-switch.min.css')}" 								type="text/css" rel="stylesheet"></link>
+        <apex:includeScript value="{!URLFOR($Resource.elfBoostrapCombobox, '/js/bootstrap-combobox.js')}"/>
+        <link               href ="{!URLFOR($Resource.elfBoostrapCombobox, '/css/bootstrap-combobox.css')}"             								type="text/css" rel="stylesheet"></link>
+    <!-- fonts -->
+        <link 				href="https://fonts.googleapis.com/css?family=Lato:100italic,100,300italic,300,400italic,400,700italic,700,900italic,900"	type="text/css"	rel="stylesheet"  />
+        <link 				href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"                        					type="text/css" rel="stylesheet"/>
+    <!-- template style -->
+        <apex:includeScript value="{!URLFOR($Resource.elfVCX_themeDefault_js)}"/>
+        <link               href ="{!URLFOR($Resource.elfVCX_themeDefault_css)}" 																		type="text/css" rel="stylesheet"></link>
+    </head>
+
+    <script>
+        // sforce.connection.sessionId         = '{!$Api.Session_Id}';
+    </script>
+
+    <script>
+        (function(){
+            $(document).ready(function() { 
+                if(elfVCX.debug) console.log('elfVCX.document.ready() ',(new Date()).toISOString() ); 
+                elfVCX.bootstrap.apply();
+            });
+
+        })();   
+        //$("[id*='j_']").children().unwrap(); // cleanup salesforce apex:include artefacts // caution: could have sideeffect on vf-elements
+        
+        $('body').on("elfVCX:info.resize", function(e,params) { 
+            try{ 
+                elfLC_containerVisualForce.client.resize(params||{});
+            }catch(e){
+                console.log('elfVCX:info.resize : EXCEPION ',e)
+            }
+        });
+        
+    </script>
+
+    <body class="elfBody elfVCXBody elfVFXBody " >
+        <c:elfVCXSpinner ></c:elfVCXSpinner>
+        <div id="elfWrapper" class="elfVCXWrapper" >
+            <div class="elf-content">
+                <div class="_bootstrap">
+                    <apex:componentBody />  
+                </div>
+            </div>
+        </div>
+    </body>
+
+
+    <script>
+    </script>
+
+
+
+</apex:component>

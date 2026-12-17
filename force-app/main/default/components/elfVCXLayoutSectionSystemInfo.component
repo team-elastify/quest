@@ -1,0 +1,73 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.1"> added elfVCXLayoutSectionSystemInfo-class												(2017-03-06, heim) </v>
+        <v n="0.1.0"> created																				(2017-02-27, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component controller="elfVCXController" >
+
+	<apex:attribute name="object" 		type="SObject"	 	required="true"    assignTo="{!aObject}" 								description="."/>
+	<apex:attribute name="collapsed"	type="Boolean" 		required="false" 							default="false" 			description="."/>
+
+
+    <apex:outputPanel rendered="{! aObject!=null }" layout="none">
+	    <c:elfVCXLayoutSection icon="" title="System Information" styleClass="elfVCXLayoutSectionSystemInfo" collapsed="{!collapsed}" >
+	        <div class='row'>
+	            <div class='col-xs-6'>    
+	                <div class='form-group'>
+	                    <label for="">{! SUBSTITUTE( $ObjectType[ objectType ]['fields'][ 'CreatedById' ].Label , ' ID','' ) }</label>
+	                    <div style="padding: 0px 6px; " >
+	                        <apex:inputField styleClass=""  value="{!object['CreatedById']}"/><br/>
+	                        <span style="font-size: 80%" ><apex:inputField value="{!object['CreatedDate']}"  /></span>
+	                    </div>
+	                </div>
+	            </div>
+	            <div class='col-xs-6'>
+	                <div class='form-group'>
+	                    <label for="">{! SUBSTITUTE( $ObjectType[ objectType ]['fields'][ 'LastModifiedById' ].Label , ' ID','' ) }</label>
+	                    <div style="padding: 0px 6px; " >
+	                        <apex:inputField styleClass=""  value="{!object['LastModifiedById']}"/><br/>
+	                        <span style="font-size: 80%" ><apex:inputField value="{!object['LastModifiedDate']}"  /></span>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	    </c:elfVCXLayoutSection>
+	</apex:outputPanel>
+	
+</apex:component>

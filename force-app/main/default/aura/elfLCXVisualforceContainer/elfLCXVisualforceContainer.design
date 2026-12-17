@@ -1,0 +1,41 @@
+<!--
+_________________________________________________________________________________________________________________________________
+
+(c)2012-2017 elastify 
+All rights reserved.
+
+<aura:componentDesign name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+     </description>
+    <require>
+    </require>
+    <changelog>
+		<v n="1.0.0"> refactored from elfLC_containerVisualforce											(2019-05-03, heim) </v>
+        <v n="0.1.0"> created                                                                               (2016-12-01, heim) </v>
+    </changelog>
+</aura:componentDesign>
+___________________________________________________________________________________________________________________________________
+
+-->
+<design:component label="elastify VisualForce Container (L)">
+    <design:attribute name="name" 				label="Name" 				description="Name" />
+    <design:attribute name="pageName" 			label="Page Name" 			description="Name of the Visualforce Page to display. You can use any Visualforce Page without having any controller attached." />
+    <design:attribute name="pageParams" 		label="Custom Parameters" 	description="Add custom parameters for this pages. Use ampersend without whitespace as delimiter and follow the pattern foo=bar&amp;big=bang&amp;third=3 " />
+    <design:attribute name="referenceField" 	label="Reference Field" 	description="The component will always create an URL-Parameter 'id'. Keep this attribute empty, if you want to passthrough the record Id itself. Set an API-Name of a Lookup- or MasterDetail-Field to passthrough it's Id instead of the record Id. Useful if you want to do something with related records." />	
+    <design:attribute name="heightOffset" 		label="Height Offset" 		description="Use this to tweak the automatic height-adjustment. " />	
+    <design:attribute name="heightSyncToHost"	label="Height Sync To Host" description="Auto-Sync height to Host-Maximum. " />	
+    <design:attribute name="scrolling" 			label="Scrolling" 			description="Enable to provide scrollbars. " />	
+</design:component>

@@ -1,0 +1,306 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+* (c)2012-2017 elastify GmbH & Co. KG
+* All rights reserved.
+*
+* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+* ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+* OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+* THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+* OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+* OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+<component name="" longname="">
+    <description>
+
+		C A U T I O N  !
+		==============================================================================================
+		
+		██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+		██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+		██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+		██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+		██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+		╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+		(IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.1"> fixed sticky header 																	(2017-09-15, heim) </v>
+        <v n="0.2.0"> added/extended header                                                                 (2017-06-13, heim) </v>
+        <v n="0.1.0"> created                                                                               (2017-03-24, heim) </v>
+    </changelog>
+</component>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+
+<apex:component controller="elfVCXFieldLookup" >
+
+	<apex:attribute name="object"				type="SObject"	 	required="true"		assignTo="{!aObject}" 											description="."/>
+	<apex:attribute name="field" 				type="String"	 	required="true"		assignTo="{!aField}"											description="."/>
+    <apex:attribute name="displayFields"   	 	type="String"       required="false"   									default="Name"					description="."/>
+    <apex:attribute name="columns"      	 	type="String"       required="false"    								default="Name"					description="."/>
+    <apex:attribute name="searchColumns"	 	type="String"       required="false"									default="Name"					description="."/>
+    <apex:attribute name="filter"			 	type="String"       required="false"   									default="" 						description="."/>
+    <apex:attribute name="order"			 	type="String"       required="false"   									default=""						description="."/>
+    <apex:attribute name="dropdownInline"	 	type="Boolean"      required="false"   									default="false" 				description="."/>
+    <apex:attribute name="searchCacheShared"  	type="String"     	required="false"    																description="."/>
+
+    <apex:attribute name="label"        	 	type="String"       required="false" 																	description="."/>
+    <apex:attribute name="labelHide"    	 	type="Boolean"      required="false" 																	description="."/>
+    <apex:attribute name="required"     	 	type="Boolean"      required="false" 																	description="."/>
+    <apex:attribute name="requiredHtml" 	 	type="Boolean"      required="false" 																	description="."/>
+    <apex:attribute name="onchange"     	 	type="String"       required="false" 																	description="."/>
+    <!--<apex:attribute name="onkeyup"       	type="String"       required="false" 																	description="."/>-->
+    <apex:attribute name="style"        	 	type="String"       required="false" 																	description="."/>
+    <apex:attribute name="styleClass"   	 	type="String"       required="false" 																	description="."/>
+    <apex:attribute name="controlStyle" 	 	type="String"       required="false" 																	description="."/>
+    <apex:attribute name="controlClass" 	 	type="String"       required="false" 																	description="."/>
+    <apex:attribute name="size"         	 	type="String"       required="false"   									default="xs" 					description="."/>
+    <apex:attribute name="span"         	 	type="String"       required="false"   assignTo="{!aSpan}" 				default="md-6 sm-6 xs-6"		description="."/>
+ 
+
+    <!--<apex:includeScript value="https://cdnjs.cloudflare.com/ajax/libs/select2/3.5.2/select2.js"/>-->
+    <apex:includeScript value="{!URLFOR($Resource.elfVCXFieldLookup_js)}"/>
+    <apex:stylesheet value="https://cdnjs.cloudflare.com/ajax/libs/select2/3.5.2/select2.css"/>
+    <!--<apex:includeScript value="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.full.min.js"/>-->
+    <!--<apex:includeScript value="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"/>-->
+    <!--<apex:stylesheet value="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css"/>-->
+
+ 
+ 
+    
+    <div class='elfField elfVCXFieldLookup form-group form-group-{!size} {! if(requiredHtml,"requiredInput","")  } {!spanRendered} {!styleClass} ' 
+        style="{!style}" 
+        elfControlClass="{!controlClass} input-{!size}"
+    >    
+        <apex:outputPanel rendered="{! labelHide!=true }" layout="none">
+            <c:elfVCXFieldLabel label="{!label}" objectType="{!objectType}" field="{!aField}" />
+        </apex:outputPanel>
+        <apex:inputText value="{!object[ aField ]}" 
+        	html-elfid="{!controlId}"
+            styleClass="elfFieldControl form-control input-{!size} {!controlClass} elfVCXFieldLookup elfVCXSelect2  " 
+            html-elfClass="{!controlClass}"
+            style="{!controlStyle}"
+            required="{!required}"
+        />
+        <div class="elfVCXFieldLookupDropdown {!controlId}" style="b_order: red solid 1px; height:324px; display: none;">
+        	
+        </div>
+
+    </div>
+    
+    <style>
+    	.elfBody .bootstrap .select2-container.elfFieldControl.form-control { border: none; padding: 0px; }
+		.select2-search input 												{ background: none; }
+    	.select2-container .select2-choice 									{ height: 24px; line-height: initial; border-color: silver; background: none; 
+    																		  padding-top: 3px; border-radius: 3px; }
+    	.select2-container.select2-container-active .select2-choice 		{ border-color: #5897fb; } 
+    	.requiredInput.select2-drop-active
+    	,.requiredInput .select2-container .select2-choice 					{ border-color: orange; }
+    	.requiredInput.select2-drop-active
+    	,.requiredInput .select2-container-active .select2-choice			{ box-shadow: 0px 0px 8px 0px rgba(255, 132, 50, 0.75); }
+    	.select2-container.select2-dropdown-open .select2-choice 			{ border-bottom-right-radius: 0px; border-bottom-left-radius: 0px; }
+    	.elfBody .select2-container .select2-choice .select2-arrow 			{ background: none; }
+    	.elfBody .select2-container .select2-choice .select2-arrow b 		{ background-position-y: -1px; }
+		.select2-container .select2-choice abbr 							{ top: 5px; }
+
+		.elfVCXFieldLookup .elfVCXSelect2ResultScrollBox		  			{ height: 300px; overflow-y: auto; overflow-x: hidden; m_argin: 1px 2px 0px 4px; margin: 0px 2px 0px 4px; }
+    	.elfVCXFieldLookup ul.select2-results								{ display: table; width: 100%; margin: 0px; padding:0px 0px; }
+    	.elfVCXFieldLookup ul.select2-results  li							{ display: table-row;}
+    	.elfVCXFieldLookup ul li td, ul tr th								{ padding: 2px 4px;  border-bottom: solid #eee 1px; }
+    	.elfVCXFieldLookup ul li.select2-highlighted  td					{ color: white; cursor: pointer; }
+    	.elfVCXFieldLookup .elfVCXResutlTable thead							{ position: sticky; top: 0; background: #eee; border-bottom: silver solid 1px; box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2); }
+
+    </style>
+    
+	<script>
+
+		(function(){
+
+			var instance							= '{!controlId}';
+			var columnsText							= {! IF(columns!=null,"'"+columns+"'","null")};
+			var columns								= [];
+			var displayFieldsText					= '{!displayFields}';
+			var displayFields						= [];
+			// var searchColumns						= [];
+			var schemaColumns						= {};
+			var searchCache							= '';
+			var valueBeforeChage					= null;
+		 // columns and fields
+			if(columnsText) {
+				columns = columnsText.split(',');
+				for(var i in columns) if( typeof(columns[i])!='function') columns[i]=columns[i].trim();
+			}
+			displayFields = µxt.getArrayFromText( displayFieldsText );
+			elfVCXFieldLookup.getColumns({ 
+					object					: '{!lookupObjectType}',
+					columns 				: columnsText, 
+				}
+				,function(sfResults) {
+					schemaColumns = sfResults;
+				}
+			);
+		 // shared search chache
+			if(typeof(elfVCX.fieldLookup)=='undefined') elfVCX.fieldLookup = {
+				searchCacheShared 				: { },
+			}
+			{!IF( false && searchCacheShared!=null , ' elfVCX.fieldLookup.searchCacheShared["'+searchCacheShared+'"] = ""; ' ,'' )}
+		 // DOM cleanup
+			$('body>.select2-drop').remove();
+			$('body>.select2-drop-mask').remove();
+		 // sf-integration	
+		 	var getRemoteData = function(params) {
+		 		var callback					= params.callback	|| null; 
+		 		var query 						= params.query 		|| null;
+		 		var id							= params.id			|| null;
+				var data 						= {};
+					data.results 				= [];
+				elfVCXFieldLookup.getData(
+					{
+						object					: '{!lookupObjectType}',
+						columns 				: columnsText, 
+						search					: (query && query.term) || null,
+						id						: id,
+						searchColumns			: '{!searchColumns}',
+						filter					: '{!filter}',
+						order					: '{!order}',
+					}
+					,function(sfResults){
+						for(var i in sfResults) if( typeof(sfResults[i])!='function') {
+							var record 		= sfResults[i];
+							var result 		= { 
+								id 				: record.Id,  
+								data			: record,
+							}
+								resultTexts 	= [];
+								for(j in displayFields) if( typeof(displayFields[j])!='function') {
+									var displayField = displayFields[j];
+									resultTexts.push( µxt.getObject( record, displayField ) );	
+								}
+								result.text 	= resultTexts.join(', ')
+							data.results.push( result );
+						}
+						// window.elfResultData = data;							
+						if(query){	
+							callback( data );	
+						} else {
+							if(id){
+	 							callback( data.results[0] );
+							}
+						}
+					}
+					,{ escape					: false }
+				);
+		 	};
+		 // select2 init		 	
+			$('input.elfVCXSelect2[elfid="'+instance+'"]') 
+				.addClass(instance)
+			 	.select2({
+                    allowClear 					: true,
+					initSelection : function( element, callback ) {
+						getRemoteData({ id:$(element).val() , callback:callback });
+					},
+					query : function( query ) {
+						getRemoteData({ query:query , callback:query.callback });
+					},
+					formatResultCssClass : function( resultObject ) {
+						return 'elfVCXResultRow '+instance;
+					}, 
+					formatResult : function( response ) {
+						var data 			= response.data;
+						var layout 			= '';
+						for(i in columns) if( typeof(columns[i])!='function') {
+							var column 		= columns[i];
+							var type 		= schemaColumns[ column ].type;
+							var value		= µxt.getObject( data, column )
+							layout += ''
+								+'<td '
+									+'class="'+( 
+										['currency','decimal','date','time','datetime'].includes( type ) ? 'elfAlignRight' : '' )
+									+'" ' 
+								+'>'
+									+(typeof(value)!='undefined' ? ''
+										+(['currency','decimal'].includes( type ) ? ''
+											+elf.i18n.floatToLocal( value ,2 )
+										:''
+											+value
+										)
+									:'')	
+								+'</td>'
+							;
+						} 
+						return layout;
+					}
+			 	})
+		 		.on('select2-loaded',function(){
+		 			$('.elfVCXResultRow.'+instance)
+		 				.parent().addClass(instance+' elfVCXResutlTable elfHeaderSticky')
+		 				.parent().addClass(instance+' elfVCXResultDrop elfVCXFieldLookup {!IF(requiredHtml,'requiredInput','')} ')
+		 			;
+		 			if($('.elfVCXSelect2ResultScrollBox.'+instance).size()==0 ) { // create wrapping scrollbox exactly once and prevent duplicate creation
+		 				$('.elfVCXResutlTable.'+instance).wrap('<div class="elfVCXSelect2ResultScrollBox '+instance+'" style=""  />')
+		 			}
+		 			$('.elfVCXResultRow .select2-result-label').children().unwrap('.select2-result-label');
+		 			var header = '';
+		 			for(i in columns) if( typeof(columns[i])!='function') {
+		 				var schemaColumn 		= schemaColumns[ columns[i] ];
+						var type 				= schemaColumn.type;
+		 				header += '<th '
+							+'class="'+( 
+								['currency','decimal','date','time','datetime'].includes( type ) ? 'elfAlignRight' : '' )
+							+'" ' 
+		 				+'>'
+		 					+schemaColumn.label
+		 				+'</th>';	
+		 			}
+		 			$('.elfVCXResutlTable').prepend('<thead style="  " ><tr>'+header+'</tr></thead>');
+		 			$('body').trigger('elfVCXFieldLookup:loaded');
+		 		})
+                .on("select2-open", function(e) {
+					var elfid 			= $(this).attr('elfid');
+					var s2id  			= $('input.'+elfid).parent().find('input.select2-focusser.select2-offscreen').attr('id');
+					var dropdown 		= $('#'+s2id+'_search').parent().parent();
+					var searchInput		= dropdown.find('.select2-search input');
+					dropdown.addClass( elfid );
+					searchInput.on('keyup',function(){
+						searchCache 											= $(this).val();
+						{!IF(searchCacheShared!=null,' elfVCX.fieldLookup.searchCacheShared["'+searchCacheShared+'"] = searchCache; ' , '' 	)}
+					});
+					$('input.'+elfid).select2("search", 
+						{!IF(searchCacheShared!=null,' elfVCX.fieldLookup.searchCacheShared["'+searchCacheShared+'"] ' , ' searchCache ' 	)}
+					);
+		 			$('body').trigger('elfVCXFieldLookup:open');
+		 			if({!dropdownInline}) {
+			 			$('.elfVCXFieldLookupDropdown.{!controlId}').show();
+			 			$('body').trigger('elfVCX:info.resize');
+		 			}
+                })
+                .on("select2-close", function(e) {
+		 			$('body').trigger('elfVCXFieldLookup:close');
+		 			if({!dropdownInline}) {
+			 			$('.elfVCXFieldLookupDropdown.{!controlId}').hide();
+			 			$('body').trigger('elfVCX:info.resize');
+		 			}
+                })
+                .on("select2-selecting", function(e) {
+                    $('input.elfVCXSelect2[elfid="'+instance+'"]').val( e.val );
+                }) 
+                .on("select2-selecting",function(e){
+                	if(e.val!=valueBeforeChage) $(e.target).trigger('change');
+                	valueBeforeChage = e.val;
+                })
+                .on("change",function(){
+                	{!onchange};
+                })
+		 	;
+		})();	 	
+
+	</script>    
+    
+</apex:component>

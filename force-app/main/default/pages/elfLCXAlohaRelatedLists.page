@@ -1,0 +1,1211 @@
+<!---------------------------------------------------------------------------------------------------------------------------------
+
+(c)2015-2017 elastify 
+All rights reserved.
+
+<page name="" longname="">
+    <description>
+
+        C A U T I O N  !
+        ==============================================================================================
+        
+        ██████╗  ██████╗ ███╗   ██╗██╗████████╗    ███████╗██████╗ ██╗████████╗    ████████╗██╗  ██╗██╗███████╗    ███████╗██╗██╗     ███████╗    ██╗
+        ██╔══██╗██╔═══██╗████╗  ██║██║╚══██╔══╝    ██╔════╝██╔══██╗██║╚══██╔══╝    ╚══██╔══╝██║  ██║██║██╔════╝    ██╔════╝██║██║     ██╔════╝    ██║
+        ██║  ██║██║   ██║██╔██╗ ██║╚═╝   ██║       █████╗  ██║  ██║██║   ██║          ██║   ███████║██║███████╗    █████╗  ██║██║     █████╗      ██║
+        ██║  ██║██║   ██║██║╚██╗██║      ██║       ██╔══╝  ██║  ██║██║   ██║          ██║   ██╔══██║██║╚════██║    ██╔══╝  ██║██║     ██╔══╝      ╚═╝
+        ██████╔╝╚██████╔╝██║ ╚████║      ██║       ███████╗██████╔╝██║   ██║          ██║   ██║  ██║██║███████║    ██║     ██║███████╗███████╗    ██╗
+        ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝      ╚═╝       ╚══════╝╚═════╝ ╚═╝   ╚═╝          ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝    ╚═╝     ╚═╝╚══════╝╚══════╝    ╚═╝
+
+        (IF YOU ARE NO FRAMEWORK AUTHOR)
+
+    </description>
+    <require>
+    </require>
+    <changelog>
+        <v n="0.2.4"> added hide=00N0Y00000AJxhJ to hide custom objects. Page instpection required for Id 	(2021-03-22, heim) </v>
+        <v n="0.2.3"> added setTimeout to elfLC:refresh. prevents endless reloading and fixes refreshability(2020-05-07, heim) </v>
+        <v n="0.2.2"> fixed SF replacing LEX document.title by VF document.title, so we set it preemptively (2019-06-23, heim) </v>
+        <v n="0.2.1"> implemented hide=whatever* as title matcher											(2019-05-09, heim) </v>
+        <v n="0.2.0"> created from elfLC_alohaRelatedLists													(2019-05-08, heim) </v>
+        <v n="0.3.5"> changed contentURL from ORIGINAL_Jpg to THUMB720BY480									(2019-04-26, awad) </v>
+        <v n="0.3.4"> made thumbnail for ContentVersions render in full resultion instead of reduced		(2019-01-11, heim) </v>
+        <v n="0.3.3"> added mueBC as prefixed app															(2018-10-17, heim) </v>
+        <v n="0.3.2"> using bootstrap-checkboxes															(2018-09-06, heim) </v>
+        <v n="0.3.1"> hide known app prefixes in new-buttons and table-headers								(2018-09-03, heim) </v>
+        <v n="0.3.0"> added pfRTS to elfApps																(2018-09-03, heim) </v>
+        <v n="0.2.9"> RLs will get classed by app-prefix which can be used in show/hide, e.g. hide=elfBE	(2018-08-30, heim) </v>
+        <v n="0.2.8"> fixed endless-loop for DC-new buttons													(2018-08-30, heim) </v>
+        <v n="0.2.7"> fixed new=popup mode for standard objects (irregularity)								(2018-08-15, heim) </v>
+        <v n="0.2.6"> added parameters new=popup and edit=popup												(2018-08-15, heim) </v>
+        <v n="0.2.5"> in case more than 100 records, show (100/totalRecord) in the header					(2018-08-15, heim) </v>
+        <v n="0.2.4"> fixed handling of blank currency cells												(2018-06-08, heim) </v>
+        <v n="0.2.3"> fixed a null-exception in fixUrlForNewButton()										(2018-04-09, heim) </v>
+        <v n="0.2.2"> use pageParam show=Opportunity,Contact to hide all ohters but the named lists			(2018-01-11, heim) </v>
+        <v n="0.2.1"> use pageParam hide=Opportunity,File,ContentNote,Account to hide specific lists		(2018-01-11, heim) </v>
+        <v n="0.2.0"> cleanup uploadContentFiles()															(2017-11-16, heim) </v>
+        <v n="0.1.9"> added standard quote																	(2017-11-09, heim) </v>
+        <v n="0.1.8"> totally hide unsupported OpportunityLineItems											(2017-11-08, heim) </v>
+        <v n="0.1.7"> added support for Opportunity.OpportunityContactRoles									(2017-10-23, heim) </v>
+        <v n="0.1.6"> added support for HTML-Emails															(2017-10-19, heim) </v>
+        <v n="0.1.5"> added support for Account.Opportunities												(2017-10-18, heim) </v>
+        <v n="0.1.4"> hide case close link																	(2017-09-28, heim) </v>
+        <v n="0.1.3"> renamed "Toggle Images" to jus "Images" due to wrapping issues on small screens       (2017-07-30, heim) </v>
+        <v n="0.1.2"> several changes and refactoring                                                       (2017-07-26, heim) </v>
+        <v n="0.1.1"> adaptions for Lightning                                                               (2017-01-15, pozar) </v>
+        <v n="0.1.0"> created                                                                               (2016-11-15, heim) </v>
+    </changelog>
+</page>
+
+------------------------------------------------------------------------------------------------------------------------------------>
+<apex:page controller="elfLCXAlohaRelatedLists" title="{!$CurrentPage.parameters.hostPageTitle}" action="{!init}"  
+    docType="html-5.0" showHeader="false"  standardStylesheets="true" applyBodyTag="true" applyHtmlTag="true"
+>
+    <script src="/soap/ajax/37.0/connection.js" type="text/javascript"></script>
+    <script src="/soap/ajax/37.0/apex.js" type="text/javascript"></script>
+    <!--<apex:includeScript value="{!URLFOR($Resource.elfLC_containerVisualForce_js)}"/>-->
+    <apex:includeScript value="{!URLFOR($Resource.elfLCXVisualforceContainer_js)}"/>
+    <apex:includeScript value="{!URLFOR($Resource.elfPolyfill_js)}"/>
+    <apex:includeScript value="{!URLFOR($Resource.elfStrings_js)}"/>
+    <apex:stylesheet value="{!URLFOR($Resource.elfSlds, 'assets/styles/salesforce-lightning-design-system-vf.min.css')}" />
+    <!--<apex:stylesheet value="{!URLFOR($Resource.elfLC_alohaRelatedLists_css)}" />-->
+    <apex:stylesheet value="{!URLFOR($Resource.elfLCXAlohaRelatedLists_css)}" />
+
+    <div class="elfPage elfMainWrapper" style="b_order: red solid 1px; display: none;">
+        <div class="slds bootstrap">
+            <c:elfVCX >
+            		<!--test 123 -{!redirectStatus}--->
+            		<div class="elfIconTemplates" style="display: none;">
+            			<c:elfVCXIcon styleClass="elfIconTemplate_file" name="standard/file" />
+            			<c:elfVCXIcon styleClass="elfIconTemplate_email" name="standard/email" />
+            			
+            			<apex:repeat var="iconName" value="{!customIconNames}" >
+            				
+            				<c:elfVCXIcon styleClass="elfIconTemplate_{!iconName}" name="custom/{!iconName}" />
+            				{!iconName}<br/>
+            			</apex:repeat>
+            			<apex:repeat var="iconName" value="{!standardIconNames}" >
+            				
+            				<c:elfVCXIcon styleClass="elfIconTemplate_{!iconName}" name="standard/{!iconName}" />
+            				{!iconName}<br/>
+            			</apex:repeat>
+            			
+            		</div>	
+                <!--<apex:form id="elfForm" styleClass="elfForm b_ootstrap">-->
+                    <!--<apex:actionFunction action="{!rerender}"            name="rerender"            rerender="elfForm"                  oncomplete="view.afterRerender();"              namespace="elfPageActions"></apex:actionFunction>-->
+                    <div class="elfRelatedListWrapper">
+                        <!--<apex:outputPanel id="elfRelatedListPanel">-->
+                            <apex:detail inlineEdit="false" relatedListHover="false" relatedList="true" showChatter="false" title="true" ></apex:detail>
+                        <!--</apex:outputPanel>-->
+                    </div>
+                <!--</apex:form>    -->
+            </c:elfVCX>
+        </div>
+    </div>
+
+    <script>
+
+        itemCDLsByCVIds 			= {!itemCDLsByCVIdsJSON};
+        
+        objectNamesByPrefixes 		= {!objectNamesByPrefixesJSON};
+        
+        fieldNamesByIds 			= {!fieldNamesByIdsJSON};
+
+        $(document).ready(function(){
+            
+            
+            if( !(elf.xt.getUriParams('elfNoRewrite')=='true') ) { // param to prevent rewriting and wiring-up to Lightning (at all!)
+                view.initPre();
+                // elfLC_containerVisualForce.client.init();
+                view.init();
+            }
+            if( elf.xt.getUriParams('saveSuccessfull')=='true' ) {
+                view.refreshParent()
+            }
+            // else {
+            //  $('iframe.elfAlohaUrlApi').remove();
+            // }
+        });
+
+		elfApps	= { // this should be moved OUT of this file e.g. into a _Settings-file
+			'elfBC'					: { labelPrefix:'▪' },
+			'elfBE'					: { labelPrefix:'∵' },
+			'elfTB'					: { labelPrefix:'☶' },
+			'elfMap'				: { labelPrefix:'➤' },
+			'pfRTS'					: { labelPrefix:'⚓' },
+			'mueBC'					: { labelPrefix:'•' },
+		}
+
+        view = {
+            initCompleted : 0,
+            hideObjects : [],
+            
+            init : function() {
+				
+				// $('.elfMainWrapper').show();$('body').trigger('elfVCX:info.resize');view.initCompleted++;return; //GLOBAL KILLSWITCH!
+				
+				view.containerIframe = elfLC_containerVisualForce.client.init();
+
+				$('input[type=checkbox]').addClass('elfBoostrapCheckbox primary');
+				elfVCX.bootstrap.apply();
+				
+				// if(true && elf.xt.getUriParams('new')=='popup') { , so we use it only for pupup-new
+					
+					window.setTimeout(function(){ // CAUTiON: without setTimeout() listening on :refresh will cause an endless-loop for DC-sytle new- and edit-buttons ==> the page will over-and-over reload again. setTimeout prevents that! (2020-05-07, uwe)
+						$('body').on('elfLC:refresh',function(event,message){
+							if(message.sender == view.containerIframe) {
+								// console.log('REFRESH', 1 ); 
+								elfVCX.spinner.show(); 
+								location.reload(); 
+							}
+						});
+					},1000);
+				// }
+                
+                $("body").css('padding','0px');
+                // console.log('elfPage_alohaRelatedLists.view.init()','start');
+                // console.log(' - is sforce.one present? ', typeof(sforce)!="undefined" ? sforce : 'undefinded' );
+                $('input.btn').addClass('slds-button slds-button--neutral uiButton').removeClass('btn');
+                $('tr.headerRow th').each(function(){
+                    $(this).attr('title', $(this).html() );
+                    // $(this).html( $(this).html().replace('▪ ','') );
+                    for(let app in elfApps) {
+                    	// console.log('APP', app, elfApps[app].labelPrefix , $(this).val() ); 
+                    	if( µs($(this).html()).startsWith( elfApps[app].labelPrefix + ' ' ) ) {
+                    		$(this).html( $(this).html().replace(elfApps[app].labelPrefix+' ','') );
+                    	}
+                    }
+                });
+                $('html .bRelatedList .bPageBlock .pbTitle  h3').each(function(){
+	                for( app in elfApps ) {
+	                	if( µs($(this).html()).startsWith( elfApps[app].labelPrefix ) ) { 
+	                		$(this).closest('.bRelatedList').addClass('elfApp '+app);
+	                		$(this).html( $(this).html().replace(elfApps[app].labelPrefix+' ','') );
+	                	}// console.log('topic', app ); 
+	                }
+                    // $(this).html( $(this).html() .replace('▪ ','').replace('∵ ','') );
+                });
+                $('.headerRow .actionColumn').html('');
+                // if( window.location.search.contains('rowsperlist')) 
+             // Mark Related Lists of special types
+                $('input[name*="NewFile"]').closest('.listRelatedObject').addClass('elfRelatedList_Files');
+                $('input[name*="NewFile"]').parent().prepend(''
+                    +'<input value="Images" title="Toggle Images" type="button" '
+                        +'class="elfButtonFileImageToggle slds-button slds-button--neutral uiButton" '
+                        +'onclick="$(\'.elfThumbnail\').toggle(); $(\'body\').trigger(\'elfVCX:info.resize\'); $(this).blur(); "  '
+                        +'style="margin-right:5px; " '
+                    +'>'
+                );
+ 			 // Remove unsupported types
+			 	$('.listRelatedObject.opportunityLineItemBlock').remove(); 				// opportunityLineItems
+			 // manually hide/show objects 
+            	view.hideObjects = elf.xt.getUriParams('hide') ? elf.xt.getUriParams('hide').split(',') : [];
+            	view.showObjects = elf.xt.getUriParams('show') ? elf.xt.getUriParams('show').split(',') : [];
+			 	// for(let object of view.hideObjects) {
+			 	// 	console.log(' :: hide :: ', object );
+			 	// 	$(".bRelatedList[id$='Related"+object+"List']").remove();
+			 	// 	$(".bRelatedList.elfApp."+object).remove();
+			 	// }
+
+			 	for(let object of view.hideObjects) {
+			 		console.log(' :: hide :: ', object );
+					if( ! µs(object).endsWith('*')  ) {
+			 			$(".bRelatedList[id$='Related"+object+"List']").remove(); 	// hide Standard Objects
+			 			$(".bRelatedList[id$='_"+object+"']").remove();				// hide Custom Objects - you need to inspect the page to get the custom Id
+			 			$(".bRelatedList.elfApp."+object).remove();					// hide elfApps - controlled by prefix
+					} else {
+						var title = µs(object).substringBeforeLast('*').s;  		// use this to hide by title - caution: must be done per translation or the * needs to be placed very wisely...            
+						console.log('SUPER-HIDE :: ', title ); 
+		                $('html .bRelatedList .bPageBlock .pbTitle  h3').each(function(){
+		                	if( µs($(this).html()).startsWith( title ) ) { 
+		                		$(this).closest('.bRelatedList').remove();
+		                	} 
+		                });
+
+
+
+
+					}
+                }
+
+
+			 	for(let object of view.showObjects) {
+			 		console.log(' :: show :: ', object );
+			 		$(".bRelatedList").each(function(){
+			 			// console.log('checking', $(this).attr('id'),object, $(this).attr('id').contains(object) ); 
+			 			if( $(this).attr('id').contains(object) ) 						$(this).addClass('elfShow');
+			 			if( $(this).hasClass("elfApp") && $(this).hasClass(object) ) 	$(this).addClass('elfShow');
+			 		});
+			 	}
+		 		if(view.showObjects && view.showObjects.length>0) $(".bRelatedList").each(function(){
+		 			if( ! $(this).hasClass('elfShow') ) $(this).remove();
+		 		});
+            	
+            
+			 	
+             // New-Buttons
+                $('input[onclick*="RELATED_LIST"]').each(function(){
+					// console.log('NEW-BUTTON-REWRITE', $(this).attr('name') );                 	
+                    var originalOnClick             = $(this).attr('onclick');
+                    var originalUrl                 = originalOnClick.match( /'http(.*?)'/g )[0];
+                    var newUrl                      = view.fixUrlForNewButton( originalUrl );
+                    if(newUrl == null){
+                        view.fixStandardAlohaButtons(this);
+                        newUrl 						= $(this).attr('onclick').match( /'http(.*?)'/g )[0];
+                    }
+					// if( true ) {
+					if(!elf.xt.getUriParams('new')) { 	// ******* original behaviour using DC
+	                    //console.log('newUrl', newUrl);
+	                    if(newUrl.contains('recordEdit')){
+	                        $(this).attr('onclick'      ,'window.location=' + newUrl + ';');
+	                        // $(this).val( $(this).val().replace('▪ ','') );
+	                    } 
+					} else {							// ******* extended behaviour unsing Lightning-Popups
+						if(elf.xt.getUriParams('new')=='popup') {
+// return;							
+							// console.log('NEW BUTTON in POPUP-MODE', newUrl );
+							// var objectPrefix			= newUrl.substringAfter('?objectPrefix=').substringBefore('&');
+							var objectName 				= objectNamesByPrefixes[ newUrl.substringAfter('?objectPrefix=').substringBefore('&')  ];
+							var parentRecordId			= newUrl.substringAfter('&parentObjectId=').substringBefore('&');
+							var parentLookupFieldName	= fieldNamesByIds[ newUrl.substringAfter('&parentLookupFieldId=').substringBefore('&') ];
+							if(!parentLookupFieldName) { // fix for some standard fields not respecting the common-pattern
+								if(false) {
+								} else if(parentRecordId.left(3) == '001') {
+									parentLookupFieldName 	= 'AccountId';
+								} else if(parentRecordId.left(3) == '003') {
+									parentLookupFieldName 	= 'ContactId';
+								}
+							}
+							// console.log(' --- ', objectName , parentRecordId, parentLookupFieldName ); 
+	                        $(this).attr('onclick'      ,'sforce.one.createRecord( '
+	                        	+' "'+objectName+'" '
+	                        	+' , null '
+	                        	+' , { '+parentLookupFieldName+' : "'+parentRecordId+'"  } '
+	                        	// +' '
+	                        +' );');
+	                        // $(this).val( $(this).val().replace('▪ ','') );
+	                        // we are still looking for a way to prevent navigation to the new record. This failed:
+	                        //  - https://salesforce.stackexchange.com/questions/198168/lightning-forcecreaterecord-capture-redirect-after-save
+	                        //  - SfdcApp.projectOneNavigator.fireContainerEvent("force:createRecord", { entityApiName: 'Account', "panelOnDestroyCallback": function(event) { console.log('********* 999999999 *************') }  } );
+						}
+					}                     
+				 //	for both modes, remove known label prefixes from object-labels
+                    for(let app in elfApps) {
+                    	console.log('APP', app, elfApps[app].labelPrefix , $(this).val() ); 
+                    	if( µs($(this).val()).contains( elfApps[app].labelPrefix + ' ' ) ) {
+                    		$(this).val( $(this).val().replace(elfApps[app].labelPrefix+' ','') );
+                    	}
+                    }
+                });
+             // New Opportunity Contact Role
+				$('input[onclick*="/p/opp/ContactRoleEditUi"]').closest('.bPageBlock').each(function(){
+                    $(this).find('.actionColumn').each(function(){
+                    	let onclick 				= $(this).find('a').first().attr('onclick');
+                    	$(this).find('a').first().attr('onclick','');
+                    	// removePlainTextFromElement( this ); // kill extra &nbsp;
+                    });
+				});
+             	$('input[onclick*="/p/opp/ContactRoleEditUi"]').each(function(){
+             		let onclick 					= $(this).attr('onclick');
+             		console.log('OPPY CR !!!', onclick ); 
+             		console.log('onclick', onclick ); 
+             		let href						= onclick.substringAfter("('").substringBefore("'");
+             		console.dir('href =' + href ); 
+             		let url							= href.substringBefore('?');
+             		let query						= href.substringAfter('?');
+             		let params 						= explodeQueryString( query );
+ 
+	                let returnUrl               	= window.location.pathname + window.location.search;
+	
+	                // let objectId                = getQueryVariable(retUrlDecoded,'id');
+	                let fixedUrl                	= ''
+	                    + '/apex/elfPage_recordEdit'+ '?'
+	                    + 'objectPrefix='       	+ '00K' + '&'
+	                    + 'parentLookupFieldName='	+ 'OpportunityId' + '&'
+	                    + 'parentObjectId='     	+ elf.xt.getUriParams('id') + '&'
+	                    + 'parentObjectName='   	+ encodeURIComponent('Opportunity') + '&'
+	                    + 'layoutName='         	+ 'New' + '&'
+	                    + 'retUrl='             	+ encodeURIComponent(returnUrl)
+					;
+					console.log('FIX', fixedUrl ); 
+ 					$(this).attr('onclick'			, 'window.location="'+fixedUrl+'"');
+             	});
+
+
+             // New file
+                $('input[name*="NewFile"]').each(function(){
+                    view.fixStandardAlohaButtons(this);
+                    $(this)
+                        .val('')
+                        .css("font-family","FontAwesome")
+                        .css("margin-right","2px") 
+                    ;
+                });
+                $('input[name*="attachFile"]').each(function(){
+                    view.fixStandardAlohaButtons(this);
+                });
+                $('input[name*="viewAll"]').each(function(){
+                    view.fixStandardAlohaButtons(this);
+                });
+                
+             // EMAIL (HTML Email Status)
+             	// Button "Send an Email"
+             	$('input[onclick*="_ui/core/email/author/EmailAuthor"]').each(function(){
+             		// console.log('SEND-EML', this );
+             		let onclick 					= $(this).attr('onclick');
+             		// console.log('onclick', onclick ); 
+             		let href						= onclick.substringAfter("('").substringBefore("'");
+             		// console.log('href', href ); 
+             		let url							= href.substringBefore('?');
+             		let query						= href.substringAfter('?');
+             		let params 						= explodeQueryString( query );
+             		params.retURL 					= '/one/one.app#/sObject/'+elf.xt.getUriParams().id+'/view';
+             		// console.log('params', params ); 
+             		$(this).attr('onclick'			,"navigateToUrl('"+url+'?'+implodeQueryString(params)+"',null,'email');" );
+             	});
+             	// fix bPageBlock title and icon
+				$('input[onclick*="_ui/core/email/author/EmailAuthor"]').closest('.bPageBlock').each(function(){
+					$(this).find('.pbTitle h3').each(function(){
+						// console.log('TITLE', $(this).html() ); 
+						$(this).html( 'Emails' );
+					});
+					$(this).find('.pbTitle').before(''
+						+'<td class="elfRelatedListIcon" style="padding-left:8px; padding-right:0px; width:40px; max-width:40px;">'
+							+ $('.elfIconTemplate_email').clone().wrap('<p>').parent().html() // clone().wrap().parent() ==> get outerHtml
+						+'</td>'
+					);
+                    $(this).find('.pbTitle img[src="/img/s.gif"]').remove();
+                    $(this).find('h3').css('margin-left','0');
+                    $(this).find('.pbTitle').css('padding-left','0');
+                    // $(this).find('a[href*="/e?"]').remove();
+                    $(this).find('.actionColumn').each(function(){
+                    	$(this).find('a').first().remove();
+                    	removePlainTextFromElement( this ); // kill extra &nbsp;
+                    });
+                    // the following is reverting the order of the emails so that newest is shown FIRST and oldest last
+                    // https://stackoverflow.com/questions/16718022/best-way-to-reverse-parent-tr-ordering-stack-in-a-table-via-jquery
+                    [].reverse.call( $(this).find(".pbBody table > tbody > tr.dataRow")).appendTo( $(this).find(".pbBody table > tbody") );
+                    $(this).find(".pbBody table > tbody > tr.dataRow.last").removeClass('last');
+                    $(this).find(".pbBody table > tbody > tr.dataRow").last().addClass('last');
+				});
+				$('input[onclick*="_ui/core/email/author/EmailAuthor"]').parent().each(function(){ 
+					removePlainTextFromElement( this );	// kill extra &nbsp;
+				});
+				// button "view all"
+             	$('input[onclick*="ui/email/ViewEmailStatusPage"]').remove();
+					
+             // view-link
+                $('a[href^="javascript:srcUp"]').not('.actionLink').each(function(){
+                    // console.log(this);
+                    var oldHref                         = $(this).attr('href');
+                    if(!$(this).attr('onclick') && oldHref.contains('salesforce.com%2F') && oldHref.contains('%3Fisdtp')  ) {
+                        $(this).attr('onclick', oldHref.replace('javascript:',''));
+                        $(this).attr('href',    '/one/one.app#/sObject/'+ oldHref.substringAfter('salesforce.com%2F').substringBefore('%3Fisdtp') +'/view')
+                    }
+                });
+
+             // action links (edit & delete)
+                $('.actionLink').each(function() {
+                 // delete 
+                    if($(this).attr('href').contains('deleteredirect.jsp')){
+                        var navigateUrl                 = $(this).attr('href');
+                        var newNavigateUrl              = view.fixDeleteButtonUrl(navigateUrl);
+                        if(newNavigateUrl != null){
+                            $(this).attr('href','');
+                            $(this).attr('onclick',newNavigateUrl);
+                            $(this).html('<i class="fa fa-times" aria-hidden="true"></i>'); 
+                        }
+                 // close (Case only)        
+                    } else if($(this).attr('href').contains('%2Fs%3')){ // at cases, this will be used a close link, not working, so hide it
+                        $(this).hide(); 
+                 // edit        
+                    } else if($(this).attr('href').contains('srcUp')){
+                        var navigateUrl                 = $(this).attr('href');
+                        var newNavigateUrl              = view.fixEditButtonUrl(navigateUrl, this);
+                        if(newNavigateUrl != null){
+	                        var recordId				= newNavigateUrl.substringAfter('?id=').substringBefore('&');
+	                        if(!elf.xt.getUriParams('edit')) {
+		                            $(this).attr('href','#');
+		                            $(this).attr('onclick','window.location=' + newNavigateUrl);
+		                            $(this).html('<i class="fa fa-pencil" aria-hidden="true"></i>'); 
+		                        
+	                        } else {
+	                        	if(elf.xt.getUriParams('edit')=='popup') {
+	                        		// console.log('POPUP EDIT', recordId );
+		                            $(this).attr('href','#');
+		                            $(this).attr('onclick','sforce.one.editRecord("'+recordId+'");console.log("done",true); ');
+		                            $(this).html('<i class="fa fa-pencil-square-o" aria-hidden="true"></i>'); 
+	                        		// sforce.one.editRecord('0011r00001vKRrn');
+	                        	}	
+	                        }
+                        }
+                 // download        
+                    } else if($(this).attr('href').contains('OverlayDialogElement.showFilePreview')){
+                        $(this).html('<i class="fa fa-eye" aria-hidden="true"></i>'); 
+                        $(this).hide(); //the link does not work and I've decided to suspend the fix
+                    // } else if($(this).attr('href').contains('OverlayDialogElement.showFilePreview')){
+                        $(this).next().html('<i class="fa fa-download" aria-hidden="true"></i>'); 
+                        var contentUrl                  = $(this).next().attr('href');
+                        var cvId                        = contentUrl.substringAfter('/download/').substringBefore('?');
+                        // console.log('id :: ', cvId ); 
+
+                        // contentUrl = contentUrl.replace('/download/','/renditionDownload?rendition=ORIGINAL_Jpg&versionId=').replace('?asPdf=false','');
+                        contentUrl = contentUrl.replace('/download/','/renditionDownload?rendition=THUMB720BY480&versionId=').replace('?asPdf=false','');
+                        var $target = $(this).parent().next();
+                        $target.css('vertical-align','top');
+                        // $target.html( '<span style="vertical-align:top;" >'+$target.html()+'</span>' );
+                        var contentDocumentUrl      = '/one/one.app#/sObject/ContentDocument/'+ itemCDLsByCVIds[ cvId ].ContentDocumentId +'';
+                        $target.find('a')
+                            .css('vertical-align','top')
+                            .removeAttr('onclick')
+                            .attr('href',contentDocumentUrl)
+                            // .attr('onclick', ' sforce.one.navigateToURL( "' + contentDocumentUrl + '" );  ' )
+                        ;
+                        $target.append('' 
+                            +'<br>'
+                            +'<a '
+                                +'href="'+contentUrl+'" '
+                                +'onclick=" sforce.one.navigateToURL( "' + contentDocumentUrl + '" );  " '
+                            +'>'
+                                +'<img src="'+contentUrl+'" style="height:50px; border:solid silver 1px;" class="elfThumbnail thumbnailImg medium" /> ' 
+                            +'</a>' 
+                        );
+                    }
+
+                });
+            
+            // empty list rendering (without display of NO RECORDS...)    
+                $('.noRowsHeader').each(function(){
+                	$(this).closest('.bPageBlock').addClass('empty');	
+                });  
+            // object count    
+                $('.bRelatedList').each(function(){
+                	var itemCount = $(this).find('.dataRow').length;
+                	console.log('itemCount', itemCount ); 
+                	$(this).find('.pbTitle h3').html( $(this).find('.pbTitle h3').html() + ' ('+itemCount+'<span class="elfTotalCount"></span>)' );
+                });
+                
+             // object icons
+           	// ( new RegExp('\\s(.*?\\d)Block')).exec('listRelatedObject Custom41Block test')
+
+                $('.bRelatedList[id*="RelatedEntityHistoryList"]').each(function(){
+                	console.log('class = ', $(this).attr('class'), 1 );
+                	$(this).find('.noStandardTab').addClass('listRelatedObject').addClass('call_historyBlock');
+                });
+                
+                $('.bRelatedList .listRelatedObject').each(function(){
+					var objectBlock = null;
+					try {
+						// objectBlock = ( new RegExp('\\s(.*?\\d)Block')).exec( $(this).attr('class') )[1].toLowerCase();	
+						objectBlock = ( new RegExp('\\s([a-zA-Z0-9_]*)Block')).exec( $(this).attr('class') )[1].toLowerCase();	
+						if(objectBlock=='contentsearch') 		objectBlock='file';
+						if(objectBlock=='quote') 				objectBlock='quotes';
+						if(objectBlock=='customnotab') 			objectBlock=null;
+					} catch(e){}
+ 					if(objectBlock) {
+                		console.log('FOUND class = ', $(this).attr('class'), objectBlock ); 
+	                    $(this).find('.pbTitle').before(''
+	                    	+'<td class="elfRelatedListIcon" style="padding-left:8px; padding-right:0px; width:40px; max-width:40px;">'
+	                    		+ $('.elfIconTemplate_'+objectBlock).clone().wrap('<p>').parent().html() // clone().wrap().parent() ==> get outerHtml
+	                    	+'</td>'
+	                    );
+	                    $(this).find('.pbTitle img[src="/img/s.gif"]').remove();
+	                    $(this).find('h3').css('margin-left','0');
+	                    $(this).find('.pbTitle').css('padding-left','0');
+ 					}
+                 });
+
+
+             // Drag & Drop File Uploads   
+                $('.elfRelatedList_Files').each(function(){
+                    // var $files = $(this);
+                    // $(this).find('.pbTitle').before(''
+                    // 	+'<td class="elfRelatedListIcon" style="padding-left:8px; padding-right:0px; w_idth:1px; width:40px; max-width:40px;">'
+                    // 		+ $('.elfIconTemplate_file').clone().wrap('<p>').parent().html() // clone().wrap().parent() ==> get outerHtml
+                    // 	+'</td>'
+                    // );
+                    // $(this).find('.pbTitle img[src="/img/s.gif"]').remove();
+                    // $(this).find('h3').css('margin-left','0');
+                    // $(this).find('.pbTitle').css('padding-left','0');
+                    // $(this).find('.pbTitle').css('','');
+                    
+                    $(this).find('h3').html( ''
+                        + $(this).find('h3').html() 
+                        + ' '
+                        +'<span style="'
+                                +'border: silver dashed 1px; border-radius:10px; font-size:10px; padding: 4px 10px; '
+                                +'position: relative; top:-2px; d_isplay: inline-block; m_argin-top:6px; '
+                            +'">'
+                                +'Drag & Drop'
+                        +'</span>' 
+                    );
+                    // console.log('$files', $files ); 
+                    this.addEventListener('drop',       function(evt){
+                        evt.stopPropagation();
+                        evt.preventDefault();
+                        var files = evt.dataTransfer.files; // FileList object.
+                        view.uploadContentFiles(evt.dataTransfer.files);
+                    },false);
+                    this.addEventListener('dragover',   function(evt){ // Explicitly show this is a copy.
+                        evt.stopPropagation();
+                        evt.preventDefault();
+                        evt.dataTransfer.dropEffect = 'copy'; 
+                    },false);
+                    
+                    if( $(this).find('.noRowsHeader').length ) {
+                    	$('.elfButtonFileImageToggle').hide();
+                    }
+                    
+                });
+             // action links: remove the | spacers
+                $('td.actionColumn').each(function(){
+                    $(this).html( $(this).html().replace('|','').replace('|','').replace('|','').replace('|','') );
+                    // window.setTimeout( function(){ $(this).html( $(this).html().replace('|','') ); } ,200 )
+                });
+             // cut email addresses
+                $('td.dataCell a[href*="mailto:"]').parent().css('overflow-x','hidden').css('max-width','100px').css('text-overflow','ellipsis');
+			 // number-counter for table-cells
+                $('tr.headerRow th').each(function(){
+                	$(this).addClass( $(this).index()+'' );
+                	// $(this).addClass( 'elfxxxx' );
+                });
+                $('tr.dataRow td').each(function(){
+                	$(this).addClass( $(this).index()+'' );
+                	// $(this).addClass( 'elfxxxx' );
+                });
+
+             // currency elements
+			  // preparation (added by heim, 2018-06-08)	
+                $('td.dataCell.CurrencyElement').each(function(){ 					// sometimes even the header is not marked correctly
+                    var $table = $(this).closest('table');
+                    $table.find('tr.headerRow th.'+$(this).index()+' ').addClass('CurrencyElement').addClass('elfClassAdded_CurrencyElement');
+                });
+                $('th.CurrencyElement').each(function(){ 					// blank dataCell have not class CurrencyElement. We need to fix this. 
+                    console.log('CURRENCY found at ', $(this).index() );
+                    var $table = $(this).closest('table');
+                    console.log('table', $table ); 
+                    $table.find('tr.dataRow td.'+$(this).index()+' ').addClass('CurrencyElement').addClass('elfClassAdded_CurrencyElement');
+                });
+              // original code    
+                $('th.CurrencyElement').each(function(){ 					// add extra column in the header for the currence-type
+                    $(this).after('<th class="elfCurrencyTypeColumn"></th>');
+                });
+                $('td.dataCell.CurrencyElement').each(function(){ 			// process the dataCell
+                    if(false){}    
+                        else if($(this).html().contains('EUR')) $(this).html( $(this).html().replace('EUR','')).after('<td class="elfCurrencyTypeColumn">€</td>' )
+                        else if($(this).html().contains('USD')) $(this).html( $(this).html().replace('USD','')).after('<td class="elfCurrencyTypeColumn">$</td>' )
+                        else if($(this).html().contains('GBP')) $(this).html( $(this).html().replace('GBP','')).after('<td class="elfCurrencyTypeColumn">£</td>' )
+                    else {
+                        var otherCurrencyIsoCode = $(this).html().substringBefore(' ');
+                        $(this).html( $(this).html().replace( otherCurrencyIsoCode ,'')).after('<td class="elfCurrencyTypeColumn">'+otherCurrencyIsoCode+'</td>' );
+                    }
+                });
+             // Show More   
+                $('.pShowMore a').each(function(){
+                	var totalCount = $(this).html().substringAfter('(').substringBefore(')');
+                	console.log('MORE total count', totalCount );
+                	$(this).closest('.bPageBlock').find('.elfTotalCount').html('/'+totalCount);
+                    // var originalHref             = decodeURIComponent( $(this).attr('href') );
+                    // console.log('hrefdecoded=', originalHref);
+                });
+             // Always More
+                $('.fewerMore a[href*="rowsperlist"]').each(function(){
+                    var originalHref                = decodeURIComponent( $(this).attr('href') );
+                    // console.dir('hrefdecoded = ' + elf.xt.dump(originalHref) );
+                    var params                      = originalHref.substringAfter('?');
+                    // console.log(params);
+                    var encodedStuff                = params.substringAfterLast('&').substringBefore('rowsperlist=');
+                    // console.log('encodedStuff = ', decodeURIComponent( encodedStuff ) );
+                });
+             // Refresh buttons
+                $('.pbButton').append(''
+                    +'<input value="" title="Refresh" type="button" '
+                        +'class="slds-button slds-button--neutral uiButton" '
+                        // +'onclick=" elfPageActions.rerender(); "  '
+                        +'onclick=" elfVCX.spinner.show(); location.reload(); "  '
+                        +'style="font-family: FontAwesome; margin-right:2px; " '
+                    +'>'
+                );
+             // Collapsible 
+                // $('.pbButton').append(''
+                //     +'<i class="elfIcon elfRelatedListToggle fa fa-chevron-down" style=""></i>'
+                // );
+                $('.pbButton').parent().append(''
+                	+'<td class="pbCollapsibleControll" style="width:1px;">'
+                		+'<i class="elfIcon elfRelatedListToggle fa fa-chevron-down" style=""></i>'
+                	+'</td>'
+                );
+                
+                $('.elfRelatedListToggle').click(function(event){
+                    // event.stopPropagation();
+                    var $toggleButton = $(this); 
+                    if($toggleButton.hasClass('collapsed')) {
+                        $toggleButton
+                            .toggleClass('collapsed')
+                            .closest('.bPageBlock').toggleClass('collapsed').find('.pbBody').slideToggle({done:function(){
+                            	$('body').trigger('elfVCX:info.resize');
+                            }});
+                        ;
+                    } else {
+                        $toggleButton
+                            .toggleClass('collapsed')
+                            .closest('.bPageBlock').find('.pbBody').slideToggle({done:function(){
+                                $toggleButton.closest('.bPageBlock').toggleClass('collapsed');
+                                $('body').trigger('elfVCX:info.resize');
+                            }});
+                        ;
+                    }
+                });
+                $('.pbButton , .pbTitle , .pbTitle h3 , .pbTitle img , .elfRelatedListIcon, .elfRelatedListIcon *').click(function(event){
+                    // event.stopPropagation();
+                    if (event.target !== this) return; // prevents child-elements like buttons to fire this again....
+                    $(this).closest('.bPageBlock').find('.elfRelatedListToggle').click();
+                });
+			 // kill fewerMore
+			 	$('.fewerMore').remove();
+                
+             // finally mark init as completed and show the compo
+                $('.elfMainWrapper').show();
+                $('body').trigger('elfVCX:info.resize');
+                view.initCompleted++;
+            },
+            
+            initPre : function(){
+             // force to show always all items
+                if( !(window.location.search.contains('rowsperlist')) ) {
+                    // console.log('no rowsperlist');
+                    var pageblockId             = $('.elfRelatedListWrapper .bPageBlock').attr('id');
+                    var encodedStuff            = pageblockId.replace(/_j/g,':j').substringAfter('ep:')+':'; // that's what rowsperlist need to fuction....
+                    // console.log('PAGEBLOCK', encodedStuff );
+                    window.location = window.location.search + '&'+encodedStuff+'rowsperlist=10000';
+                    return;
+                }
+            },
+
+            refreshParent : function () {
+                elfLC_containerVisualForce.client.refresh();
+            },
+
+			
+
+
+            fixUrlForNewButton : function(originalNavigateUrl){
+                var returnUrl               = window.location.pathname + window.location.search;
+
+				// console.dir( originalNavigateUrl ); 
+
+                var startNavigateUrl        = originalNavigateUrl;
+    
+                if(!originalNavigateUrl.contains('/e?')){
+                    startNavigateUrl        = getQueryVariable(originalNavigateUrl, 'save_new_url');
+                    if(startNavigateUrl == null){
+                        return null;
+                    }
+                }
+                var eStart                  = startNavigateUrl.indexOf('/e?');
+                var objectPrefix            = startNavigateUrl.substr(eStart - 3, 3);
+                var parentRe                = /CF00N(.*?)&/g;
+                var parentDataAry           = startNavigateUrl.match(parentRe);
+                if(parentDataAry == null){
+
+					parentDataAry			= originalNavigateUrl.match( /accid=(.*?)&/g ); // works for originalNavigateUrl contains 003 and 006
+
+                    // parentDataAry           = view.fixUrlForStandardAlohaNewPage(originalNavigateUrl);
+                    
+	                // if(false) {
+	                // } else if(originalNavigateUrl.contains('/003/')){
+	                //     parentDataAry		= originalNavigateUrl.match( /accid=(.*?)&/g );
+	                // } else if(originalNavigateUrl.contains('/006/')){
+	                //     parentDataAry		= originalNavigateUrl.match( /accid=(.*?)&/g );
+	                // }
+                   
+                    
+                    
+                }
+                // console.log('originalNaviagteUrl',originalNavigateUrl, parentDataAry);
+                if(parentDataAry == null ){
+					console.error('elfLC_alohaRelatedLists > NewButton > failed to rewrite', originalNavigateUrl ); 
+                    return originalNavigateUrl;
+                } else {
+					console.log('elfLC_alohaRelatedLists > NewButton > parentDataAry = ', parentDataAry ); 
+                }
+    
+                var parentData              = {};
+                var tmpQry;
+                for(var i = 0; i < parentDataAry.length; i++){
+                    if(false 
+						|| parentDataAry[i].contains('lkid')
+						|| parentDataAry[i].contains('accid')
+                    ){
+                        tmpQry              = parentDataAry[i].split('=');
+                        if(tmpQry.length>1) {
+                        	parentData['id']= tmpQry[1].replace('&','');
+                        }
+                    } else {
+                        tmpQry              = parentDataAry[i].split('=');
+                        parentData['field'] = tmpQry[0].replace('CF','');
+                        parentData['name']  = decodeURI(tmpQry[1].replace('&','')).replace(/[+]/g,' ');
+                    }
+                }
+                var retUrl                  = getQueryVariable(originalNavigateUrl, 'retURL');
+                var retUrlDecoded           = decodeURI(retUrl);
+                var objectId                = getQueryVariable(retUrlDecoded,'id');
+                var fixedUrl                = ''
+                    + '/apex/elfPage_recordEdit'
+                    + '?'
+                    + 'objectPrefix='       + objectPrefix + '&'
+                    + 'parentLookupFieldId='+ parentData['field'] + '&'
+                    + 'parentObjectId='     + parentData['id'] + '&'
+                    + 'parentObjectName='   + encodeURIComponent(parentData['name']) + '&'
+                    + 'layoutName='         + 'New' + '&'
+                    + 'retUrl='             + encodeURIComponent(returnUrl)
+				;
+                // console.log('URL-NEW',fixedUrl);
+                return '"' + fixedUrl + '"';
+            },
+
+            fixStandardAlohaButtons : function(btn){
+                var originalOnClick         = $(btn).attr('onclick');
+                //hide merge contacts button
+                if(originalOnClick.contains('conmergewizard')){
+                    $(btn).hide();
+                }
+                //content file
+                else if(btn.name == 'NewFile'){
+                    $(btn).attr("onclick", "view.startUploadFile('File')");
+                }
+                else if(btn.name == 'attachFile'){
+                    $(btn).attr("onclick", "view.startUploadFile('Attachment')");
+                }
+                else if(btn.name == 'viewAll'){
+                    $(btn).hide();
+                }
+                return;
+            },
+
+            // fixUrlForStandardAlohaNewPage : function(originalNavigateUrl){
+            //     //contact related list
+            //     //contact new button
+            //     if(originalNavigateUrl.contains('/003/')){
+            //         var contactRe       = /accid=(.*?)&/g;
+            //         return originalNavigateUrl.match(contactRe);
+            //     }
+            //     //merge contats
+    
+            //     return null;
+            // },
+    
+            fixDeleteButtonUrl : function(fullLink){
+                var deleteRe = /delID(.*?[%].*?[%])/g;
+                var idSegmentAry = fullLink.match(deleteRe);
+                if(idSegmentAry == null){
+                    return null;
+                }
+                var idSegment = idSegmentAry[0];
+                if(idSegment.endsWith('%')){
+                    idSegment = idSegment.substringBeforeLast('%');
+                }
+                idSegment = decodeURIComponent(idSegment.replace(/\+/g,  " "));
+                var idValue = idSegment.substringAfter('=');
+                var clickString = 'view.deleteIds("' + idValue + '");'
+                return clickString;
+            },
+
+            fixEditButtonUrl : function(fullLink, domElement){
+                var objectId                = decodeURIComponent(fullLink).substringBefore('/e?').substringAfterLast('/');
+				// console.log('fixEdit', fullLink ); 
+				if(fullLink.contains('%2Fp%2Fopp%2FContactRoleEditUi%2Fe%3F')) { // case : OpportunityContactRole
+					// console.log('EDIT-OppCR', explodeQueryString( decodeURIComponent( $(domElement).next().attr('href') ).substringAfter('?') )['delID']  ); 
+					// this takes the OpportunityContactRole.Id from the DELETE-link (prefix is "00K")
+					objectId				= explodeQueryString( decodeURIComponent( $(domElement).next().attr('href') ).substringAfter('?') )['delID'];
+				}
+                var objectPrefix            = objectId.left(3);
+                var retUrl                  = getQueryVariable(
+                        decodeURIComponent(fullLink).substringBefore('\')').substringAfter('(\'')
+                        , 'retURL'
+                );
+                var retUrlDecoded           = decodeURI(retUrl);
+                var fixedUrl                = ''
+                                + '/apex/elfPage_recordEdit'
+                                + '?'
+                                + 'id='                 + objectId + '&'
+                                + 'objectPrefix='       + objectPrefix + '&'
+                                + 'layoutName='         + 'New' + '&'
+                                + 'retUrl='             + encodeURIComponent(retUrlDecoded)
+                        ;
+                return  '"' + fixedUrl + '"';
+            },
+
+            deleteIds : function(idString){
+                var returnUrl   = window.location.pathname + window.location.search;
+                var idArray     = [];
+                idArray.push(idString);
+                if(confirm('Are you sure?')){
+                    sforce.connection.sessionId =   '{!GETSESSIONID()}';
+                    var delResult = sforce.connection.deleteIds(idArray);
+                    console.log('Petar delete result', delResult)
+                    view.refreshParent();
+                    location.reload();
+                }
+            },
+
+            startUploadFile : function(uploadType){
+                $('#hidden-input').off();
+                $('#hidden-input').trigger('click');
+                $('#hidden-input').on({
+                    'change': function (e) {
+                        var dataTransfer = e.target;
+                        if (dataTransfer && dataTransfer.files.length) {
+                            console.log(dataTransfer.files.length);
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if(uploadType == 'Attachment'){
+                                view.uploadAttachments(dataTransfer.files);
+                            }
+                            else if(uploadType == 'File'){
+                                view.uploadContentFiles(dataTransfer.files);
+                            }
+                        }
+                    }
+                });
+            },
+
+            uploadAttachments : function(files){
+                sforce.connection.sessionId     = '{!GETSESSIONID()}';
+                for(var index in files){
+                    if(!files.hasOwnProperty(index))
+                        continue;
+                    var reader = new FileReader();
+                    var attachFile = files[index];
+    
+                    var parentId = getQueryVariable(window.location.search,'id');
+                    if(attachFile == undefined){
+                        alert('Attachment required to proceed');
+                        return;
+                    }
+    
+                    if(attachFile.size > 26214400){  //Where 26214400 is byte equivalent of 25MB
+                        alert('Attachment size not supported');
+                    }
+    
+                    reader.onload = function(e) {
+                        var attachment          = new sforce.SObject('Attachment');
+                        attachment.Name         = attachFile.name;
+                        attachment.IsPrivate    = false;
+                        attachment.ContentType  = attachFile.type;
+                        console.log('(new sforce.Base64Binary(e.target.result))',(new sforce.Base64Binary(e.target.result)));
+                        attachment.Body = (new sforce.Base64Binary(e.target.result)).toString();
+                        attachment.Description  = attachFile.name;
+                        attachment.ParentId     = parentId;   //Where parentId is the ID of record to which you want to add your attachment
+                        //sforce.connection.setRequestHeader("Content-type", "application/x-www-form-urlencoded")
+                        sforce.connection.create([attachment], function(evt){
+                            console.log(evt);
+                            if(evt[0].success == 'true'){
+                                location.reload();
+                            }
+                        });
+                    };
+                    reader.readAsBinaryString(attachFile);
+                }
+            },
+
+            uploadContentFiles : function(files){
+                console.log('+++ UPLOAD CONTENT FILES ', 'START', files.length );
+                let countTotal 										= files.length;
+                let countCurrent 									= 0;
+                elfVCX.spinner.show();
+                sforce.connection.sessionId 						= '{!GETSESSIONID()}';
+                var droppedContentVersions 							= [];
+                for(let i in files){  if(!files.hasOwnProperty(i)) continue;
+                    (function(file) {
+                        var reader 									= new FileReader();
+                        var contentFile 							= file;
+                        console.log('contentFile', contentFile);
+                        if(contentFile == undefined){ alert('Attachment required to proceed'); return; }
+                        reader.onload = function(e) {
+                            countCurrent++;
+                            let cv									= new sforce.SObject('ContentVersion');
+                            cv.Title								= contentFile.name;
+                            cv.VersionData 							= (new sforce.Base64Binary(e.target.result)).toString();
+                            cv.Description 							= contentFile.name;
+                            cv.PathOnClient 						= '/' + contentFile.name;
+                            console.log('pos = ', countCurrent , ' of ',countTotal ); 
+                            droppedContentVersions.push( cv );
+                            if(countCurrent==countTotal) { executeUpload( droppedContentVersions ); } 
+                        };
+                        reader.readAsBinaryString(contentFile);
+                    })(files[i]);           
+                }
+
+                function executeUpload( ContentVersions ) {                
+                    sforce.connection.create( ContentVersions , function(newRecords){
+                        console.log('newRecords ',newRecords);
+                        let cvIds									= [];
+                        for(let i in newRecords){
+                           	cvIds.push( newRecords[i].id )
+                        }
+                        if( cvIds.length > 0 ){
+                            let results = sforce.connection.query(''
+                            	+ ' SELECT Id, ContentDocumentId FROM ContentVersion ' 
+                            	+ ' WHERE Id IN (' + "'" + cvIds.join("','") + "'" + ') '
+                            ).getArray('records');
+                            var CDIdsByCVIds                     	= {};
+                            for(let i in results) {
+                                CDIdsByCVIds[ results[i]['Id'] ] 	= results[i]['ContentDocumentId'];
+                            }
+                            console.log('CDIdsByCVIds',CDIdsByCVIds);
+
+                            var cdls                     			= [];
+                            for(var CVId in CDIdsByCVIds){
+                                let cdl 							= new sforce.SObject('ContentDocumentLink');
+                                cdl.LinkedEntityId 					= getQueryVariable(window.location.search,'id');
+                                cdl.ContentDocumentId 				= CDIdsByCVIds[CVId];
+                                cdl.ShareType 						= 'V';
+                                cdl.Visibility						= 'AllUsers';
+                                cdls.push( cdl );
+                            }
+                            sforce.connection.create( cdls , function( records ){
+                                // elfLC_containerVisualForce.client.refresh();
+                                // elfVCX.spinner.hide();
+								location.reload();
+                            });
+                        }
+                    });
+                }
+                
+                
+            },
+
+
+
+            uploadContentFiles__old1 : function(files){
+                console.log('+++ UPLOAD CONTENT FILES ', 'START', files.length );
+                var countTotal                                              = files.length;
+                var countCurrent                                            = 0;
+                elfVCX.spinner.show();
+                sforce.connection.sessionId                                 = '{!GETSESSIONID()}';
+                var parentId                                                = getQueryVariable(window.location.search,'id');
+                
+                var contentVerList                                          = [];
+                
+                for(var index in files){
+                    if(!files.hasOwnProperty(index)) continue;
+                    (function(file) {
+                        // countCurrent++;
+                        var reader                                          = new FileReader();
+                        var contentFile                                     = file;
+                        console.log('contentFile', contentFile);
+                        
+                        if(contentFile == undefined){ alert('Attachment required to proceed'); return; }
+                        // var contentVerList                                   = [];
+                        reader.onload = function(e) {
+                            countCurrent++;
+                            // var contentVerList                               = [];
+                            var contentVer                                  = new sforce.SObject('ContentVersion');
+                            contentVer.Title                                = contentFile.name;
+                            // console.log('(new sforce.Base64Binary(e.target.result))',(new sforce.Base64Binary(e.target.result)));
+                            contentVer.VersionData                          = (new sforce.Base64Binary(e.target.result)).toString();
+                            contentVer.Description                          = contentFile.name;
+                            contentVer.PathOnClient                         = '/' + contentFile.name;
+                            //sforce.connection.setRequestHeader("Content-type", "application/x-www-form-urlencoded")
+                            console.log('pos = ', countCurrent , ' of ',countTotal ); 
+                            // console.log(' - file-c', contentVer ); 
+                            // console.log(' ------ e', e ); 
+                            contentVerList.push(contentVer);
+                            
+                            if(countCurrent==countTotal) { executeUpload(contentVerList); } 
+                            
+                        };
+                        reader.readAsBinaryString(contentFile);
+                    })(files[index]);           
+                        
+                                        
+                        
+                }
+
+                function executeUpload(contentVerList) {                
+                    sforce.connection.create(contentVerList, function(evt){
+                        console.log('evt ')
+                        var contentVerIds                           = '';
+                        for(var index in evt){
+                            if(!evt.hasOwnProperty(index)) continue;
+                            if(evt[index].success == 'true'){
+                                console.log('success content ver:' + evt[index].id);
+                                if(contentVerIds != ''){
+                                    contentVerIds                   += ',';
+                                }
+                                contentVerIds                       += "'" + evt[index].id + "'";
+                            } else {
+                                console.error('error uploading file',evt);
+                            }
+                        }
+                        if(contentVerIds != ''){
+                            //query contect documents
+                            contentVerIds                           = '(' + contentVerIds + ')';
+                            var contentVerSoql                      = 'select id, ContentDocumentId FROM ContentVersion WHERE id IN ' + contentVerIds;
+                            var contentVerResult                    = sforce.connection.query(contentVerSoql);
+                            var results                             = contentVerResult.getArray('records');
+                            var contentVerToDoc                     = {};
+                            for(var resIndex in results){
+                                if(!results.hasOwnProperty(resIndex)) continue;
+                                contentVerToDoc[results[resIndex]['Id']] = results[resIndex]['ContentDocumentId'];
+                            }
+                            console.log('contentVerToDoc',contentVerToDoc);
+                            //create content document links
+                            var contentDocLinks                     = [];
+                            for(var contVerId in contentVerToDoc){
+                                if(!contentVerToDoc.hasOwnProperty(contVerId)) continue;
+                                var contentDocLink                  = new sforce.SObject('ContentDocumentLink');
+                                contentDocLink.LinkedEntityId       = parentId;
+                                contentDocLink.ContentDocumentId    = contentVerToDoc[contVerId];
+                                contentDocLink.ShareType            = 'V';
+                                contentDocLinks.push(contentDocLink);
+                            }
+                            sforce.connection.create(contentDocLinks, function(evt){
+                                var isSuccess                       = true;
+                                for(var index in evt){
+                                    if(!evt.hasOwnProperty(index)) continue;
+                                    if(evt[index].success == 'true'){
+                                        console.log('success content doc link:' + evt[index].id);
+                                    } else {
+                                        console.error('error creating content doc link',evt);
+                                    }
+                                }
+                                if(isSuccess){
+                                    location.reload();
+                                }
+                            });
+                        }
+                    });
+                }
+                
+                
+            },
+            uploadContentFiles__old2 : function(files){
+                console.log('+++ UPLOAD CONTENT FILES ', 'START' ); 
+                sforce.connection.sessionId =   '{!GETSESSIONID()}';
+                for(var index in files){
+                    if(!files.hasOwnProperty(index)) continue;
+                    var reader                                          = new FileReader();
+                    var contentFile                                     = files[index];
+                    console.log('contentFile', contentFile);
+                    var parentId = getQueryVariable(window.location.search,'id');
+                    if(contentFile == undefined){
+                        alert('Attachment required to proceed');
+                        return;
+                    }
+                    /* up to 2 gbs
+                    if(attachFile.size > 26214400){  //Where 26214400 is byte equivalent of 25MB
+                        alert('Attachment size not supported');
+                    }*/
+                    var contentVerList = [];
+                    reader.onload = function(e) {
+                        var contentVer                                  = new sforce.SObject('ContentVersion');
+                        contentVer.Title                                = contentFile.name;
+                        // console.log('(new sforce.Base64Binary(e.target.result))',(new sforce.Base64Binary(e.target.result)));
+                        contentVer.VersionData                          = (new sforce.Base64Binary(e.target.result)).toString();
+                        contentVer.Description                          = contentFile.name;
+                        contentVer.PathOnClient                         = '/' + contentFile.name;
+                        //sforce.connection.setRequestHeader("Content-type", "application/x-www-form-urlencoded")
+                        contentVerList.push(contentVer);
+                        sforce.connection.create(contentVerList, function(evt){
+                            console.log('evt ')
+                            var contentVerIds                           = '';
+                            for(var index in evt){
+                                if(!evt.hasOwnProperty(index)) continue;
+                                if(evt[index].success == 'true'){
+                                    console.log('success content ver:' + evt[index].id);
+                                    if(contentVerIds != ''){
+                                        contentVerIds                   += ',';
+                                    }
+                                    contentVerIds                       += "'" + evt[index].id + "'";
+                                } else {
+                                    console.error('error uploading file',evt);
+                                }
+                            }
+                            if(contentVerIds != ''){
+                                //query contect documents
+                                contentVerIds                           = '(' + contentVerIds + ')';
+                                var contentVerSoql                      = 'select id, ContentDocumentId FROM ContentVersion WHERE id IN ' + contentVerIds;
+                                var contentVerResult                    = sforce.connection.query(contentVerSoql);
+                                results                                 = contentVerResult.getArray('records');
+                                var contentVerToDoc                     = {};
+                                for(var resIndex in results){
+                                    if(!results.hasOwnProperty(resIndex)) continue;
+                                    contentVerToDoc[results[resIndex]['Id']] = results[resIndex]['ContentDocumentId'];
+                                }
+                                console.log('contentVerToDoc',contentVerToDoc);
+                                //create content document links
+                                var contentDocLinks                     = [];
+                                for(var contVerId in contentVerToDoc){
+                                    if(!contentVerToDoc.hasOwnProperty(contVerId)) continue;
+                                    var contentDocLink                  = new sforce.SObject('ContentDocumentLink');
+                                    contentDocLink.LinkedEntityId       = parentId;
+                                    contentDocLink.ContentDocumentId    = contentVerToDoc[contVerId];
+                                    contentDocLink.ShareType            = 'V';
+                                    contentDocLinks.push(contentDocLink);
+                                }
+                                sforce.connection.create(contentDocLinks, function(evt){
+                                    var isSuccess = true;
+                                    for(var index in evt){
+                                        if(!evt.hasOwnProperty(index)) continue;
+                                        if(evt[index].success == 'true'){
+                                            console.log('success content doc link:' + evt[index].id);
+                                        } else {
+                                            console.error('error creating content doc link',evt);
+                                        }
+                                    }
+                                    if(isSuccess){
+                                        // location.reload();
+                                    }
+                                });
+                            }
+                        });
+                    };
+                    reader.readAsBinaryString(contentFile);
+                }
+            },
+
+
+        }
+        
+		function explodeQueryString(query) { // https://stackoverflow.com/questions/8648892/convert-url-parameters-to-a-javascript-object
+			var search = query; //location.search.substring(1);
+			return search ? JSON.parse(
+				'{"' + search.replace(/&/g, '","').replace(/=/g,'":"') + '"}'
+				,function(key, value) { return key===""?value:decodeURIComponent(value) }
+			):{}			
+		}
+
+		function implodeQueryString(obj) { // https://stackoverflow.com/questions/1714786/query-string-encoding-of-a-javascript-object
+			var str = [];
+			for(var p in obj) {
+				if (obj.hasOwnProperty(p)) {
+					str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+				}
+			}
+			return str.join("&");
+		}
+
+		function removePlainTextFromElement( element ) { // https://stackoverflow.com/questions/3421999/jquery-remove-only-text-content-from-a-div
+        	$( element ).contents().filter(function(){ 
+				return this.nodeType === 3;
+			}).remove();
+		}
+
+        function getQueryVariable(query, variable) { // this is different from elf.xt.getUriParams() in elfTools_js !
+            query = query.replace('?','&');
+               var vars = query.split('&');
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split('=');
+                if(pair.length != 2){
+                    continue;
+                }
+                if (decodeURIComponent(pair[0]) == variable) {
+                    return decodeURIComponent(pair[1]);
+                }
+            }
+            // console.log('Query variable %s not found', variable);
+        }
+        </script>
+     <input id="hidden-input" type="file" style="display:none"/>
+</apex:page>
